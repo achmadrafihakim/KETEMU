@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="../logo.png" />
+  <title>Dashboard Petugas — KETEMU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="../assets/css/design-system.css" />
+  <style>
+    /* ==========================================================================
+       KETEMU OFFICER — UNIFIED SINGLE-ROW NAVBAR (.navbar) & MOBILE MENU
+       ========================================================================== */
+    header.navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: #245B45;
+      color: #FFFFFF;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    header.navbar .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 60px;
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+
+    header.navbar .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #FFFFFF;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    header.navbar .brand-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-size: 0.92rem;
+    }
+
+    header.navbar .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    header.navbar .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      padding: 6px 9px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.88);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    header.navbar .nav-links a:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+
+    header.navbar .nav-links a.active,
+    header.navbar .nav-links a[aria-current="page"] {
+      background-color: #FFFFFF;
+      color: #245B45;
+      font-weight: 700;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    }
+
+    header.navbar .nav-actions {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    header.navbar .nav-actions .btn,
+    header.navbar .nav-actions .btn-outline,
+    header.navbar .nav-actions .btn-primary,
+    header.navbar .nav-actions a,
+    header.navbar .nav-actions button {
+      color: #FFFFFF !important;
+      border-color: rgba(255, 255, 255, 0.32) !important;
+      background-color: rgba(255, 255, 255, 0.12) !important;
+      padding: 6px 10px !important;
+      font-size: 0.78rem !important;
+      line-height: 1.2 !important;
+      max-width: 165px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    header.navbar .nav-actions a:hover,
+    header.navbar .nav-actions button:hover {
+      background-color: rgba(255, 255, 255, 0.24) !important;
+      border-color: rgba(255, 255, 255, 0.52) !important;
+    }
+
+    header.navbar .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    header.navbar .mobile-menu-btn:hover {
+      background-color: rgba(255, 255, 255, 0.22);
+    }
+
+    header.navbar .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 16px 16px;
+      background-color: #1D4A38;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    header.navbar .mobile-drawer.open {
+      display: flex;
+    }
+
+    header.navbar .mobile-drawer a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #FFFFFF !important;
+      text-decoration: none;
+    }
+
+    header.navbar .mobile-drawer a:hover,
+    header.navbar .mobile-drawer a.active {
+      background-color: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF !important;
+      font-weight: 600;
+    }
+
+    @media (max-width: 1080px) {
+      header.navbar .nav-links,
+      header.navbar .nav-actions {
+        display: none;
+      }
+
+      header.navbar .mobile-menu-btn {
+        display: inline-flex !important;
+        position: relative;
+        z-index: 1005;
+        pointer-events: auto !important;
+      }
+
+      header.navbar .mobile-drawer {
+        position: relative;
+        z-index: 1004;
+      }
+    }
+
+    @media (min-width: 1081px) {
+      header.navbar .mobile-drawer {
+        display: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       PAGE CONTENT STYLES
+       ========================================================================== */
+    .ofc-head {
+      background: linear-gradient(180deg, #ECE8D8 0%, var(--color-bg-cream) 100%);
+      border-bottom: 1px solid var(--color-border);
+      padding: 26px 0 22px;
+    }
+    .ofc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .ofc-stat {
+      background: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+    }
+    .ofc-card {
+      background: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 16px rgba(24, 46, 36, 0.04);
+    }
+    .ofc-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(24, 46, 36, 0.08);
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+    }
+    table.ofc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    table.ofc-table th,
+    table.ofc-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--color-border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    table.ofc-table th {
+      background: #F4F1E6;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    table.ofc-table tr:last-child td {
+      border-bottom: none;
+    }
+    .handover-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 180px;
+    }
+    .handover-btns {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    #photoPreviewModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.68);
+      z-index: 10000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .photo-preview-card {
+      background: #FFFFFF;
+      border-radius: 14px;
+      max-width: 560px;
+      width: 100%;
+      padding: 18px;
+      border: 1px solid var(--color-border);
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="brand-logo">
+        <span class="brand-icon" style="background:transparent;padding:0;overflow:hidden;">
+          <img src="../logo.png" alt="Logo KETEMU" style="width:100%;height:100%;object-fit:contain;display:block;" />
+        </span>
+        <span>KETEMU</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi Petugas">
+        <a href="../index.html">Beranda</a>
+        <a href="dashboard.html" class="active" aria-current="page">Dashboard</a>
+        <a href="#tasks">Tugas</a>
+        <a href="#handover">Serah Terima</a>
+        <a href="../explore.html">Cari Barang</a>
+        <a href="../map.html">Peta Jakarta</a>
+      </nav>
+      <div class="nav-actions" id="navActions">
+        <a href="../login.html" class="btn btn-outline btn-sm">Masuk</a>
+      </div>
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka Menu" aria-expanded="false" aria-controls="mobileDrawer">
+        <i class="fa-solid fa-bars" style="pointer-events:none;"></i>
+      </button>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer" style="display:none;">
+      <a href="../index.html">Beranda</a>
+      <a href="dashboard.html" class="active" aria-current="page">Dashboard</a>
+      <a href="#tasks">Tugas</a>
+      <a href="#handover">Serah Terima</a>
+      <a href="../explore.html">Cari Barang</a>
+      <a href="../map.html">Peta Jakarta</a>
+    </div>
+  </header>
+
+  <section class="ofc-head">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
+        <div>
+          <span class="badge badge-trust" style="margin-bottom:6px;">
+            <i class="fa-solid fa-user-check"></i> PANEL PETUGAS VERIFIKASI
+          </span>
+          <h1 style="font-size:clamp(1.5rem,3vw,2.05rem);margin:0 0 4px;">Dashboard Petugas</h1>
+          <p style="color:var(--color-text-muted);margin:0;font-size:0.9rem;">
+            Pantau penugasan verifikasi klaim dan proses serah terima antara penemu dan penerima.
+          </p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="#tasks" class="btn btn-outline btn-sm"><i class="fa-solid fa-list-check"></i> Tugas Klaim</a>
+          <a href="#handover" class="btn btn-outline btn-sm"><i class="fa-solid fa-handshake"></i> Serah Terima</a>
+          <button type="button" id="btnRefreshOfficer" class="btn btn-primary btn-sm">
+            <i class="fa-solid fa-rotate"></i> Muat Ulang
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" style="padding-top:22px;padding-bottom:50px;">
+    <div class="ofc-grid">
+      <div class="ofc-stat">
+        <div style="font-size:0.78rem;color:var(--color-text-muted);font-weight:600;">Tugas Klaim Aktif</div>
+        <div id="ofcTaskCount" style="font-size:1.5rem;font-weight:800;color:var(--color-primary);">0</div>
+      </div>
+      <div class="ofc-stat">
+        <div style="font-size:0.78rem;color:var(--color-text-muted);font-weight:600;">Jadwal Serah Terima</div>
+        <div id="ofcHandoverCount" style="font-size:1.5rem;font-weight:800;color:#1B4F82;">0</div>
+      </div>
+      <div class="ofc-stat">
+        <div style="font-size:0.78rem;color:var(--color-text-muted);font-weight:600;">Serah Terima Selesai</div>
+        <div id="ofcDoneCount" style="font-size:1.5rem;font-weight:800;color:#1F5A42;">0</div>
+      </div>
+    </div>
+
+    <section id="tasks" class="ofc-card">
+      <div class="ofc-card-top">
+        <div>
+          <h2 style="margin:0;font-size:1.05rem;"><i class="fa-solid fa-list-check" style="color:var(--color-primary);"></i> Tugas Verifikasi Klaim</h2>
+          <small style="color:var(--color-text-muted);">Daftar klaim yang ditugaskan atau tersedia untuk ditinjau.</small>
+        </div>
+        <input type="text" id="taskFilterInput" class="form-control" style="max-width:240px;" placeholder="Cari ID Klaim / Barang..." />
+      </div>
+      <div class="table-wrap">
+        <table class="ofc-table">
+          <thead>
+            <tr>
+              <th>ID Klaim</th>
+              <th>Barang Temuan</th>
+              <th>Status Klaim</th>
+              <th>Catatan / Verifikasi</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="officerTasksTbody">
+            <tr>
+              <td colspan="5" style="text-align:center;color:var(--color-text-muted);padding:20px;">
+                Memuat daftar tugas...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="handover" class="ofc-card">
+      <div class="ofc-card-top">
+        <div>
+          <h2 style="margin:0;font-size:1.05rem;"><i class="fa-solid fa-handshake" style="color:#1B4F82;"></i> Konfirmasi Serah Terima (Penemu &amp; Penerima)</h2>
+          <small style="color:var(--color-text-muted);">Lampirkan foto bukti bila diperlukan dan pantau status konfirmasi penemu serta penerima.</small>
+        </div>
+        <button type="button" id="btnReloadOfficerHandovers" class="btn btn-outline btn-sm">
+          <i class="fa-solid fa-rotate"></i> Muat Serah Terima
+        </button>
+      </div>
+      <div class="table-wrap">
+        <table class="ofc-table">
+          <thead>
+            <tr>
+              <th>ID Handover</th>
+              <th>Barang &amp; Titik Temu</th>
+              <th>Status Konfirmasi</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="officerHandoverTbody">
+            <tr>
+              <td colspan="4" style="text-align:center;color:var(--color-text-muted);padding:20px;">
+                Memuat data serah terima...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="photoPreviewModal" role="dialog" aria-modal="true" aria-labelledby="photoPreviewTitle">
+    <div class="photo-preview-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;">
+        <strong id="photoPreviewTitle" style="font-size:0.98rem;">Pratinjau Foto</strong>
+        <button type="button" id="closePhotoPreviewBtn" class="btn btn-outline btn-sm">Tutup</button>
+      </div>
+      <div id="photoPreviewBody" style="text-align:center;min-height:140px;display:flex;align-items:center;justify-content:center;">
+        Memuat foto...
+      </div>
+    </div>
+  </div>
+
+  <script src="../config/config.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script>
+    let officerTasks_ = [];
+    let officerHandovers_ = [];
+
+    function readFileAsBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = String(reader.result || "");
+          const parts = result.split(",");
+          resolve({
+            base64: parts.length > 1 ? parts[1] : "",
+            mime: file.type || "image/jpeg"
+          });
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function openOfficerPhotoPreview(optionsOrId, titleText) {
+      const modal = document.getElementById("photoPreviewModal");
+      const titleEl = document.getElementById("photoPreviewTitle");
+      const bodyEl = document.getElementById("photoPreviewBody");
+      if (!modal || !titleEl || !bodyEl) return;
+
+      const opts = typeof optionsOrId === "object" && optionsOrId !== null
+        ? optionsOrId
+        : { id: optionsOrId };
+
+      const payload = {};
+      if (opts.file_id) payload.file_id = String(opts.file_id).trim();
+      if (opts.handover_id) payload.handover_id = String(opts.handover_id).trim();
+      if (opts.id) payload.id = String(opts.id).trim();
+
+      titleEl.textContent = titleText || "Pratinjau Foto";
+      bodyEl.innerHTML = `<span style="color:var(--color-text-muted);"><i class="fa-solid fa-spinner fa-spin"></i> Mengambil foto dari Drive...</span>`;
+      modal.style.display = "flex";
+
+      try {
+        const res = await KetemuAPI.request("getReportPhoto", payload);
+        if (res && res.has_photo && res.data_url) {
+          bodyEl.innerHTML = `<img src="${res.data_url}" alt="${KetemuUI.escapeHTML(titleText || "Foto")}" style="max-width:100%;max-height:420px;border-radius:10px;object-fit:contain;" />`;
+        } else {
+          bodyEl.innerHTML = `<span style="color:var(--color-text-muted);">Tidak ada foto terlampir.</span>`;
+        }
+      } catch (err) {
+        bodyEl.innerHTML = `<span style="color:var(--color-danger);">${KetemuUI.escapeHTML(err.message || "Gagal memuat foto.")}</span>`;
+      }
+    }
+
+    function renderOfficerTasks() {
+      const tbody = document.getElementById("officerTasksTbody");
+      const q = (document.getElementById("taskFilterInput").value || "").trim().toLowerCase();
+      const filtered = officerTasks_.filter(t => {
+        if (!q) return true;
+        const hay = `${t.claim_id || ""} ${t.found_id || ""} ${t.found_title || ""} ${t.status || ""}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      document.getElementById("ofcTaskCount").textContent = String(officerTasks_.length);
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--color-text-muted);padding:18px;">Belum ada tugas klaim yang ditugaskan.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(t => {
+        const claimId = String(t.claim_id || t.id || "").trim();
+        const foundId = String(t.found_id || "").trim();
+        return `
+          <tr>
+            <td><strong>${KetemuUI.escapeHTML(claimId)}</strong></td>
+            <td>
+              <div>${KetemuUI.escapeHTML(t.found_title || foundId || "-")}</div>
+              <small style="color:var(--color-text-muted);">${KetemuUI.escapeHTML(foundId)}</small>
+            </td>
+            <td><span class="badge badge-trust">${KetemuUI.escapeHTML(t.status || "MENUNGGU_VERIFIKASI")}</span></td>
+            <td>${KetemuUI.escapeHTML(t.verification_answers || t.notes || "-")}</td>
+            <td>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                ${foundId ? `<button type="button" class="btn btn-outline btn-sm" onclick="openOfficerPhotoPreview('${KetemuUI.escapeHTML(foundId)}', '${KetemuUI.escapeHTML(t.found_title || foundId)}')"><i class="fa-regular fa-image"></i> Foto</button>` : ""}
+                ${foundId ? `<a href="../detail.html?id=${encodeURIComponent(foundId)}" class="btn btn-outline btn-sm">Detail</a>` : ""}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function confirmOfficerHandover(handoverId, confirmRole, fileInputId) {
+      try {
+        let proofPayload = {};
+        const fileInput = fileInputId ? document.getElementById(fileInputId) : null;
+        if (fileInput && fileInput.files && fileInput.files[0]) {
+          const file = fileInput.files[0];
+          if (file.size > 3 * 1024 * 1024) {
+            KetemuUI.toast("Ukuran foto bukti maksimal 3 MB.", "error");
+            return;
+          }
+          const encoded = await readFileAsBase64(file);
+          proofPayload = {
+            proof_base64: encoded.base64,
+            proof_mime: encoded.mime
+          };
+        }
+
+        const res = await KetemuAPI.request("updateHandover", Object.assign({
+          handover_id: handoverId,
+          confirm_role: confirmRole
+        }, proofPayload));
+
+        KetemuUI.toast(`Handover ${handoverId}: ${res.handover_status || "Diperbarui"}`);
+        await loadOfficerData();
+      } catch (err) {
+        KetemuUI.toast(err.message || "Gagal memperbarui serah terima.", "error");
+      }
+    }
+
+    function renderOfficerHandovers() {
+      const tbody = document.getElementById("officerHandoverTbody");
+      document.getElementById("ofcHandoverCount").textContent = String(officerHandovers_.length);
+      const doneCount = officerHandovers_.filter(h => String(h.handover_status || "").toUpperCase() === "SELESAI").length;
+      document.getElementById("ofcDoneCount").textContent = String(doneCount);
+
+      if (!officerHandovers_.length) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--color-text-muted);padding:18px;">Belum ada data serah terima.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = officerHandovers_.map((h, idx) => {
+        const hId = String(h.handover_id || "").trim();
+        const proofFileId = String(h.proof_file_id || "").trim();
+        const inputId = `ofcHandoverProof_${idx}`;
+        const confirmLabel = [
+          h.finder_confirmed ? "Penemu ✓" : "Penemu ⏳",
+          h.claimant_confirmed ? "Penerima ✓" : "Penerima ⏳"
+        ].join(" • ");
+
+        return `
+          <tr>
+            <td>
+              <strong>${KetemuUI.escapeHTML(hId)}</strong>
+              <div><small style="color:var(--color-text-muted);">${KetemuUI.escapeHTML(h.claim_id || "-")}</small></div>
+            </td>
+            <td>
+              <div><strong>${KetemuUI.escapeHTML(h.found_title || h.found_id || "-")}</strong></div>
+              <small style="color:var(--color-text-muted);">${KetemuUI.escapeHTML(h.meeting_point_public || "-")}</small>
+            </td>
+            <td>
+              <div>${KetemuUI.escapeHTML(confirmLabel)}</div>
+              <span class="badge badge-trust" style="margin-top:4px;">${KetemuUI.escapeHTML(h.handover_status || "DIJADWALKAN")}</span>
+            </td>
+            <td>
+              <div class="handover-box">
+                <input type="file" id="${inputId}" accept="image/jpeg,image/png,image/webp" style="font-size:0.72rem;" />
+                <div class="handover-btns">
+                  <button type="button" class="btn btn-primary btn-sm" onclick="confirmOfficerHandover('${KetemuUI.escapeHTML(hId)}', 'CLAIMANT', '${inputId}')">Konfirmasi Penerima</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="confirmOfficerHandover('${KetemuUI.escapeHTML(hId)}', 'FINDER', '${inputId}')">Konfirmasi Penemu</button>
+                </div>
+                ${proofFileId ? `<button type="button" class="btn btn-outline btn-sm" onclick="openOfficerPhotoPreview({ handover_id: '${KetemuUI.escapeHTML(hId)}', file_id: '${KetemuUI.escapeHTML(proofFileId)}' }, 'Bukti Serah Terima ${KetemuUI.escapeHTML(hId)}')"><i class="fa-regular fa-image"></i> Lihat Bukti</button>` : ""}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function loadOfficerData() {
+      const token = KetemuAPI.getToken();
+      if (!token) {
+        KetemuUI.toast("Silakan masuk terlebih dahulu.", "error");
+        setTimeout(() => { window.location.href = "../login.html"; }, 600);
+        return;
+      }
+
+      try {
+        const [claimsRes, handoversRes] = await Promise.allSettled([
+          KetemuAPI.request("getClaims", {}),
+          KetemuAPI.request("getHandovers", {})
+        ]);
+
+        if (claimsRes.status === "fulfilled") {
+          const cVal = claimsRes.value;
+          officerTasks_ = Array.isArray(cVal)
+            ? cVal
+            : []
+                .concat((cVal && cVal.incoming_claims) || [])
+                .concat((cVal && cVal.claims) || []);
+        } else {
+          officerTasks_ = [];
+        }
+
+        if (handoversRes.status === "fulfilled") {
+          officerHandovers_ = Array.isArray(handoversRes.value) ? handoversRes.value : [];
+        } else {
+          officerHandovers_ = [];
+        }
+
+        renderOfficerTasks();
+        renderOfficerHandovers();
+      } catch (err) {
+        KetemuUI.toast(err.message || "Gagal memuat data petugas.", "error");
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.KetemuUI && typeof KetemuUI.initNavbar === "function") {
+        KetemuUI.initNavbar();
+      }
+
+      document.getElementById("taskFilterInput").addEventListener("input", renderOfficerTasks);
+      document.getElementById("btnRefreshOfficer").addEventListener("click", loadOfficerData);
+      document.getElementById("btnReloadOfficerHandovers").addEventListener("click", loadOfficerData);
+
+      const closePhotoBtn = document.getElementById("closePhotoPreviewBtn");
+      const photoModal = document.getElementById("photoPreviewModal");
+      if (closePhotoBtn && photoModal) {
+        closePhotoBtn.addEventListener("click", () => { photoModal.style.display = "none"; });
+        photoModal.addEventListener("click", (e) => {
+          if (e.target.id === "photoPreviewModal") photoModal.style.display = "none";
+        });
+      }
+
+      loadOfficerData();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notifikasi Saya — KETEMU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="../assets/css/design-system.css" />
+  <link rel="icon" type="image/png" href="../logo.png" />
+  <style>
+    /* ==========================================================================
+       KETEMU USER — UNIFIED SINGLE-ROW NAVBAR (.navbar) & MOBILE MENU
+       ========================================================================== */
+    header.navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: #245B45;
+      color: #FFFFFF;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    header.navbar .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 60px;
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+
+    header.navbar .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #FFFFFF;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    header.navbar .brand-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-size: 0.92rem;
+    }
+
+    header.navbar .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    header.navbar .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      padding: 6px 9px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.88);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    header.navbar .nav-links a:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+
+    header.navbar .nav-links a.active,
+    header.navbar .nav-links a[aria-current="page"] {
+      background-color: #FFFFFF;
+      color: #245B45;
+      font-weight: 700;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    }
+
+    header.navbar .nav-actions {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    header.navbar .nav-actions .btn,
+    header.navbar .nav-actions .btn-outline,
+    header.navbar .nav-actions .btn-primary,
+    header.navbar .nav-actions a,
+    header.navbar .nav-actions button {
+      color: #FFFFFF !important;
+      border-color: rgba(255, 255, 255, 0.32) !important;
+      background-color: rgba(255, 255, 255, 0.12) !important;
+      padding: 6px 10px !important;
+      font-size: 0.78rem !important;
+      line-height: 1.2 !important;
+      max-width: 165px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    header.navbar .nav-actions a:hover,
+    header.navbar .nav-actions button:hover {
+      background-color: rgba(255, 255, 255, 0.24) !important;
+      border-color: rgba(255, 255, 255, 0.52) !important;
+    }
+
+    header.navbar .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    header.navbar .mobile-menu-btn:hover {
+      background-color: rgba(255, 255, 255, 0.22);
+    }
+
+    header.navbar .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 16px 16px;
+      background-color: #1D4A38;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    header.navbar .mobile-drawer.open {
+      display: flex;
+    }
+
+    header.navbar .mobile-drawer a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #FFFFFF !important;
+      text-decoration: none;
+    }
+
+    header.navbar .mobile-drawer a:hover,
+    header.navbar .mobile-drawer a.active {
+      background-color: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF !important;
+      font-weight: 600;
+    }
+
+    @media (max-width: 1080px) {
+      header.navbar .nav-links,
+      header.navbar .nav-actions {
+        display: none;
+      }
+
+      header.navbar .mobile-menu-btn {
+        display: inline-flex !important;
+        position: relative;
+        z-index: 1005;
+        pointer-events: auto !important;
+      }
+
+      header.navbar .mobile-drawer {
+        position: relative;
+        z-index: 1004;
+      }
+    }
+
+    @media (min-width: 1081px) {
+      header.navbar .mobile-drawer {
+        display: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       PAGE CONTENT STYLES
+       ========================================================================== */
+    :root {
+      --ketemu-forest: #1B4635;
+      --ketemu-emerald: #245B45;
+      --ketemu-sage: #9DC196;
+      --ketemu-mint-soft: #E5F1E8;
+      --ketemu-amber: #E8933A;
+      --ketemu-amber-deep: #C46B16;
+      --ketemu-terracotta: #D96B43;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 92% 8%, rgba(232, 147, 58, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 8% 35%, rgba(157, 193, 150, 0.22) 0%, transparent 42%),
+        var(--color-bg-cream);
+    }
+
+    .notif-head {
+      background:
+        radial-gradient(circle at 90% 15%, rgba(232, 147, 58, 0.2) 0%, transparent 42%),
+        radial-gradient(circle at 12% 85%, rgba(157, 193, 150, 0.34) 0%, transparent 45%),
+        linear-gradient(165deg, #F5EFE2 0%, #EFE9D8 55%, var(--color-bg-cream) 100%);
+      border-bottom: 1px solid var(--color-border);
+      padding: 36px 0 30px;
+    }
+
+    .hero-highlight {
+      background: linear-gradient(120deg, #1B4635 0%, #2D7A5B 55%, #D96B43 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .notif-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .filter-group {
+      display: inline-flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: #FFFFFF;
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid var(--color-border);
+    }
+
+    .filter-chip {
+      padding: 7px 14px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--color-text-muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .filter-chip:hover {
+      background: #F4F8F5;
+      color: var(--ketemu-forest);
+    }
+    .filter-chip.active {
+      background: var(--ketemu-emerald);
+      color: #FFFFFF;
+    }
+
+    .notif-panel {
+      padding: 22px;
+      border-radius: 18px;
+      background: #FFFFFF;
+      border: 1px solid var(--color-border);
+      box-shadow: 0 8px 24px rgba(27, 70, 53, 0.04);
+    }
+
+    .notif-item {
+      border: 1px solid var(--color-border);
+      background: #FCFBF7;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+    .notif-item:hover {
+      border-color: rgba(36, 91, 69, 0.32);
+    }
+    .notif-item:last-child {
+      margin-bottom: 0;
+    }
+    .notif-item.unread {
+      background: #F4FAF6;
+      border-left: 4px solid var(--ketemu-emerald);
+    }
+    .notif-item.read {
+      opacity: 0.78;
+    }
+
+    .notif-icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--ketemu-mint-soft);
+      color: var(--ketemu-emerald);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 0.95rem;
+    }
+    .notif-item.read .notif-icon-box {
+      background: #EFECE4;
+      color: var(--color-text-muted);
+    }
+
+    .empty-notif-box {
+      text-align: center;
+      padding: 36px 20px;
+      border-radius: 14px;
+      background: #FAF8F2;
+      border: 1px dashed var(--color-border);
+      color: var(--color-text-muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="brand-logo">
+        <span class="brand-icon" style="background:transparent;padding:0;overflow:hidden;">
+          <img src="../logo.png" alt="Logo KETEMU" style="width:100%;height:100%;object-fit:contain;display:block;" />
+        </span>
+        <span>KETEMU</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi Utama">
+        <a href="../index.html">Beranda</a>
+        <a href="../explore.html">Cari Barang</a>
+        <a href="../map.html">Peta Jakarta</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="notifications.html" class="active" aria-current="page">Notifikasi</a>
+      </nav>
+      <div class="nav-actions" id="navActions">
+        <a href="../login.html" class="btn btn-outline btn-sm">Masuk</a>
+      </div>
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka Menu" aria-expanded="false" aria-controls="mobileDrawer" onclick="toggleMobileMenuDrawer(event)">
+        <i class="fa-solid fa-bars" style="pointer-events:none;"></i>
+      </button>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer" style="display:none;">
+      <a href="../index.html">Beranda</a>
+      <a href="../explore.html">Cari Barang</a>
+      <a href="../map.html">Peta Jakarta</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="notifications.html" class="active" aria-current="page">Notifikasi</a>
+    </div>
+  </header>
+
+  <section class="notif-head">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
+        <div>
+          <a href="dashboard.html" style="font-size:0.85rem;color:var(--ketemu-forest);font-weight:700;display:inline-flex;align-items:center;gap:6px;margin-bottom:8px;">
+            <i class="fa-solid fa-arrow-left"></i> Kembali ke Dashboard
+          </a>
+          <h1 style="font-size:clamp(1.7rem,3.3vw,2.3rem);margin-bottom:4px;">
+            Pusat <span class="hero-highlight">Notifikasi</span>
+          </h1>
+          <p style="color:var(--color-text-muted);margin:0;">
+            Pantau pembaruan klaim barang, kecocokan Smart Match, dan aktivitas akun Anda.
+          </p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" id="btnRefreshNotif" class="btn btn-outline btn-sm">
+            <i class="fa-solid fa-rotate"></i> Muat Ulang
+          </button>
+          <button type="button" id="btnMarkAllRead" class="btn btn-primary btn-sm">
+            <i class="fa-solid fa-check-double"></i> Tandai Semua Dibaca
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" style="padding-top:28px;padding-bottom:56px;max-width:920px;">
+    <div class="notif-toolbar">
+      <div class="filter-group" role="tablist" aria-label="Filter Notifikasi">
+        <button type="button" class="filter-chip active" data-filter="ALL">
+          Semua (<span id="countAll">0</span>)
+        </button>
+        <button type="button" class="filter-chip" data-filter="UNREAD">
+          Belum Dibaca (<span id="countUnread">0</span>)
+        </button>
+        <button type="button" class="filter-chip" data-filter="READ">
+          Sudah Dibaca (<span id="countRead">0</span>)
+        </button>
+      </div>
+    </div>
+
+    <section class="notif-panel">
+      <div id="notificationsContainer">
+        <div class="skeleton" style="height:110px;margin-bottom:12px;"></div>
+        <div class="skeleton" style="height:110px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../config/config.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script>
+    let allNotifications_ = [];
+    let currentFilter_ = "ALL";
+
+    function applyMobileMenuState(isOpen) {
+      const btn = document.getElementById("mobileMenuBtn");
+      const drawer = document.getElementById("mobileDrawer");
+      if (!btn || !drawer) return;
+
+      const openBool = Boolean(isOpen);
+      drawer.classList.toggle("open", openBool);
+      drawer.style.display = openBool ? "flex" : "none";
+      btn.setAttribute("aria-expanded", String(openBool));
+
+      const icon = btn.querySelector("i");
+      if (icon) {
+        icon.className = openBool ? "fa-solid fa-xmark" : "fa-solid fa-bars";
+        icon.style.pointerEvents = "none";
+      }
+    }
+
+    function toggleMobileMenuDrawer(event) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        if (typeof event.stopImmediatePropagation === "function") {
+          event.stopImmediatePropagation();
+        }
+      }
+      const drawer = document.getElementById("mobileDrawer");
+      if (!drawer) return;
+      const currentlyOpen = drawer.classList.contains("open") || drawer.style.display === "flex";
+      applyMobileMenuState(!currentlyOpen);
+    }
+
+    document.addEventListener("click", function (e) {
+      const drawer = document.getElementById("mobileDrawer");
+      if (!drawer) return;
+      const isOpen = drawer.classList.contains("open") || drawer.style.display === "flex";
+      if (!isOpen) return;
+
+      if (e.target.closest("#mobileMenuBtn")) return;
+      if (e.target.closest("#mobileDrawer a")) {
+        applyMobileMenuState(false);
+        return;
+      }
+      if (!e.target.closest("#mobileDrawer")) {
+        applyMobileMenuState(false);
+      }
+    }, true);
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 1080) {
+        applyMobileMenuState(false);
+      }
+    });
+
+    function isChatNotification_(n) {
+      if (!n || typeof n !== "object") return false;
+      const info = [
+        n.type,
+        n.notif_type,
+        n.category,
+        n.title,
+        n.message
+      ].join(" ").toUpperCase();
+      return info.includes("CHAT") || info.includes("PESAN BARU");
+    }
+
+    function formatIndonesianDateTime(rawVal) {
+      if (!rawVal) return "";
+      const str = String(rawVal).trim();
+      const dateObj = new Date(str);
+      if (Number.isNaN(dateObj.getTime())) return str;
+
+      try {
+        const formattedDate = new Intl.DateTimeFormat("id-ID", {
+          timeZone: "Asia/Jakarta",
+          day: "2-digit",
+          month: "short",
+          year: "numeric"
+        }).format(dateObj);
+
+        const formattedTime = new Intl.DateTimeFormat("id-ID", {
+          timeZone: "Asia/Jakarta",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false
+        }).format(dateObj).replace(":", ".");
+
+        return `${formattedDate}, ${formattedTime} WIB`;
+      } catch (_) {
+        return str;
+      }
+    }
+
+    function updateFilterCounts() {
+      const total = allNotifications_.length;
+      const unread = allNotifications_.filter(n => !n.is_read).length;
+      const read = total - unread;
+
+      document.getElementById("countAll").textContent = total;
+      document.getElementById("countUnread").textContent = unread;
+      document.getElementById("countRead").textContent = read;
+    }
+
+    function renderNotifications() {
+      updateFilterCounts();
+      const container = document.getElementById("notificationsContainer");
+
+      const filtered = allNotifications_.filter(n => {
+        if (currentFilter_ === "UNREAD") return !n.is_read;
+        if (currentFilter_ === "READ") return Boolean(n.is_read);
+        return true;
+      });
+
+      if (!filtered.length) {
+        const emptyText = currentFilter_ === "UNREAD"
+          ? "Tidak ada notifikasi yang belum dibaca."
+          : currentFilter_ === "READ"
+            ? "Belum ada notifikasi yang ditandai sudah dibaca."
+            : "Belum ada notifikasi untuk akun Anda.";
+        container.innerHTML = `
+          <div class="empty-notif-box">
+            <i class="fa-regular fa-bell-slash" style="font-size:1.5rem;margin-bottom:8px;display:block;"></i>
+            <div style="font-weight:600;">${KetemuUI.escapeHTML(emptyText)}</div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(n => {
+        const isUnread = !n.is_read;
+        const createdText = formatIndonesianDateTime(n.created_at || n.timestamp || n.date || "");
+        return `
+          <article class="notif-item ${isUnread ? "unread" : "read"}">
+            <div style="display:flex;align-items:flex-start;gap:14px;flex:1;min-width:0;">
+              <div class="notif-icon-box">
+                <i class="fa-solid ${isUnread ? "fa-bell" : "fa-check"}"></i>
+              </div>
+              <div style="min-width:0;flex:1;">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+                  <strong style="font-size:0.96rem;color:var(--color-text-dark);">${KetemuUI.escapeHTML(n.title || "Notifikasi")}</strong>
+                  <span class="badge ${isUnread ? "badge-found" : "badge-trust"}">${isUnread ? "Baru" : "Dibaca"}</span>
+                  ${createdText ? `<span style="font-size:0.76rem;color:var(--color-text-muted);">${KetemuUI.escapeHTML(String(createdText))}</span>` : ""}
+                </div>
+                <p style="font-size:0.88rem;color:var(--color-text-muted);margin:0;line-height:1.55;">
+                  ${KetemuUI.escapeHTML(n.message || "")}
+                </p>
+              </div>
+            </div>
+            <div style="flex-shrink:0;">
+              ${isUnread
+                ? `<button type="button" class="btn btn-outline btn-sm" onclick="markSingleRead('${KetemuUI.escapeHTML(n.notification_id)}')">Tandai Dibaca</button>`
+                : `<span style="font-size:0.78rem;color:var(--color-text-muted);font-weight:600;">Selesai</span>`
+              }
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    async function loadNotifications() {
+      if (!KetemuAPI.getToken()) {
+        KetemuUI.toast("Silakan masuk terlebih dahulu.", "error");
+        setTimeout(() => { window.location.href = "../login.html"; }, 600);
+        return;
+      }
+
+      try {
+        const data = await KetemuAPI.request("getDashboardData");
+        const rawNotifs = Array.isArray(data.notifications) ? data.notifications : [];
+        allNotifications_ = rawNotifs.filter(function (n) {
+          return !isChatNotification_(n) && !n.is_read;
+        });
+        renderNotifications();
+      } catch (err) {
+        KetemuUI.toast(err.message, "error");
+        document.getElementById("notificationsContainer").innerHTML = `
+          <div class="empty-notif-box">${KetemuUI.escapeHTML(err.message)}</div>
+        `;
+      }
+    }
+
+    async function markSingleRead(notificationId) {
+      if (!notificationId) return;
+      try {
+        await KetemuAPI.request("markNotificationRead", { notification_id: notificationId });
+        allNotifications_ = allNotifications_.filter(function (n) {
+          return String(n.notification_id) !== String(notificationId);
+        });
+        renderNotifications();
+        KetemuUI.toast("Notifikasi dibaca dan dihapus.");
+      } catch (err) {
+        KetemuUI.toast(err.message, "error");
+      }
+    }
+
+    async function markAllAsRead() {
+      const unreadItems = allNotifications_.filter(n => !n.is_read && n.notification_id);
+      if (!unreadItems.length) {
+        KetemuUI.toast("Semua notifikasi sudah dibaca.");
+        return;
+      }
+
+      const btn = document.getElementById("btnMarkAllRead");
+      btn.disabled = true;
+      try {
+        for (const item of unreadItems) {
+          await KetemuAPI.request("markNotificationRead", { notification_id: item.notification_id });
+        }
+        allNotifications_ = [];
+        renderNotifications();
+        KetemuUI.toast("Semua notifikasi dibaca dan dihapus.");
+      } catch (err) {
+        KetemuUI.toast(err.message, "error");
+        await loadNotifications();
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      applyMobileMenuState(false);
+
+      document.querySelectorAll(".filter-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".filter-chip").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentFilter_ = btn.getAttribute("data-filter") || "ALL";
+          renderNotifications();
+        });
+      });
+
+      document.getElementById("btnRefreshNotif").addEventListener("click", loadNotifications);
+      document.getElementById("btnMarkAllRead").addEventListener("click", markAllAsRead);
+
+      loadNotifications();
+    });
+  </script>
+</body>
+</html>

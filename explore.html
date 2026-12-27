@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cari Barang — KETEMU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/design-system.css" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    /* ==========================================================================
+       KETEMU ROOT — UNIFIED SINGLE-ROW NAVBAR (.navbar) & MOBILE MENU
+       ========================================================================== */
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    .container,
+    .reports-grid > *,
+    .filter-bar > * {
+      min-width: 0;
+    }
+
+   header.navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: #245B45;
+      color: #FFFFFF;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    header.navbar .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 60px;
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+
+    header.navbar .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #FFFFFF;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    header.navbar .brand-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-size: 0.92rem;
+    }
+
+    header.navbar .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    header.navbar .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      padding: 6px 9px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.88);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    header.navbar .nav-links a:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+
+    header.navbar .nav-links a.active,
+    header.navbar .nav-links a[aria-current="page"] {
+      background-color: #FFFFFF;
+      color: #245B45;
+      font-weight: 700;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    }
+
+    header.navbar .nav-actions {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    header.navbar .nav-actions .btn,
+    header.navbar .nav-actions .btn-outline,
+    header.navbar .nav-actions .btn-primary,
+    header.navbar .nav-actions a,
+    header.navbar .nav-actions button {
+      color: #FFFFFF !important;
+      border-color: rgba(255, 255, 255, 0.32) !important;
+      background-color: rgba(255, 255, 255, 0.12) !important;
+      padding: 6px 10px !important;
+      font-size: 0.78rem !important;
+      line-height: 1.2 !important;
+      max-width: 165px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    header.navbar .nav-actions a:hover,
+    header.navbar .nav-actions button:hover {
+      background-color: rgba(255, 255, 255, 0.24) !important;
+      border-color: rgba(255, 255, 255, 0.52) !important;
+    }
+
+    header.navbar .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    header.navbar .mobile-menu-btn:hover {
+      background-color: rgba(255, 255, 255, 0.22);
+    }
+
+    header.navbar .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 16px 16px;
+      background-color: #1D4A38;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    header.navbar .mobile-drawer.open {
+      display: flex;
+    }
+
+    header.navbar .mobile-drawer > a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #FFFFFF !important;
+      text-decoration: none;
+    }
+
+    header.navbar .mobile-drawer > a:hover,
+    header.navbar .mobile-drawer > a.active {
+      background-color: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF !important;
+      font-weight: 600;
+    }
+
+    header.navbar .mobile-drawer .mobile-auth-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      width: 100%;
+    }
+
+    header.navbar .mobile-drawer .mobile-auth-group a.btn,
+    header.navbar .mobile-drawer .mobile-auth-group a.btn-outline,
+    header.navbar .mobile-drawer .mobile-auth-group a.btn-primary,
+    header.navbar .mobile-drawer .mobile-auth-group button.btn {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 100% !important;
+      max-width: none !important;
+      min-height: 40px;
+      padding: 9px 14px !important;
+      font-size: 0.88rem !important;
+      line-height: 1.25 !important;
+      color: #FFFFFF !important;
+      border-color: rgba(255, 255, 255, 0.35) !important;
+      background-color: rgba(255, 255, 255, 0.14) !important;
+      text-decoration: none !important;
+    }
+
+    header.navbar .mobile-drawer .mobile-auth-group a.btn-primary {
+      background-color: #2F7A5B !important;
+      border-color: rgba(255, 255, 255, 0.45) !important;
+      font-weight: 700;
+    }
+
+    @media (max-width: 1080px) {
+      header.navbar .nav-links,
+      header.navbar .nav-actions {
+        display: none;
+      }
+
+      header.navbar .mobile-menu-btn {
+        display: inline-flex !important;
+        position: relative;
+        z-index: 1005;
+        pointer-events: auto !important;
+      }
+
+      header.navbar .mobile-drawer {
+        position: relative;
+        z-index: 1004;
+      }
+    }
+
+    @media (min-width: 1081px) {
+      header.navbar .mobile-drawer {
+        display: none !important;
+      }
+    }
+    /* ==========================================================================
+       PAGE CONTENT STYLES
+       ========================================================================== */
+    :root {
+      --ketemu-forest: #1B4635;
+      --ketemu-emerald: #245B45;
+      --ketemu-sage: #9DC196;
+      --ketemu-mint-soft: #E5F1E8;
+      --ketemu-amber: #E8933A;
+      --ketemu-amber-deep: #C46B16;
+      --ketemu-terracotta: #D96B43;
+    }
+
+    .explore-head {
+      background:
+        radial-gradient(circle at 90% 15%, rgba(232, 147, 58, 0.2) 0%, transparent 42%),
+        radial-gradient(circle at 12% 85%, rgba(157, 193, 150, 0.34) 0%, transparent 45%),
+        linear-gradient(165deg, #ECE8D8 0%, #F5F2E6 55%, var(--color-bg-cream) 100%);
+      border-bottom: 1px solid var(--color-border);
+      padding: 40px 0 32px;
+    }
+    .hero-highlight {
+      background: linear-gradient(120deg, #1B4635 0%, #2D7A5B 55%, #D96B43 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .explore-head-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .quick-type-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    .type-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--color-border);
+      background: var(--color-white);
+      color: var(--color-text-dark);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .type-pill:hover {
+      border-color: var(--ketemu-emerald);
+      color: var(--ketemu-emerald);
+      transform: translateY(-1px);
+    }
+    .type-pill.active {
+      background: linear-gradient(135deg, #245B45 0%, #1B4635 100%);
+      border-color: transparent;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(27, 70, 53, 0.2);
+    }
+    .filter-bar {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 18px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FCFBF7 100%);
+    }
+    @media (min-width: 900px) {
+      .filter-bar {
+        grid-template-columns: 2fr 1fr 1fr 1fr auto auto;
+        align-items: end;
+      }
+    }
+    .results-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .sort-select {
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--color-border);
+      background: #FFFFFF;
+      color: var(--color-text-dark);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .reports-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+      margin-bottom: 52px;
+    }
+    @media (min-width: 680px) {
+      .reports-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+        margin-top: 18px;
+      }
+    }
+
+    .report-card-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FCFBF7 100%);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .report-card-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px rgba(24, 46, 36, 0.09);
+    }
+    .report-media-frame {
+      position: relative;
+      border-radius: 11px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      border: 1px solid var(--color-border);
+      background: #F6F3E8;
+    }
+    .report-thumb {
+      display: none;
+      width: 100%;
+      height: 184px;
+      object-fit: cover;
+      cursor: zoom-in;
+    }
+    .report-thumb-fallback {
+      height: 148px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px;
+      text-align: center;
+      background: linear-gradient(180deg, #F8F6EE 0%, #F1EDE0 100%);
+      color: var(--ketemu-emerald);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .report-thumb-fallback i {
+      font-size: 1.4rem;
+      color: var(--ketemu-emerald);
+    }
+    .report-badge-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .report-title-text {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+    .report-desc-text {
+      font-size: 0.88rem;
+      color: var(--color-text-muted);
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+    .report-attr-box {
+      font-size: 0.78rem;
+      color: var(--color-text-dark);
+      background: #F7F5EE;
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      padding: 6px 9px;
+      margin-bottom: 10px;
+    }
+    .report-meta-list {
+      font-size: 0.82rem;
+      color: var(--color-text-muted);
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .report-meta-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      line-height: 1.35;
+    }
+    .report-meta-line i {
+      color: var(--ketemu-emerald);
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 679px) {
+      .container {
+        width: 100% !important;
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+      }
+
+      .explore-head {
+        padding: 22px 0 20px;
+      }
+
+      .quick-type-pills {
+        gap: 6px;
+        margin-top: 12px;
+      }
+
+      .type-pill {
+        padding: 6px 11px;
+        font-size: 0.76rem;
+      }
+
+      .filter-bar {
+        padding: 12px !important;
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .report-card-item {
+        padding: 10px !important;
+        border-radius: 13px !important;
+      }
+
+      .report-media-frame {
+        margin-bottom: 7px;
+        border-radius: 9px;
+      }
+
+      .report-thumb {
+        height: 104px;
+      }
+
+      .report-thumb-fallback {
+        height: 104px;
+        padding: 8px;
+        gap: 4px;
+        font-size: 0.68rem;
+      }
+
+      .report-thumb-fallback i {
+        font-size: 1.15rem;
+      }
+
+      .report-badge-row {
+        margin-bottom: 5px;
+      }
+
+      .report-badge-row .badge {
+        font-size: 0.64rem !important;
+        padding: 2px 6px !important;
+      }
+
+      .report-title-text {
+        font-size: 0.84rem !important;
+        line-height: 1.28;
+        margin-bottom: 4px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .report-desc-text {
+        font-size: 0.73rem !important;
+        line-height: 1.35;
+        margin-bottom: 7px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .report-attr-box {
+        display: none;
+      }
+
+      .report-meta-list {
+        font-size: 0.69rem;
+        gap: 3px;
+        margin-bottom: 8px;
+      }
+
+      .report-meta-line span {
+        display: -webkit-box;
+        -webkit-line-clamp: 1;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .report-card-cta {
+        padding: 6px 8px !important;
+        font-size: 0.72rem !important;
+        border-radius: 8px !important;
+      }
+    }
+
+    .skeleton-card {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .skeleton-block {
+      background: linear-gradient(90deg, #EFECE1 25%, #F8F6EE 50%, #EFECE1 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+      border-radius: 10px;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .photo-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 25, 20, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+    .photo-lightbox.open {
+      display: flex;
+    }
+    .photo-lightbox-box {
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      max-width: 680px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .photo-lightbox-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .photo-lightbox-img {
+      width: 100%;
+      max-height: 72vh;
+      object-fit: contain;
+      background: #14201A;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-icon" style="background:transparent;padding:0;overflow:hidden;">
+          <img src="logo.png" alt="Logo KETEMU" style="width:100%;height:100%;object-fit:contain;display:block;" />
+        </span>
+        <span>KETEMU</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi Utama">
+        <a href="index.html">Beranda</a>
+        <a href="explore.html" class="active" aria-current="page">Cari Barang</a>
+        <a href="map.html">Peta Jakarta</a>
+        <a href="how-it-works.html">Cara Kerja &amp; Keamanan</a>
+        <a href="about.html">Dampak KETEMU</a>
+      </nav>
+      <div class="nav-actions" id="navActions">
+        <a href="login.html" class="btn btn-outline btn-sm">Masuk</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Daftar</a>
+      </div>
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka Menu" aria-expanded="false" aria-controls="mobileDrawer" onclick="toggleMobileMenuDrawer(event)">
+        <i class="fa-solid fa-bars" style="pointer-events:none;"></i>
+      </button>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer" style="display:none;">
+      <a href="index.html">Beranda</a>
+      <a href="explore.html" class="active" aria-current="page">Cari Barang</a>
+      <a href="map.html">Peta Jakarta</a>
+      <a href="how-it-works.html">Cara Kerja &amp; Keamanan</a>
+      <a href="about.html">Dampak KETEMU</a>
+      <div id="mobileAuthSection" class="mobile-auth-group">
+        <a href="login.html" class="btn btn-outline">Masuk</a>
+        <a href="register.html" class="btn btn-primary">Daftar Sekarang</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="explore-head">
+    <div class="container">
+      <div class="explore-head-top">
+        <div>
+          <span class="badge badge-found" style="margin-bottom:8px;">
+            <i class="fa-solid fa-magnifying-glass-location"></i> KATALOG KOMUNITAS
+          </span>
+          <h1 style="font-size:clamp(1.55rem,3.5vw,2.45rem);margin-bottom:6px;">
+            Direktori Barang <span class="hero-highlight">Hilang &amp; Ditemukan</span>
+          </h1>
+          <p style="color:var(--color-text-muted);margin:0;font-size:0.9rem;">
+            Saring laporan aktif berdasarkan jenis laporan, kata kunci, wilayah Jakarta, atau kategori barang.
+          </p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="user/lost-report.html" class="btn btn-accent btn-sm">
+            <i class="fa-solid fa-bullhorn"></i> Lapor Hilang
+          </a>
+          <a href="user/found-report.html" class="btn btn-primary btn-sm">
+            <i class="fa-solid fa-hand-holding-heart"></i> Lapor Temuan
+          </a>
+        </div>
+      </div>
+
+      <div class="quick-type-pills" role="group" aria-label="Filter cepat jenis laporan">
+        <button type="button" class="type-pill active" data-quick-type="ALL">
+          <i class="fa-solid fa-border-all"></i> Semua Laporan
+        </button>
+        <button type="button" class="type-pill" data-quick-type="FOUND">
+          <i class="fa-solid fa-check-circle"></i> Barang Ditemukan
+        </button>
+        <button type="button" class="type-pill" data-quick-type="LOST">
+          <i class="fa-solid fa-magnifying-glass"></i> Barang Hilang
+        </button>
+      </div>
+
+      <form id="filterForm" class="filter-bar card" style="padding:18px;">
+        <div>
+          <label class="form-label" for="filterQ">Kata Kunci</label>
+          <input type="text" id="filterQ" class="form-control" placeholder="Nama barang, merek, atau lokasi..." />
+        </div>
+        <div>
+          <label class="form-label" for="filterType">Jenis Laporan</label>
+          <select id="filterType" class="form-control">
+            <option value="ALL">Semua Laporan</option>
+            <option value="FOUND">Barang Ditemukan</option>
+            <option value="LOST">Barang Hilang</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label" for="filterCity">Wilayah</label>
+          <select id="filterCity" class="form-control">
+            <option value="">Semua Wilayah</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label" for="filterCategory">Kategori</label>
+          <select id="filterCategory" class="form-control">
+            <option value="">Semua Kategori</option>
+          </select>
+        </div>
+        <div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">
+            <i class="fa-solid fa-filter"></i> Terapkan
+          </button>
+        </div>
+        <div>
+          <button type="button" id="btnResetFilters" class="btn btn-outline" style="width:100%;" title="Atur ulang filter">
+            <i class="fa-solid fa-rotate-left"></i> Reset
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <main class="container" style="padding-top:10px;">
+    <div class="results-meta">
+      <div id="resultSummary" style="font-size:0.88rem;color:var(--color-text-muted);font-weight:600;">
+        Memuat laporan...
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <label for="sortOrder" style="font-size:0.8rem;color:var(--color-text-muted);font-weight:600;">Urutkan:</label>
+        <select id="sortOrder" class="sort-select">
+          <option value="default">Terbaru / Bawaan</option>
+          <option value="found_first">Ditemukan Dulu</option>
+          <option value="lost_first">Hilang Dulu</option>
+        </select>
+        <span style="font-size:0.78rem;color:var(--color-text-muted);">
+          <i class="fa-solid fa-lock"></i> Detail privat dirahasiakan hingga verifikasi klaim
+        </span>
+        <a href="map.html" style="font-size:0.84rem;color:var(--ketemu-emerald);font-weight:700;">
+          <i class="fa-solid fa-map-location-dot"></i> Lihat di Peta
+        </a>
+      </div>
+    </div>
+
+    <div class="reports-grid" id="reportsGrid">
+      <div class="card skeleton-card">
+        <div class="skeleton-block" style="height:104px;"></div>
+        <div class="skeleton-block" style="height:16px;width:70%;"></div>
+        <div class="skeleton-block" style="height:12px;width:90%;"></div>
+      </div>
+      <div class="card skeleton-card">
+        <div class="skeleton-block" style="height:104px;"></div>
+        <div class="skeleton-block" style="height:16px;width:70%;"></div>
+        <div class="skeleton-block" style="height:12px;width:90%;"></div>
+      </div>
+      <div class="card skeleton-card">
+        <div class="skeleton-block" style="height:104px;"></div>
+        <div class="skeleton-block" style="height:16px;width:70%;"></div>
+        <div class="skeleton-block" style="height:12px;width:90%;"></div>
+      </div>
+      <div class="card skeleton-card">
+        <div class="skeleton-block" style="height:104px;"></div>
+        <div class="skeleton-block" style="height:16px;width:70%;"></div>
+        <div class="skeleton-block" style="height:12px;width:90%;"></div>
+      </div>
+    </div>
+  </main>
+
+  <div class="photo-lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="photo-lightbox-box">
+      <div class="photo-lightbox-head">
+        <strong id="lightboxTitle" style="font-size:0.95rem;">Pratinjau Foto Barang</strong>
+        <button type="button" id="btnCloseLightbox" class="btn btn-outline btn-sm" aria-label="Tutup pratinjau foto">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <img id="lightboxImg" class="photo-lightbox-img" src="" alt="Pratinjau foto barang" />
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="color:#FFF;margin-bottom:12px;">
+            <span class="brand-icon" style="background:transparent;padding:0;overflow:hidden;"><img src="logo.png" alt="Logo KETEMU" style="width:100%;height:100%;object-fit:contain;display:block;" /></span>
+            <span>KETEMU</span>
+          </div>
+          <p style="font-size:0.9rem;max-width:340px;">Setiap Barang Punya Kesempatan untuk Kembali. Platform Lost &amp; Found berbasis komunitas dengan verifikasi kepemilikan berlapis.</p>
+        </div>
+        <div>
+          <h4>Navigasi</h4>
+          <ul class="footer-links">
+            <li><a href="explore.html">Cari Barang</a></li>
+            <li><a href="map.html">Peta Jakarta</a></li>
+            <li><a href="user/lost-report.html">Lapor Kehilangan</a></li>
+            <li><a href="user/found-report.html">Lapor Penemuan</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Keamanan</h4>
+          <ul class="footer-links">
+            <li><a href="how-it-works.html">Panduan Anti-Penipuan</a></li>
+            <li><a href="how-it-works.html#handover">Titik Serah Terima Aman</a></li>
+            <li><a href="about.html">Transparansi Data &amp; Dampak</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Wilayah Aktif</h4>
+          <p style="font-size:0.88rem;margin:0;">DKI Jakarta (Jakarta Pusat, Utara, Barat, Selatan, Timur, &amp; Kepulauan Seribu). Siap ekspansi nasional.</p>
+        </div>
+      </div>
+      <hr style="border:0;border-top:1px solid rgba(255,255,255,0.12);margin:32px 0 20px;" />
+      <div style="font-size:0.85rem;color:#9FB0A6;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <span>&copy; 2026 KETEMU — Lost &amp; Found Community Platform.</span>
+        <span>Privasi &amp; Keamanan Data Terproteksi.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="config/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script>
+    const photoCache_ = new Map();
+    let latestItems_ = [];
+
+    function applyMobileMenuState(isOpen) {
+      const btn = document.getElementById("mobileMenuBtn");
+      const drawer = document.getElementById("mobileDrawer");
+      if (!btn || !drawer) return;
+
+      const openBool = Boolean(isOpen);
+      drawer.classList.toggle("open", openBool);
+      drawer.style.display = openBool ? "flex" : "none";
+      btn.setAttribute("aria-expanded", String(openBool));
+
+      const icon = btn.querySelector("i");
+      if (icon) {
+        icon.className = openBool ? "fa-solid fa-xmark" : "fa-solid fa-bars";
+        icon.style.pointerEvents = "none";
+      }
+    }
+
+    function toggleMobileMenuDrawer(event) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        if (typeof event.stopImmediatePropagation === "function") {
+          event.stopImmediatePropagation();
+        }
+      }
+      const drawer = document.getElementById("mobileDrawer");
+      if (!drawer) return;
+      const currentlyOpen = drawer.classList.contains("open") || drawer.style.display === "flex";
+      applyMobileMenuState(!currentlyOpen);
+    }
+
+    document.addEventListener("click", function (e) {
+      const drawer = document.getElementById("mobileDrawer");
+      if (!drawer) return;
+      const isOpen = drawer.classList.contains("open") || drawer.style.display === "flex";
+      if (!isOpen) return;
+
+      if (e.target.closest("#mobileMenuBtn")) return;
+      if (e.target.closest("#mobileDrawer a")) {
+        applyMobileMenuState(false);
+        return;
+      }
+      if (!e.target.closest("#mobileDrawer")) {
+        applyMobileMenuState(false);
+      }
+    }, true);
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 1080) {
+        applyMobileMenuState(false);
+      }
+    });
+
+    function syncQuickTypePills(selectedType) {
+      const normalized = String(selectedType || "ALL").toUpperCase();
+      document.querySelectorAll("[data-quick-type]").forEach(btn => {
+        const isActive = btn.getAttribute("data-quick-type") === normalized;
+        btn.classList.toggle("active", isActive);
+      });
+    }
+
+    function syncQueryUrl() {
+      const q = document.getElementById("filterQ").value.trim();
+      const type = document.getElementById("filterType").value;
+      const city = document.getElementById("filterCity").value;
+      const categoryId = document.getElementById("filterCategory").value;
+      const params = new URLSearchParams();
+      if (q) params.set("q", q);
+      if (type && type !== "ALL") params.set("type", type);
+      if (city) params.set("city", city);
+      if (categoryId) params.set("category", categoryId);
+      const qs = params.toString();
+      window.history.replaceState({}, "", qs ? `explore.html?${qs}` : "explore.html");
+    }
+
+    function openLightbox(title, src) {
+      if (!src) return;
+      document.getElementById("lightboxTitle").textContent = title || "Pratinjau Foto Barang";
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("photoLightbox").classList.add("open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("photoLightbox").classList.remove("open");
+      document.getElementById("lightboxImg").src = "";
+    }
+
+    function formatItemDate(item) {
+      const raw = item.date || item.found_date || item.lost_date || "";
+      if (!raw) return "-";
+      const str = String(raw).trim();
+      return str.includes("T") ? str.split("T")[0] : str;
+    }
+
+    function isFoundItem(item) {
+      const id = item.id || item.lost_id || item.found_id || "";
+      return item.report_type === "FOUND" || String(id).toUpperCase().startsWith("FND-");
+    }
+
+    function getSortedItems(items) {
+      const mode = document.getElementById("sortOrder").value;
+      const copy = [...items];
+      if (mode === "found_first") {
+        copy.sort((a, b) => Number(isFoundItem(b)) - Number(isFoundItem(a)));
+      } else if (mode === "lost_first") {
+        copy.sort((a, b) => Number(isFoundItem(a)) - Number(isFoundItem(b)));
+      }
+      return copy;
+    }
+
+    async function loadReportPhotoUrl(item) {
+      const fileId = (item && (item.photo_file_id || item.file_id)) || "";
+      const reportId = (item && (item.id || item.lost_id || item.found_id)) || "";
+      if (!fileId && !reportId) return "";
+
+      const cacheKey = fileId || `ID:${reportId}`;
+      if (photoCache_.has(cacheKey)) {
+        return photoCache_.get(cacheKey);
+      }
+
+      try {
+        const res = await KetemuAPI.request("getReportPhoto", {
+          file_id: fileId,
+          id: reportId
+        });
+        const url = (res && res.has_photo && res.data_url) ? res.data_url : "";
+        photoCache_.set(cacheKey, url);
+        return url;
+      } catch (_) {
+        photoCache_.set(cacheKey, "");
+        return "";
+      }
+    }
+
+    async function hydrateReportPhotos(container, items) {
+      if (!container || !Array.isArray(items)) return;
+      await Promise.all(items.map(async (item) => {
+        const id = item.id || item.lost_id || item.found_id;
+        if (!id) return;
+        const imgEl = container.querySelector(`[data-photo-for="${CSS.escape(id)}"]`);
+        const fallbackEl = container.querySelector(`[data-fallback-for="${CSS.escape(id)}"]`);
+        if (!imgEl) return;
+
+        const dataUrl = await loadReportPhotoUrl(item);
+        if (dataUrl) {
+          imgEl.src = dataUrl;
+          imgEl.style.display = "block";
+          imgEl.addEventListener("click", () => openLightbox(item.title, dataUrl));
+          if (fallbackEl) fallbackEl.style.display = "none";
+        } else {
+          imgEl.remove();
+        }
+      }));
+    }
+
+    function renderGridItems(rawList) {
+      const grid = document.getElementById("reportsGrid");
+      const list = getSortedItems(rawList);
+
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="card" style="grid-column:1/-1;text-align:center;padding:42px 24px;">
+            <i class="fa-solid fa-box-open" style="font-size:2.1rem;color:var(--color-text-muted);margin-bottom:12px;"></i>
+            <h3 style="margin-bottom:6px;">Tidak Ada Laporan yang Cocok</h3>
+            <p style="color:var(--color-text-muted);margin:0 0 16px;">
+              Coba ubah kata kunci, wilayah, atau kategori pencarian Anda.
+            </p>
+            <button type="button" id="btnEmptyReset" class="btn btn-outline btn-sm">
+              <i class="fa-solid fa-rotate-left"></i> Tampilkan Semua Laporan
+            </button>
+          </div>
+        `;
+        const emptyReset = document.getElementById("btnEmptyReset");
+        if (emptyReset) {
+          emptyReset.addEventListener("click", () => {
+            document.getElementById("btnResetFilters").click();
+          });
+        }
+        return;
+      }
+
+      grid.innerHTML = list.map(item => {
+        const id = item.id || item.lost_id || item.found_id || "";
+        const isFound = isFoundItem(item);
+        const badgeHtml = isFound
+          ? `<span class="badge badge-found"><i class="fa-solid fa-check-circle"></i> Ditemukan</span>`
+          : `<span class="badge badge-lost"><i class="fa-solid fa-magnifying-glass"></i> Hilang</span>`;
+        const catObj = (KETEMU_CONFIG.CATEGORIES || []).find(c => c.id === item.category_id);
+        const iconClass = catObj ? catObj.icon : "fa-box-open";
+        const catName = KetemuUI.getCategoryName(item.category_id);
+        const cityLabel = item.city || "DKI Jakarta";
+        const dateText = formatItemDate(item);
+        const extraInfo = [item.brand, item.color].filter(Boolean).join(" • ");
+
+        return `
+          <article class="card report-card-item">
+            <div>
+              <div class="report-media-frame">
+                <img
+                  class="report-thumb"
+                  data-photo-for="${KetemuUI.escapeHTML(id)}"
+                  alt="${KetemuUI.escapeHTML(item.title || "Foto barang")}"
+                  loading="lazy"
+                />
+                <div class="report-thumb-fallback" data-fallback-for="${KetemuUI.escapeHTML(id)}">
+                  <i class="fa-solid ${KetemuUI.escapeHTML(iconClass)}"></i>
+                  <span>${KetemuUI.escapeHTML(catName)} • ${KetemuUI.escapeHTML(cityLabel)}</span>
+                </div>
+              </div>
+
+              <div class="report-badge-row">
+                ${badgeHtml}
+                ${item.is_demo ? '<span class="badge badge-demo">DEMO</span>' : ''}
+              </div>
+
+              <h3 class="report-title-text">
+                ${KetemuUI.escapeHTML(item.title || "Tanpa Judul")}
+              </h3>
+
+              <p class="report-desc-text">
+                ${KetemuUI.escapeHTML(item.public_description || "Tidak ada deskripsi publik tambahan.")}
+              </p>
+
+              ${extraInfo ? `
+                <div class="report-attr-box">
+                  <strong>Atribut:</strong> ${KetemuUI.escapeHTML(extraInfo)}
+                </div>
+              ` : ''}
+
+              <div class="report-meta-list">
+                <div class="report-meta-line">
+                  <i class="fa-solid fa-location-dot"></i>
+                  <span>${KetemuUI.escapeHTML(item.approximate_location || "-")} (${KetemuUI.escapeHTML(cityLabel)})</span>
+                </div>
+                <div class="report-meta-line">
+                  <i class="fa-regular fa-calendar"></i>
+                  <span>${KetemuUI.escapeHTML(dateText)} • ${KetemuUI.escapeHTML(catName)}</span>
+                </div>
+              </div>
+            </div>
+
+            <a href="detail.html?id=${encodeURIComponent(id)}" class="btn btn-outline btn-sm report-card-cta" style="width:100%;">
+              ${isFound ? "Detail & Klaim" : "Lihat Detail"}
+            </a>
+          </article>
+        `;
+      }).join("");
+
+      hydrateReportPhotos(grid, list);
+    }
+
+    async function loadReports(updateUrl = true) {
+      const grid = document.getElementById("reportsGrid");
+      const summary = document.getElementById("resultSummary");
+      const q = document.getElementById("filterQ").value.trim();
+      const type = document.getElementById("filterType").value;
+      const city = document.getElementById("filterCity").value;
+      const categoryId = document.getElementById("filterCategory").value;
+
+      syncQuickTypePills(type);
+      if (updateUrl) syncQueryUrl();
+
+      summary.textContent = "Mencari laporan...";
+      grid.innerHTML = `
+        <div class="card skeleton-card">
+          <div class="skeleton-block" style="height:104px;"></div>
+          <div class="skeleton-block" style="height:16px;width:70%;"></div>
+          <div class="skeleton-block" style="height:12px;width:90%;"></div>
+        </div>
+        <div class="card skeleton-card">
+          <div class="skeleton-block" style="height:104px;"></div>
+          <div class="skeleton-block" style="height:16px;width:70%;"></div>
+          <div class="skeleton-block" style="height:12px;width:90%;"></div>
+        </div>
+        <div class="card skeleton-card">
+          <div class="skeleton-block" style="height:104px;"></div>
+          <div class="skeleton-block" style="height:16px;width:70%;"></div>
+          <div class="skeleton-block" style="height:12px;width:90%;"></div>
+        </div>
+        <div class="card skeleton-card">
+          <div class="skeleton-block" style="height:104px;"></div>
+          <div class="skeleton-block" style="height:16px;width:70%;"></div>
+          <div class="skeleton-block" style="height:12px;width:90%;"></div>
+        </div>
+      `;
+
+      try {
+        const items = await KetemuAPI.request("getReportsPublic", {
+          q,
+          type,
+          city,
+          category_id: categoryId
+        });
+
+        const list = Array.isArray(items) ? items : [];
+        latestItems_ = list;
+        const hasFilter = Boolean(q || (type && type !== "ALL") || city || categoryId);
+        summary.textContent = hasFilter
+          ? `Menampilkan ${list.length} laporan sesuai filter`
+          : `Menampilkan ${list.length} laporan publik aktif`;
+
+        renderGridItems(list);
+      } catch (err) {
+        latestItems_ = [];
+        summary.textContent = "Gagal memuat laporan";
+        grid.innerHTML = `
+          <div class="card" style="grid-column:1/-1;color:var(--color-danger);">
+            <strong>Gagal memuat data:</strong> ${KetemuUI.escapeHTML(err.message || "Terjadi kesalahan.")}
+          </div>
+        `;
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      applyMobileMenuState(false);
+
+      const citySelect = document.getElementById("filterCity");
+      citySelect.innerHTML = `<option value="">Semua Wilayah</option>` + (KETEMU_CONFIG.CITIES || []).map(c =>
+        `<option value="${KetemuUI.escapeHTML(c)}">${KetemuUI.escapeHTML(c)}</option>`
+      ).join("");
+
+      const catSelect = document.getElementById("filterCategory");
+      catSelect.innerHTML = `<option value="">Semua Kategori</option>` + (KETEMU_CONFIG.CATEGORIES || []).map(c =>
+        `<option value="${KetemuUI.escapeHTML(c.id)}">${KetemuUI.escapeHTML(c.name)}</option>`
+      ).join("");
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("q")) document.getElementById("filterQ").value = params.get("q");
+      if (params.get("type")) document.getElementById("filterType").value = params.get("type").toUpperCase();
+      if (params.get("city")) document.getElementById("filterCity").value = params.get("city");
+      if (params.get("category")) document.getElementById("filterCategory").value = params.get("category");
+
+      document.querySelectorAll("[data-quick-type]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const nextType = btn.getAttribute("data-quick-type") || "ALL";
+          document.getElementById("filterType").value = nextType;
+          loadReports(true);
+        });
+      });
+
+      document.getElementById("filterForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        loadReports(true);
+      });
+
+      document.getElementById("sortOrder").addEventListener("change", () => {
+        renderGridItems(latestItems_);
+      });
+
+      document.getElementById("btnResetFilters").addEventListener("click", () => {
+        document.getElementById("filterQ").value = "";
+        document.getElementById("filterType").value = "ALL";
+        document.getElementById("filterCity").value = "";
+        document.getElementById("filterCategory").value = "";
+        document.getElementById("sortOrder").value = "default";
+        window.history.replaceState({}, "", "explore.html");
+        loadReports(false);
+      });
+
+      document.getElementById("btnCloseLightbox").addEventListener("click", closeLightbox);
+      document.getElementById("photoLightbox").addEventListener("click", (e) => {
+        if (e.target.id === "photoLightbox") closeLightbox();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeLightbox();
+      });
+
+      loadReports(false);
+    });
+  </script>
+</body>
+</html>

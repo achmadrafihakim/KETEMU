@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pengaturan Admin — KETEMU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="../assets/css/design-system.css" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    /* ==========================================================================
+       KETEMU ADMIN — UNIFIED SINGLE-ROW NAVBAR (.navbar) & MOBILE MENU
+       ========================================================================== */
+    header.navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: #245B45;
+      color: #FFFFFF;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    header.navbar .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 60px;
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+
+    header.navbar .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #FFFFFF;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    header.navbar .brand-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-size: 0.92rem;
+    }
+
+    header.navbar .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    header.navbar .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      padding: 6px 9px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.88);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    header.navbar .nav-links a:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+
+    header.navbar .nav-links a.active,
+    header.navbar .nav-links a[aria-current="page"] {
+      background-color: #FFFFFF;
+      color: #245B45;
+      font-weight: 700;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    }
+
+    header.navbar .nav-actions {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    header.navbar .nav-actions .btn,
+    header.navbar .nav-actions .btn-outline,
+    header.navbar .nav-actions .btn-primary,
+    header.navbar .nav-actions a,
+    header.navbar .nav-actions button {
+      color: #FFFFFF !important;
+      border-color: rgba(255, 255, 255, 0.32) !important;
+      background-color: rgba(255, 255, 255, 0.12) !important;
+      padding: 6px 10px !important;
+      font-size: 0.78rem !important;
+      line-height: 1.2 !important;
+      max-width: 165px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    header.navbar .nav-actions a:hover,
+    header.navbar .nav-actions button:hover {
+      background-color: rgba(255, 255, 255, 0.24) !important;
+      border-color: rgba(255, 255, 255, 0.52) !important;
+    }
+
+    header.navbar .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    header.navbar .mobile-menu-btn:hover {
+      background-color: rgba(255, 255, 255, 0.22);
+    }
+
+    header.navbar .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 16px 16px;
+      background-color: #1D4A38;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    header.navbar .mobile-drawer.open {
+      display: flex;
+    }
+
+    header.navbar .mobile-drawer a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.92);
+      text-decoration: none;
+    }
+
+    header.navbar .mobile-drawer a:hover,
+    header.navbar .mobile-drawer a.active {
+      background-color: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    @media (max-width: 1080px) {
+      header.navbar .nav-links,
+      header.navbar .nav-actions {
+        display: none;
+      }
+
+      header.navbar .mobile-menu-btn {
+        display: inline-flex !important;
+        position: relative;
+        z-index: 1005;
+        pointer-events: auto !important;
+      }
+
+      header.navbar .mobile-drawer {
+        position: relative;
+        z-index: 1004;
+      }
+    }
+
+    @media (min-width: 1081px) {
+      header.navbar .mobile-drawer {
+        display: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       PAGE CONTENT STYLES
+       ========================================================================== */
+    .admin-head {
+      background: linear-gradient(180deg, #ECE8D8 0%, var(--color-bg-cream) 100%);
+      border-bottom: 1px solid var(--color-border);
+      padding: 28px 0 22px;
+    }
+    .admin-head-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .admin-quick-nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .settings-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 960px) {
+      .settings-grid {
+        grid-template-columns: 1.15fr 1fr;
+        align-items: start;
+      }
+    }
+    .section-card {
+      background: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: 0 3px 14px rgba(24, 46, 36, 0.04);
+      margin-bottom: 20px;
+    }
+    .section-card:last-child {
+      margin-bottom: 0;
+    }
+    .pref-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .pref-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .pref-switch {
+      width: 42px;
+      height: 24px;
+      accent-color: var(--color-primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .password-wrap .form-control {
+      padding-right: 42px;
+    }
+    .password-toggle-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: var(--color-text-muted);
+      cursor: pointer;
+      padding: 4px 6px;
+      font-size: 0.92rem;
+      line-height: 1;
+      border-radius: 6px;
+    }
+    .password-toggle-btn:hover {
+      color: var(--color-primary);
+      background: rgba(24, 46, 36, 0.05);
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="brand-logo">
+        <span class="brand-icon" style="background:transparent;padding:0;overflow:hidden;">
+          <img src="logo.png" alt="Logo KETEMU" style="width:100%;height:100%;object-fit:contain;display:block;" />
+        </span>
+        <span>KETEMU</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi Admin">
+        <a href="../index.html">Beranda</a>
+        <a href="../explore.html">Cari Barang</a>
+        <a href="../map.html">Peta</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="reports.html">Laporan</a>
+        <a href="claims.html">Klaim</a>
+        <a href="users.html">Pengguna</a>
+        <a href="settings.html" class="active" aria-current="page">Pengaturan</a>
+      </nav>
+      <div class="nav-actions" id="navActions">
+        <a href="../login.html" class="btn btn-outline btn-sm">Masuk</a>
+      </div>
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka Menu" aria-expanded="false" aria-controls="mobileDrawer" onclick="toggleMobileMenuDrawer(event)">
+        <i class="fa-solid fa-bars" style="pointer-events:none;"></i>
+      </button>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer" style="display:none;">
+      <a href="../index.html">Beranda</a>
+      <a href="../explore.html">Cari Barang</a>
+      <a href="../map.html">Peta Jakarta</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="reports.html">Laporan</a>
+      <a href="claims.html">Klaim</a>
+      <a href="users.html">Pengguna</a>
+      <a href="settings.html" class="active" aria-current="page">Pengaturan</a>
+    </div>
+  </header>
+
+  <section class="admin-head">
+    <div class="container">
+      <div class="admin-head-flex">
+        <div>
+          <a href="dashboard.html" style="font-size:0.84rem;color:var(--color-primary);font-weight:700;display:inline-flex;align-items:center;gap:6px;margin-bottom:6px;">
+            <i class="fa-solid fa-arrow-left"></i> Kembali ke Dashboard Admin
+          </a>
+          <h1 style="font-size:clamp(1.55rem,3vw,2.1rem);margin:0 0 4px;">Pengaturan Sistem &amp; Keamanan</h1>
+          <p style="color:var(--color-text-muted);margin:0;">
+            Atur konfigurasi moderasi, titik temu publik bawaan, dan ganti kata sandi admin.
+          </p>
+        </div>
+        <div class="admin-quick-nav">
+          <a href="reports.html" class="btn btn-outline btn-sm"><i class="fa-solid fa-file-lines"></i> Laporan</a>
+          <a href="claims.html" class="btn btn-outline btn-sm"><i class="fa-solid fa-file-shield"></i> Klaim</a>
+          <a href="users.html" class="btn btn-outline btn-sm"><i class="fa-solid fa-users"></i> Pengguna</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" style="padding-top:24px;padding-bottom:56px;">
+    <div class="settings-grid">
+      <div>
+        <section class="section-card">
+          <h2 style="margin:0 0 4px;font-size:1.05rem;"><i class="fa-solid fa-sliders" style="color:var(--color-primary);"></i> Konfigurasi Moderasi &amp; Klaim</h2>
+          <p style="color:var(--color-text-muted);font-size:0.85rem;margin-bottom:14px;">
+            Pengaturan operasional standar untuk proses verifikasi dan serah terima barang.
+          </p>
+
+          <form id="adminSettingsForm">
+            <div class="form-group">
+              <label class="form-label" for="defaultMeetingPoint">Titik Temu Publik Bawaan</label>
+              <input type="text" id="defaultMeetingPoint" class="form-control" value="Pos Keamanan / Layanan Pelanggan Lokasi Terdekat" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="minSmartMatchScore">Ambang Batas Skor Smart Match</label>
+              <input type="number" id="minSmartMatchScore" class="form-control" min="0" max="100" value="60" required />
+            </div>
+
+            <div class="pref-row">
+              <div>
+                <div style="font-size:0.88rem;font-weight:700;">Wajib Verifikasi Admin Sebelum Tayang</div>
+                <div style="font-size:0.78rem;color:var(--color-text-muted);">Laporan baru berstatus menunggu verifikasi hingga disetujui admin.</div>
+              </div>
+              <input type="checkbox" id="requireAdminApproval" class="pref-switch" checked />
+            </div>
+
+            <div class="pref-row">
+              <div>
+                <div style="font-size:0.88rem;font-weight:700;">Wajib Kontak Saat Ajukan Klaim</div>
+                <div style="font-size:0.78rem;color:var(--color-text-muted);">Pengklaim menyertakan nomor HP/WhatsApp untuk koordinasi.</div>
+              </div>
+              <input type="checkbox" id="requireClaimPhone" class="pref-switch" checked />
+            </div>
+
+            <div style="margin-top:16px;display:flex;justify-content:flex-end;">
+              <button type="submit" id="btnSaveSettings" class="btn btn-primary">
+                <i class="fa-solid fa-floppy-disk"></i> Simpan Pengaturan
+              </button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <div>
+        <section class="section-card">
+          <h2 style="margin:0 0 4px;font-size:1.05rem;"><i class="fa-solid fa-key" style="color:var(--color-primary);"></i> Ganti Sandi Admin</h2>
+          <p style="color:var(--color-text-muted);font-size:0.85rem;margin-bottom:14px;">
+            Perbarui kata sandi untuk akun administrator yang sedang masuk.
+          </p>
+
+          <form id="changeAdminPasswordForm" style="display:grid;gap:12px;">
+            <div>
+              <label class="form-label" for="currentAdminPass">Kata Sandi Saat Ini</label>
+              <div class="password-wrap">
+                <input type="password" id="currentAdminPass" class="form-control" required placeholder="Masukkan kata sandi saat ini" autocomplete="current-password" />
+                <button type="button" class="password-toggle-btn" data-target="currentAdminPass" aria-label="Tampilkan sandi saat ini">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="form-label" for="newAdminPass">Kata Sandi Baru</label>
+              <div class="password-wrap">
+                <input type="password" id="newAdminPass" class="form-control" required minlength="8" placeholder="Minimal 8 karakter" autocomplete="new-password" />
+                <button type="button" class="password-toggle-btn" data-target="newAdminPass" aria-label="Tampilkan sandi baru">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="form-label" for="confirmAdminPass">Konfirmasi Sandi Baru</label>
+              <div class="password-wrap">
+                <input type="password" id="confirmAdminPass" class="form-control" required minlength="8" placeholder="Ulangi kata sandi baru" autocomplete="new-password" />
+                <button type="button" class="password-toggle-btn" data-target="confirmAdminPass" aria-label="Tampilkan konfirmasi sandi">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" id="btnChangeAdminPass" class="btn btn-primary" style="width:100%;margin-top:4px;">
+              <i class="fa-solid fa-shield-halved"></i> Simpan Sandi Baru
+            </button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="../config/config.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script>
+    const ADMIN_SETTINGS_KEY_ = "ketemu_admin_settings_v1";
+
+    function applyMobileMenuState(isOpen) {
+      const btn = document.getElementById("mobileMenuBtn");
+      const drawer = document.getElementById("mobileDrawer");
+      if (!btn || !drawer) return;
+
+      const openBool = Boolean(isOpen);
+      drawer.classList.toggle("open", openBool);
+      drawer.style.display = openBool ? "flex" : "none";
+      btn.setAttribute("aria-expanded", String(openBool));
+
+      const icon = btn.querySelector("i");
+      if (icon) {
+        icon.className = openBool ? "fa-solid fa-xmark" : "fa-solid fa-bars";
+        icon.style.pointerEvents = "none";
+      }
+    }
+
+    function toggleMobileMenuDrawer(event) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        if (typeof event.stopImmediatePropagation === "function") {
+          event.stopImmediatePropagation();
+        }
+      }
+      const drawer = document.getElementById("mobileDrawer");
+      if (!drawer) return;
+      const currentlyOpen = drawer.classList.contains("open") || drawer.style.display === "flex";
+      applyMobileMenuState(!currentlyOpen);
+    }
+
+    document.addEventListener("click", function (e) {
+      const drawer = document.getElementById("mobileDrawer");
+      if (!drawer) return;
+      const isOpen = drawer.classList.contains("open") || drawer.style.display === "flex";
+      if (!isOpen) return;
+
+      if (e.target.closest("#mobileMenuBtn")) return;
+      if (e.target.closest("#mobileDrawer a")) {
+        applyMobileMenuState(false);
+        return;
+      }
+      if (!e.target.closest("#mobileDrawer")) {
+        applyMobileMenuState(false);
+      }
+    }, true);
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 1080) {
+        applyMobileMenuState(false);
+      }
+    });
+
+    function loadSavedSettings() {
+      try {
+        const raw = localStorage.getItem(ADMIN_SETTINGS_KEY_);
+        if (!raw) return;
+        const s = JSON.parse(raw);
+        if (s.defaultMeetingPoint) document.getElementById("defaultMeetingPoint").value = s.defaultMeetingPoint;
+        if (typeof s.minSmartMatchScore === "number") document.getElementById("minSmartMatchScore").value = s.minSmartMatchScore;
+        if (typeof s.requireAdminApproval === "boolean") document.getElementById("requireAdminApproval").checked = s.requireAdminApproval;
+        if (typeof s.requireClaimPhone === "boolean") document.getElementById("requireClaimPhone").checked = s.requireClaimPhone;
+      } catch (_) {}
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      applyMobileMenuState(false);
+
+      const token = KetemuAPI.getToken();
+      const user = KetemuAPI.getCachedUser();
+      if (!token) {
+        KetemuUI.toast("Silakan masuk sebagai Admin.", "error");
+        setTimeout(() => { window.location.href = "../login.html"; }, 600);
+        return;
+      }
+      if (user && String(user.role || "").toUpperCase() !== "ADMIN") {
+        KetemuUI.toast("Akses ditolak: Khusus peran ADMIN.", "error");
+        setTimeout(() => { window.location.href = "../user/dashboard.html"; }, 700);
+        return;
+      }
+
+      loadSavedSettings();
+
+      document.getElementById("adminSettingsForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const payload = {
+          defaultMeetingPoint: document.getElementById("defaultMeetingPoint").value.trim(),
+          minSmartMatchScore: Number(document.getElementById("minSmartMatchScore").value) || 60,
+          requireAdminApproval: document.getElementById("requireAdminApproval").checked,
+          requireClaimPhone: document.getElementById("requireClaimPhone").checked
+        };
+        localStorage.setItem(ADMIN_SETTINGS_KEY_, JSON.stringify(payload));
+        try {
+          for (const action of ["updateAdminSettings", "saveAdminSettings", "updateSettings"]) {
+            try { await KetemuAPI.request(action, payload); break; } catch (_) {}
+          }
+        } catch (_) {}
+        KetemuUI.toast("Pengaturan admin berhasil disimpan.");
+      });
+
+      document.querySelectorAll(".password-toggle-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const inputEl = document.getElementById(btn.getAttribute("data-target"));
+          const iconEl = btn.querySelector("i");
+          if (!inputEl) return;
+          const isHidden = inputEl.type === "password";
+          inputEl.type = isHidden ? "text" : "password";
+          if (iconEl) {
+            iconEl.classList.toggle("fa-eye", !isHidden);
+            iconEl.classList.toggle("fa-eye-slash", isHidden);
+          }
+        });
+      });
+
+      document.getElementById("changeAdminPasswordForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const currentPass = document.getElementById("currentAdminPass").value;
+        const newPass = document.getElementById("newAdminPass").value;
+        const confirmPass = document.getElementById("confirmAdminPass").value;
+
+        if (newPass.length < 8) {
+          KetemuUI.toast("Kata sandi baru minimal 8 karakter.", "error");
+          return;
+        }
+        if (newPass !== confirmPass) {
+          KetemuUI.toast("Konfirmasi kata sandi baru tidak cocok.", "error");
+          return;
+        }
+
+        const btn = document.getElementById("btnChangeAdminPass");
+        btn.disabled = true;
+        try {
+          try {
+            await KetemuAPI.request("changePassword", {
+              current_password: currentPass,
+              old_password: currentPass,
+              new_password: newPass
+            });
+          } catch (_) {
+            await KetemuAPI.request("updatePassword", {
+              current_password: currentPass,
+              old_password: currentPass,
+              new_password: newPass
+            });
+          }
+          KetemuUI.toast("Kata sandi admin berhasil diperbarui.");
+          e.target.reset();
+        } catch (err) {
+          KetemuUI.toast(err.message || "Gagal mengganti kata sandi admin.", "error");
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manajemen Klaim Admin — KETEMU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="../assets/css/design-system.css" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    /* ==========================================================================
+       KETEMU ADMIN — UNIFIED SINGLE-ROW NAVBAR (.navbar) & MOBILE MENU
+       ========================================================================== */
+    header.navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: #245B45;
+      color: #FFFFFF;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    header.navbar .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 60px;
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+
+    header.navbar .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #FFFFFF;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    header.navbar .brand-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-size: 0.92rem;
+    }
+
+    header.navbar .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    header.navbar .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      padding: 6px 9px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.88);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    header.navbar .nav-links a:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+
+    header.navbar .nav-links a.active,
+    header.navbar .nav-links a[aria-current="page"] {
+      background-color: #FFFFFF;
+      color: #245B45;
+      font-weight: 700;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    }
+
+    header.navbar .nav-actions {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    header.navbar .nav-actions .btn,
+    header.navbar .nav-actions .btn-outline,
+    header.navbar .nav-actions .btn-primary,
+    header.navbar .nav-actions a,
+    header.navbar .nav-actions button {
+      color: #FFFFFF !important;
+      border-color: rgba(255, 255, 255, 0.32) !important;
+      background-color: rgba(255, 255, 255, 0.12) !important;
+      padding: 6px 10px !important;
+      font-size: 0.78rem !important;
+      line-height: 1.2 !important;
+      max-width: 165px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    header.navbar .nav-actions a:hover,
+    header.navbar .nav-actions button:hover {
+      background-color: rgba(255, 255, 255, 0.24) !important;
+      border-color: rgba(255, 255, 255, 0.52) !important;
+    }
+
+    header.navbar .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    header.navbar .mobile-menu-btn:hover {
+      background-color: rgba(255, 255, 255, 0.22);
+    }
+
+    header.navbar .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 16px 16px;
+      background-color: #1D4A38;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    header.navbar .mobile-drawer.open {
+      display: flex;
+    }
+
+    header.navbar .mobile-drawer a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.92);
+      text-decoration: none;
+    }
+
+    header.navbar .mobile-drawer a:hover,
+    header.navbar .mobile-drawer a.active {
+      background-color: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    @media (max-width: 1080px) {
+      header.navbar .nav-links,
+      header.navbar .nav-actions {
+        display: none;
+      }
+
+      header.navbar .mobile-menu-btn {
+        display: inline-flex !important;
+        position: relative;
+        z-index: 1005;
+        pointer-events: auto !important;
+      }
+
+      header.navbar .mobile-drawer {
+        position: relative;
+        z-index: 1004;
+      }
+    }
+
+    @media (min-width: 1081px) {
+      header.navbar .mobile-drawer {
+        display: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       PAGE CONTENT STYLES
+       ========================================================================== */
+    .admin-head {
+      background: linear-gradient(180deg, #ECE8D8 0%, var(--color-bg-cream) 100%);
+      border-bottom: 1px solid var(--color-border);
+      padding: 28px 0 22px;
+    }
+    .admin-head-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .admin-quick-nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .section-card {
+      background: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: 0 3px 14px rgba(24, 46, 36, 0.04);
+      margin-bottom: 22px;
+    }
+    .toolbar-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    @media (min-width: 768px) {
+      .toolbar-row {
+        grid-template-columns: 1fr 1.5fr auto;
+        align-items: end;
+      }
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background: var(--color-white);
+    }
+    table.ketemu-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    table.ketemu-table th,
+    table.ketemu-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--color-border);
+      vertical-align: middle;
+    }
+    table.ketemu-table th {
+      background: #F4F1E6;
+      color: var(--color-text-dark);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    table.ketemu-table tr:last-child td {
+      border-bottom: none;
+    }
+    table.ketemu-table tbody tr:hover {
+      background: #FAF8F1;
+    }
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 150px;
+    }
+    .action-row {
+      display: flex;
+      gap: 5px;
+    }
+    .action-btn-xs {
+      padding: 4px 8px;
+      font-size: 0.75rem;
+      line-height: 1.25;
+      border-radius: 7px;
+      white-space: nowrap;
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .assign-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 768px) {
+      .assign-grid {
+        grid-template-columns: 1fr 1fr 1.4fr auto;
+        align-items: end;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="brand-logo">
+        <span class="brand-icon" style="background:transparent;padding:0;overflow:hidden;">
+          <img src="logo.png" alt="Logo KETEMU" style="width:100%;height:100%;object-fit:contain;display:block;" />
+        </span>
+        <span>KETEMU</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi Admin">
+        <a href="../index.html">Beranda</a>
+        <a href="../explore.html">Cari Barang</a>
+        <a href="../map.html">Peta</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="reports.html">Laporan</a>
+        <a href="claims.html" class="active" aria-current="page">Klaim</a>
+        <a href="users.html">Pengguna</a>
+        <a href="settings.html">Pengaturan</a>
+      </nav>
+      <div class="nav-actions" id="navActions">
+        <a href="../login.html" class="btn btn-outline btn-sm">Masuk</a>
+      </div>
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka Menu" aria-expanded="false" aria-controls="mobileDrawer" onclick="toggleMobileMenuDrawer(event)">
+        <i class="fa-solid fa-bars" style="pointer-events:none;"></i>
+      </button>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer" style="display:none;">
+      <a href="../index.html">Beranda</a>
+      <a href="../explore.html">Cari Barang</a>
+      <a href="../map.html">Peta Jakarta</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="reports.html">Laporan</a>
+      <a href="claims.html" class="active" aria-current="page">Klaim</a>
+      <a href="users.html">Pengguna</a>
+      <a href="settings.html">Pengaturan</a>
+    </div>
+  </header>
+
+  <section class="admin-head">
+    <div class="container">
+      <div class="admin-head-flex">
+        <div>
+          <a href="dashboard.html" style="font-size:0.84rem;color:var(--color-primary);font-weight:700;display:inline-flex;align-items:center;gap:6px;margin-bottom:6px;">
+            <i class="fa-solid fa-arrow-left"></i> Kembali ke Dashboard Admin
+          </a>
+          <h1 style="font-size:clamp(1.55rem,3vw,2.1rem);margin:0 0 4px;">Manajemen Klaim</h1>
+          <p style="color:var(--color-text-muted);margin:0;">
+            Verifikasi klaim kepemilikan barang, atur titik temu publik, dan tugaskan petugas verifikasi.
+          </p>
+        </div>
+        <div class="admin-quick-nav">
+          <a href="reports.html" class="btn btn-outline btn-sm"><i class="fa-solid fa-file-lines"></i> Laporan</a>
+          <a href="users.html" class="btn btn-outline btn-sm"><i class="fa-solid fa-users"></i> Pengguna</a>
+          <a href="settings.html" class="btn btn-outline btn-sm"><i class="fa-solid fa-gear"></i> Pengaturan</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" style="padding-top:24px;padding-bottom:56px;">
+    <section class="section-card">
+      <h2 style="margin:0 0 4px;font-size:1.05rem;"><i class="fa-solid fa-user-check" style="color:var(--color-primary);"></i> Penugasan Petugas ke Klaim</h2>
+      <p style="color:var(--color-text-muted);font-size:0.85rem;margin-bottom:14px;">
+        Tetapkan ID petugas dan lokasi titik temu publik untuk memproses klaim.
+      </p>
+      <form id="assignClaimForm" class="assign-grid">
+        <div>
+          <label class="form-label" for="claimIdInput">ID Klaim</label>
+          <input type="text" id="claimIdInput" class="form-control" required placeholder="Contoh: CLM-1234ABCD" />
+        </div>
+        <div>
+          <label class="form-label" for="officerIdInput">ID Petugas</label>
+          <input type="text" id="officerIdInput" class="form-control" required value="OFC-01" placeholder="Contoh: OFC-01" />
+        </div>
+        <div>
+          <label class="form-label" for="meetingPointInput">Titik Temu Publik</label>
+          <input type="text" id="meetingPointInput" class="form-control" value="Pos Keamanan / Layanan Pelanggan Lokasi Terdekat" />
+        </div>
+        <div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">
+            <i class="fa-solid fa-paper-plane"></i> Tugaskan
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section class="section-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+        <div>
+          <h2 style="margin:0 0 2px;font-size:1.08rem;"><i class="fa-solid fa-file-shield" style="color:var(--color-primary);"></i> Daftar Klaim Masuk</h2>
+          <small style="color:var(--color-text-muted);">Setujui atau tolak klaim yang menunggu verifikasi</small>
+        </div>
+        <span id="claimsCountBadge" class="badge badge-trust" style="font-size:0.8rem;padding:6px 12px;">Memuat data...</span>
+      </div>
+
+      <div class="toolbar-row">
+        <div>
+          <label class="form-label" for="filterClaimStatus">Status Klaim</label>
+          <select id="filterClaimStatus" class="form-control">
+            <option value="ALL" selected>Semua Status</option>
+            <option value="MENUNGGU_VERIFIKASI">Menunggu Verifikasi</option>
+            <option value="APPROVED">Disetujui (APPROVED)</option>
+            <option value="REJECTED">Ditolak (REJECTED)</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label" for="filterClaimQuery">Cari ID Klaim / ID Temuan / Jawaban</label>
+          <input type="text" id="filterClaimQuery" class="form-control" placeholder="Contoh: CLM- atau FND-" />
+        </div>
+        <div>
+          <button type="button" id="btnReloadClaims" class="btn btn-primary" style="width:100%;">
+            <i class="fa-solid fa-rotate"></i> Muat Ulang
+          </button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="ketemu-table">
+          <thead>
+            <tr>
+              <th>ID Klaim</th>
+              <th>ID Temuan</th>
+              <th>Kontak</th>
+              <th>Jawaban Verifikasi</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="claimsTbody">
+            <tr>
+              <td colspan="6" style="text-align:center;color:var(--color-text-muted);padding:24px;">
+                Memuat data klaim...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="../config/config.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script>
+    let allClaims_ = [];
+
+    function applyMobileMenuState(isOpen) {
+      const btn = document.getElementById("mobileMenuBtn");
+      const drawer = document.getElementById("mobileDrawer");
+      if (!btn || !drawer) return;
+
+      const openBool = Boolean(isOpen);
+      drawer.classList.toggle("open", openBool);
+      drawer.style.display = openBool ? "flex" : "none";
+      btn.setAttribute("aria-expanded", String(openBool));
+
+      const icon = btn.querySelector("i");
+      if (icon) {
+        icon.className = openBool ? "fa-solid fa-xmark" : "fa-solid fa-bars";
+        icon.style.pointerEvents = "none";
+      }
+    }
+
+    function toggleMobileMenuDrawer(event) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        if (typeof event.stopImmediatePropagation === "function") {
+          event.stopImmediatePropagation();
+        }
+      }
+      const drawer = document.getElementById("mobileDrawer");
+      if (!drawer) return;
+      const currentlyOpen = drawer.classList.contains("open") || drawer.style.display === "flex";
+      applyMobileMenuState(!currentlyOpen);
+    }
+
+    document.addEventListener("click", function (e) {
+      const drawer = document.getElementById("mobileDrawer");
+      if (!drawer) return;
+      const isOpen = drawer.classList.contains("open") || drawer.style.display === "flex";
+      if (!isOpen) return;
+
+      if (e.target.closest("#mobileMenuBtn")) return;
+      if (e.target.closest("#mobileDrawer a")) {
+        applyMobileMenuState(false);
+        return;
+      }
+      if (!e.target.closest("#mobileDrawer")) {
+        applyMobileMenuState(false);
+      }
+    }, true);
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 1080) {
+        applyMobileMenuState(false);
+      }
+    });
+
+    function extractPhone(c) {
+      return String(c.claimant_phone || c.phone || c.phone_number || c.whatsapp || "").trim();
+    }
+
+    function renderClaimsTable() {
+      const tbody = document.getElementById("claimsTbody");
+      const badge = document.getElementById("claimsCountBadge");
+      const statusFilter = document.getElementById("filterClaimStatus").value;
+      const query = document.getElementById("filterClaimQuery").value.trim().toLowerCase();
+
+      const filtered = allClaims_.filter(c => {
+        const st = String(c.claim_status || c.status || "MENUNGGU_VERIFIKASI").toUpperCase();
+        if (statusFilter !== "ALL" && st !== statusFilter) return false;
+        if (query) {
+          const hay = `${c.claim_id || ""} ${c.found_id || ""} ${c.verification_answers || ""} ${extractPhone(c)}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      badge.textContent = `Menampilkan ${filtered.length} dari ${allClaims_.length} klaim`;
+
+      if (!filtered.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" style="text-align:center;color:var(--color-text-muted);padding:24px;">
+              Belum ada data klaim untuk filter ini.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(c => {
+        const claimId = String(c.claim_id || c.id || "").trim();
+        const foundId = String(c.found_id || "").trim();
+        const phone = extractPhone(c);
+        const st = String(c.claim_status || c.status || "MENUNGGU_VERIFIKASI").toUpperCase();
+        const isPending = st === "MENUNGGU_VERIFIKASI";
+
+        return `
+          <tr>
+            <td style="font-weight:700;white-space:nowrap;">${KetemuUI.escapeHTML(claimId)}</td>
+            <td style="white-space:nowrap;">
+              <a href="../detail.html?id=${encodeURIComponent(foundId)}" style="font-weight:600;color:var(--color-primary);">
+                ${KetemuUI.escapeHTML(foundId || "-")}
+              </a>
+            </td>
+            <td style="white-space:nowrap;">${KetemuUI.escapeHTML(phone || "-")}</td>
+            <td style="max-width:280px;">${KetemuUI.escapeHTML(c.verification_answers || "-")}</td>
+            <td><span class="badge badge-trust">${KetemuUI.escapeHTML(st)}</span></td>
+            <td>
+              <div class="action-stack">
+                <div class="action-row">
+                  <button type="button" class="btn btn-primary action-btn-xs" ${!isPending ? "disabled" : ""} onclick="reviewClaimItem('${KetemuUI.escapeHTML(claimId)}', 'APPROVED')">Setujui</button>
+                  <button type="button" class="btn btn-outline action-btn-xs" style="color:var(--color-danger);border-color:#E7B8B8;" ${!isPending ? "disabled" : ""} onclick="reviewClaimItem('${KetemuUI.escapeHTML(claimId)}', 'REJECTED')">Tolak</button>
+                </div>
+                <button type="button" class="btn btn-outline action-btn-xs" onclick="selectClaimForAssign('${KetemuUI.escapeHTML(claimId)}')">
+                  <i class="fa-solid fa-user-check"></i> Pilih Tugaskan
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function selectClaimForAssign(claimId) {
+      document.getElementById("claimIdInput").value = claimId;
+      document.getElementById("claimIdInput").scrollIntoView({ behavior: "smooth", block: "center" });
+      document.getElementById("claimIdInput").focus();
+    }
+
+    async function reviewClaimItem(claimId, decision) {
+      try {
+        const meetingPoint = document.getElementById("meetingPointInput").value.trim() || "Pos Keamanan / Layanan Pelanggan Lokasi Terdekat";
+        await KetemuAPI.request("reviewClaim", {
+          claim_id: claimId,
+          decision,
+          meeting_point_public: meetingPoint
+        });
+        KetemuUI.toast(`Klaim ${claimId} diperbarui ke ${decision}.`);
+        await loadClaims();
+      } catch (err) {
+        KetemuUI.toast(err.message, "error");
+      }
+    }
+
+    async function loadClaims() {
+      const token = KetemuAPI.getToken();
+      const user = KetemuAPI.getCachedUser();
+      if (!token) {
+        KetemuUI.toast("Silakan masuk sebagai Admin.", "error");
+        setTimeout(() => { window.location.href = "../login.html"; }, 600);
+        return;
+      }
+      if (user && String(user.role || "").toUpperCase() !== "ADMIN") {
+        KetemuUI.toast("Akses ditolak: Khusus peran ADMIN.", "error");
+        setTimeout(() => { window.location.href = "../user/dashboard.html"; }, 700);
+        return;
+      }
+
+      try {
+        let claimsList = [];
+        for (const action of ["getAdminClaims", "getAllClaims"]) {
+          try {
+            const res = await KetemuAPI.request(action, {});
+            if (Array.isArray(res)) claimsList = res;
+            else if (res && Array.isArray(res.claims)) claimsList = res.claims;
+            else if (res && Array.isArray(res.data)) claimsList = res.data;
+            break;
+          } catch (_) {}
+        }
+
+        if (!claimsList.length) {
+          const dash = await KetemuAPI.request("getDashboardData");
+          claimsList = Array.isArray(dash.incoming_claims) ? dash.incoming_claims : [];
+        }
+
+        allClaims_ = claimsList;
+        renderClaimsTable();
+      } catch (err) {
+        KetemuUI.toast(err.message || "Gagal memuat klaim.", "error");
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      applyMobileMenuState(false);
+      document.getElementById("filterClaimStatus").addEventListener("change", renderClaimsTable);
+      document.getElementById("filterClaimQuery").addEventListener("input", renderClaimsTable);
+      document.getElementById("btnReloadClaims").addEventListener("click", loadClaims);
+
+      document.getElementById("assignClaimForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        try {
+          const res = await KetemuAPI.request("assignOfficer", {
+            claim_id: document.getElementById("claimIdInput").value.trim(),
+            officer_id: document.getElementById("officerIdInput").value.trim(),
+            meeting_point_public: document.getElementById("meetingPointInput").value.trim()
+          });
+          KetemuUI.toast(`Tugas ${res.assignment_id || "klaim"} diberikan ke ${res.officer_id || "petugas"}.`);
+          e.target.reset();
+          document.getElementById("officerIdInput").value = "OFC-01";
+          await loadClaims();
+        } catch (err) {
+          KetemuUI.toast(err.message, "error");
+        }
+      });
+
+      loadClaims();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daftar Akun — KETEMU</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/design-system.css" />
+  <link rel="icon" type="image/png" href="logo.png" />
+</head>
+<body>
+  <div class="auth-wrapper">
+    <aside class="auth-visual">
+      <div>
+      <a href="../index.html" class="brand-logo">
+        <span class="brand-icon" style="background:transparent;padding:0;overflow:hidden;">
+          <img src="logo.png" alt="Logo KETEMU" style="width:100%;height:100%;object-fit:contain;display:block;" />
+        </span>
+        <span style="color: #FFF;">KETEMU</span>
+      </a>
+
+        <div style="margin-top:64px;max-width:420px;">
+          <span class="badge" style="background:rgba(168,197,160,0.22);color:#E8F5EC;margin-bottom:14px;">KOMUNITAS DKI JAKARTA</span>
+          <h2 style="color:#FFF;font-size:2rem;margin-bottom:14px;">Setiap Barang Punya Kesempatan untuk Kembali.</h2>
+          <p style="color:#DCE8E1;font-size:0.98rem;">Buat akun untuk melaporkan barang hilang atau temuan secara aman dengan perlindungan privasi dan verifikasi bertingkat.</p>
+        </div>
+      </div>
+      <div style="font-size:0.85rem;color:#B7CEC2;">
+        <i class="fa-solid fa-shield-check"></i> Nomor telepon & data sensitif tidak ditampilkan ke publik.
+      </div>
+    </aside>
+
+    <main class="auth-panel">
+      <div class="auth-card">
+        <div style="margin-bottom:20px;">
+          <a href="index.html" style="font-size:0.85rem;color:var(--color-primary);font-weight:600;display:inline-flex;align-items:center;gap:6px;margin-bottom:10px;">
+            <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+          </a>
+          <h2 style="font-size:1.55rem;margin-bottom:4px;">Buat Akun Baru</h2>
+          <p style="color:var(--color-text-muted);font-size:0.9rem;margin:0;">Lengkapi data pendaftaran di bawah ini.</p>
+        </div>
+
+        <div id="statusBox" style="display:none;padding:10px 12px;border-radius:10px;font-size:0.88rem;margin-bottom:14px;"></div>
+
+        <form id="registerForm">
+          <div class="form-group">
+            <label class="form-label" for="fullName">Nama Lengkap</label>
+            <input type="text" id="fullName" class="form-control" required minlength="3" placeholder="Sesuai identitas resmi" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">Email</label>
+            <input type="email" id="email" class="form-control" required placeholder="nama@email.com" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="phone">Nomor Telepon (Privat)</label>
+            <input type="tel" id="phone" class="form-control" required placeholder="0812xxxxxxxx" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="region">Wilayah Domisili (DKI Jakarta)</label>
+            <select id="region" class="form-control" required>
+              <option value="REG-JKT-PUS">Jakarta Pusat</option>
+              <option value="REG-JKT-SLT">Jakarta Selatan</option>
+              <option value="REG-JKT-BRT">Jakarta Barat</option>
+              <option value="REG-JKT-TMR">Jakarta Timur</option>
+              <option value="REG-JKT-UTR">Jakarta Utara</option>
+              <option value="REG-JKT-KPS">Kabupaten Administrasi Kepulauan Seribu</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="password">Kata Sandi (Minimal 8 karakter)</label>
+            <input type="password" id="password" class="form-control" required minlength="8" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="confirmPassword">Konfirmasi Kata Sandi</label>
+            <input type="password" id="confirmPassword" class="form-control" required minlength="8" />
+          </div>
+          <button type="submit" id="btnReg" class="btn btn-primary" style="width:100%;margin-top:6px;">Buat Akun KETEMU</button>
+        </form>
+
+        <p style="text-align:center;font-size:0.9rem;margin:18px 0 0;color:var(--color-text-muted);">
+          Sudah memiliki akun? <a href="login.html" style="color:var(--color-primary);font-weight:600;">Masuk</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script src="config/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script>
+    const statusBox = document.getElementById("statusBox");
+    function showStatus(msg, isError = false) {
+      statusBox.style.display = "block";
+      statusBox.style.background = isError ? "#FDECEC" : "#E4EFE9";
+      statusBox.style.color = isError ? "#B42318" : "#245B45";
+      statusBox.textContent = msg;
+    }
+
+    document.getElementById("registerForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const pw = document.getElementById("password").value;
+      const cpw = document.getElementById("confirmPassword").value;
+      if (pw !== cpw) {
+        showStatus("Konfirmasi kata sandi tidak cocok.", true);
+        return;
+      }
+
+      const btn = document.getElementById("btnReg");
+      btn.disabled = true;
+      btn.textContent = "Mendaftarkan akun...";
+      showStatus("Mendaftarkan Akun.....", false);
+
+      try {
+        await KetemuAPI.request("registerUser", {
+          full_name: document.getElementById("fullName").value.trim(),
+          email: document.getElementById("email").value.trim(),
+          phone: document.getElementById("phone").value.trim(),
+          region_id: document.getElementById("region").value,
+          password: pw
+        });
+        showStatus("Pendaftaran berhasil! Mengalihkan ke halaman masuk...", false);
+        KetemuUI.toast("Pendaftaran berhasil! Silakan masuk.");
+        setTimeout(() => { window.location.href = "login.html"; }, 900);
+      } catch (err) {
+        showStatus(err.message, true);
+        KetemuUI.toast(err.message, "error");
+        btn.disabled = false;
+        btn.textContent = "Buat Akun KETEMU";
+      }
+    });
+  </script>
+</body>
+</html>

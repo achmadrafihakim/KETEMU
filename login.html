@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masuk — KETEMU</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/design-system.css" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    .email-field-wrap {
+      position: relative;
+    }
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .password-wrap .form-control {
+      padding-right: 42px;
+    }
+    .password-toggle-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: var(--color-text-muted);
+      cursor: pointer;
+      padding: 4px 6px;
+      font-size: 0.95rem;
+      line-height: 1;
+      border-radius: 6px;
+    }
+    .password-toggle-btn:hover {
+      color: var(--color-primary);
+      background: rgba(24, 46, 36, 0.05);
+    }
+    .email-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: #FFFFFF;
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      box-shadow: 0 10px 26px rgba(24, 46, 36, 0.14);
+      max-height: 230px;
+      overflow-y: auto;
+      padding: 6px;
+    }
+    .email-dropdown.open {
+      display: block;
+    }
+    .email-dropdown-title {
+      padding: 4px 10px 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--color-text-muted);
+      border-bottom: 1px solid #F1EEE4;
+      margin-bottom: 4px;
+    }
+    .email-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+    .email-option:hover {
+      background: #F5F2E6;
+    }
+    .email-option-main {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
+    }
+    .email-option-address {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--color-text-dark);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .email-option-sub {
+      font-size: 0.74rem;
+      color: var(--color-text-muted);
+    }
+    .email-option-remove {
+      background: transparent;
+      border: none;
+      color: var(--color-text-muted);
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+    .email-option-remove:hover {
+      color: #B42318;
+      background: #FDECEC;
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-wrapper">
+    <aside class="auth-visual">
+      <div>
+       <a href="../index.html" class="brand-logo">
+        <span class="brand-icon" style="background:transparent;padding:0;overflow:hidden;">
+          <img src="logo.png" alt="Logo KETEMU" style="width:100%;height:100%;object-fit:contain;display:block;" />
+        </span>
+        <span style="color: #FFF;">KETEMU</span>
+      </a>
+
+
+        <div style="margin-top:64px;max-width:420px;">
+          <span class="badge" style="background:rgba(242,166,90,0.22);color:#FFE2C2;margin-bottom:14px;">KETEMU TRUST &amp; SAFE</span>
+          <h2 style="color:#FFF;font-size:2rem;margin-bottom:14px;">Barang Hilang? Saatnya KETEMU.</h2>
+          <p style="color:#DCE8E1;font-size:0.98rem;">Kelola laporan kehilangan dan penemuan, pantau rekomendasi Smart Match, dan selesaikan proses klaim secara terverifikasi.</p>
+        </div>
+      </div>
+      <div style="font-size:0.85rem;color:#B7CEC2;">
+        <i class="fa-solid fa-lock"></i> Sesi terenkripsi &amp; otorisasi berbasis peran di server.
+      </div>
+    </aside>
+
+    <main class="auth-panel">
+      <div class="auth-card">
+        <div style="margin-bottom:22px;">
+          <a href="index.html" style="font-size:0.85rem;color:var(--color-primary);font-weight:600;display:inline-flex;align-items:center;gap:6px;margin-bottom:12px;">
+            <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+          </a>
+          <h2 style="font-size:1.55rem;margin-bottom:4px;">Masuk ke Akun</h2>
+          <p style="color:var(--color-text-muted);font-size:0.9rem;margin:0;">Gunakan email dan kata sandi yang telah terdaftar.</p>
+        </div>
+
+        <div id="statusBox" style="display:none;padding:10px 12px;border-radius:10px;font-size:0.88rem;margin-bottom:14px;"></div>
+
+        <form id="loginForm" autocomplete="off">
+          <div class="form-group">
+            <label class="form-label" for="email">Email Terdaftar</label>
+            <div class="email-field-wrap" id="emailFieldWrap">
+              <input type="email" id="email" class="form-control" required placeholder="nama@email.com" autocomplete="off" />
+              <div id="emailDropdown" class="email-dropdown" role="listbox" aria-label="Akun tersimpan"></div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="password">Kata Sandi</label>
+            <div class="password-wrap">
+              <input type="password" id="password" class="form-control" required placeholder="Minimal 8 karakter" autocomplete="current-password" />
+              <button type="button" id="togglePasswordBtn" class="password-toggle-btn" aria-label="Tampilkan atau sembunyikan kata sandi" title="Tampilkan / Sembunyikan kata sandi">
+                <i class="fa-regular fa-eye" id="togglePasswordIcon"></i>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" id="btnSubmit" class="btn btn-primary" style="width:100%;margin-top:6px;">Masuk ke KETEMU</button>
+        </form>
+
+        <p style="text-align:center;font-size:0.9rem;margin:20px 0 0;color:var(--color-text-muted);">
+          Belum punya akun? <a href="register.html" style="color:var(--color-primary);font-weight:600;">Daftar sekarang</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script src="config/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script>
+    const SAVED_ACCOUNTS_KEY = "ketemu_saved_credentials_v1";
+    const statusBox = document.getElementById("statusBox");
+    const emailFieldWrap = document.getElementById("emailFieldWrap");
+    const emailInput = document.getElementById("email");
+    const emailDropdown = document.getElementById("emailDropdown");
+    const passwordInput = document.getElementById("password");
+    const togglePasswordBtn = document.getElementById("togglePasswordBtn");
+    const togglePasswordIcon = document.getElementById("togglePasswordIcon");
+
+    function showStatus(msg, isError = false) {
+      statusBox.style.display = "block";
+      statusBox.style.background = isError ? "#FDECEC" : "#E4EFE9";
+      statusBox.style.color = isError ? "#B42318" : "#245B45";
+      statusBox.textContent = msg;
+    }
+
+    function readSavedAccounts() {
+      try {
+        const raw = localStorage.getItem(SAVED_ACCOUNTS_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        return Array.isArray(list) ? list : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function writeSavedAccounts(list) {
+      localStorage.setItem(SAVED_ACCOUNTS_KEY, JSON.stringify(list));
+      renderEmailDropdown();
+    }
+
+    function upsertSavedAccount(email, password, role = "") {
+      const cleanEmail = String(email || "").trim().toLowerCase();
+      const rawPass = String(password || "");
+      if (!cleanEmail || !rawPass) return;
+
+      const list = readSavedAccounts();
+      const existing = list.find(item => item.email === cleanEmail);
+      const updated = {
+        email: cleanEmail,
+        password: rawPass,
+        role: String(role || (existing && existing.role) || "").trim().toUpperCase()
+      };
+
+      const next = [updated, ...list.filter(item => item.email !== cleanEmail)].slice(0, 10);
+      writeSavedAccounts(next);
+    }
+
+    function deleteSavedAccount(email) {
+      const next = readSavedAccounts().filter(item => item.email !== email);
+      writeSavedAccounts(next);
+      if (next.length > 0) {
+        emailDropdown.classList.add("open");
+      } else {
+        emailDropdown.classList.remove("open");
+      }
+    }
+
+    function renderEmailDropdown() {
+      const query = emailInput.value.trim().toLowerCase();
+      const all = readSavedAccounts();
+      const matches = query
+        ? all.filter(item => item.email.includes(query) || (item.role && item.role.toLowerCase().includes(query)))
+        : all;
+
+      if (!matches.length) {
+        emailDropdown.innerHTML = "";
+        emailDropdown.classList.remove("open");
+        return;
+      }
+
+      emailDropdown.innerHTML = `
+        <div class="email-dropdown-title">Akun tersimpan — klik untuk mengisi</div>
+        ${matches.map(item => {
+          const safeEmail = KetemuUI.escapeHTML(item.email);
+          const roleText = item.role ? `Peran: ${KetemuUI.escapeHTML(item.role)}` : "Kata sandi tersimpan";
+          return `
+            <div class="email-option" data-email="${safeEmail}">
+              <div class="email-option-main">
+                <span class="email-option-address">${safeEmail}</span>
+                <span class="email-option-sub">${roleText}</span>
+              </div>
+              <button type="button" class="email-option-remove" data-remove="${safeEmail}" title="Hapus dari daftar">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+          `;
+        }).join("")}
+      `;
+
+      emailDropdown.querySelectorAll(".email-option").forEach(optEl => {
+        optEl.addEventListener("click", (e) => {
+          if (e.target.closest(".email-option-remove")) return;
+          const targetEmail = optEl.getAttribute("data-email");
+          const found = readSavedAccounts().find(i => i.email === targetEmail);
+          if (found) {
+            emailInput.value = found.email;
+            passwordInput.value = found.password;
+          }
+          emailDropdown.classList.remove("open");
+        });
+      });
+
+      emailDropdown.querySelectorAll(".email-option-remove").forEach(rmBtn => {
+        rmBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const targetEmail = rmBtn.getAttribute("data-remove");
+          deleteSavedAccount(targetEmail);
+        });
+      });
+    }
+
+    emailInput.addEventListener("focus", () => {
+      renderEmailDropdown();
+      if (emailDropdown.innerHTML.trim()) {
+        emailDropdown.classList.add("open");
+      }
+    });
+
+    emailInput.addEventListener("input", () => {
+      renderEmailDropdown();
+      if (emailDropdown.innerHTML.trim()) {
+        emailDropdown.classList.add("open");
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!emailFieldWrap.contains(e.target)) {
+        emailDropdown.classList.remove("open");
+      }
+    });
+
+    togglePasswordBtn.addEventListener("click", () => {
+      const isHidden = passwordInput.type === "password";
+      passwordInput.type = isHidden ? "text" : "password";
+      togglePasswordIcon.classList.toggle("fa-eye", !isHidden);
+      togglePasswordIcon.classList.toggle("fa-eye-slash", isHidden);
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("btnSubmit");
+      btn.disabled = true;
+      btn.textContent = "Memverifikasi...";
+      showStatus("Login Ke Akun...", false);
+
+      const enteredEmail = emailInput.value.trim();
+      const enteredPassword = passwordInput.value;
+
+      try {
+        const res = await KetemuAPI.request("loginUser", {
+          email: enteredEmail,
+          password: enteredPassword
+        });
+        KetemuAPI.setSession(res.token, res.user);
+        upsertSavedAccount(enteredEmail, enteredPassword, res.user && res.user.role);
+        showStatus("Berhasil masuk! Mengalihkan...", false);
+        KetemuUI.toast("Berhasil masuk ke KETEMU!");
+        setTimeout(() => {
+          if (res.user.role === "ADMIN") window.location.href = "admin/dashboard.html";
+          else if (res.user.role === "PETUGAS") window.location.href = "officer/dashboard.html";
+          else window.location.href = "user/dashboard.html";
+        }, 700);
+      } catch (err) {
+        showStatus(err.message, true);
+        KetemuUI.toast(err.message, "error");
+        btn.disabled = false;
+        btn.textContent = "Masuk ke KETEMU";
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dampak KETEMU — Transparansi, Keamanan &amp; Visi Komunitas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/design-system.css" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    /* ==========================================================================
+       KETEMU PUBLIC — UNIFIED SINGLE-ROW NAVBAR (.navbar) & MOBILE MENU
+       ========================================================================== */
+    header.navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: #245B45;
+      color: #FFFFFF;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    header.navbar .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 60px;
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+
+    header.navbar .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #FFFFFF;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    header.navbar .brand-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-size: 0.92rem;
+    }
+
+    header.navbar .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    header.navbar .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      padding: 6px 9px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.88);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    header.navbar .nav-links a:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+
+    header.navbar .nav-links a.active,
+    header.navbar .nav-links a[aria-current="page"] {
+      background-color: #FFFFFF;
+      color: #245B45;
+      font-weight: 700;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    }
+
+    header.navbar .nav-actions {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    header.navbar .nav-actions .btn,
+    header.navbar .nav-actions .btn-outline,
+    header.navbar .nav-actions .btn-primary,
+    header.navbar .nav-actions a,
+    header.navbar .nav-actions button {
+      color: #FFFFFF !important;
+      border-color: rgba(255, 255, 255, 0.32) !important;
+      background-color: rgba(255, 255, 255, 0.12) !important;
+      padding: 6px 10px !important;
+      font-size: 0.78rem !important;
+      line-height: 1.2 !important;
+      max-width: 165px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    header.navbar .nav-actions a:hover,
+    header.navbar .nav-actions button:hover {
+      background-color: rgba(255, 255, 255, 0.24) !important;
+      border-color: rgba(255, 255, 255, 0.52) !important;
+    }
+
+    header.navbar .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    header.navbar .mobile-menu-btn:hover {
+      background-color: rgba(255, 255, 255, 0.22);
+    }
+
+    header.navbar .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 16px 16px;
+      background-color: #1D4A38;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    header.navbar .mobile-drawer.open {
+      display: flex;
+    }
+
+    header.navbar .mobile-drawer a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #FFFFFF !important;
+      text-decoration: none;
+    }
+
+    header.navbar .mobile-drawer a:hover,
+    header.navbar .mobile-drawer a.active {
+      background-color: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF !important;
+      font-weight: 600;
+    }
+
+    header.navbar .mobile-drawer .mobile-auth-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    header.navbar .mobile-drawer .mobile-auth-group a.btn,
+    header.navbar .mobile-drawer .mobile-auth-group a.btn-outline,
+    header.navbar .mobile-drawer .mobile-auth-group a.btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      color: #FFFFFF !important;
+      border-color: rgba(255, 255, 255, 0.35) !important;
+      background-color: rgba(255, 255, 255, 0.14) !important;
+    }
+
+    header.navbar .mobile-drawer .mobile-auth-group a.btn-primary {
+      background-color: #2F7A5B !important;
+      border-color: rgba(255, 255, 255, 0.45) !important;
+      font-weight: 700;
+    }
+
+    @media (max-width: 1080px) {
+      header.navbar .nav-links,
+      header.navbar .nav-actions {
+        display: none;
+      }
+
+      header.navbar .mobile-menu-btn {
+        display: inline-flex !important;
+        position: relative;
+        z-index: 1005;
+        pointer-events: auto !important;
+      }
+
+      header.navbar .mobile-drawer {
+        position: relative;
+        z-index: 1004;
+      }
+    }
+
+    @media (min-width: 1081px) {
+      header.navbar .mobile-drawer {
+        display: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       PAGE CONTENT STYLES
+       ========================================================================== */
+    :root {
+      --ketemu-forest: #1B4635;
+      --ketemu-emerald: #245B45;
+      --ketemu-sage: #9DC196;
+      --ketemu-mint-soft: #E5F1E8;
+      --ketemu-amber: #E8933A;
+      --ketemu-amber-deep: #C46B16;
+      --ketemu-terracotta: #D96B43;
+    }
+
+    .about-hero {
+      background:
+        radial-gradient(circle at 90% 15%, rgba(232, 147, 58, 0.2) 0%, transparent 42%),
+        radial-gradient(circle at 12% 85%, rgba(157, 193, 150, 0.34) 0%, transparent 45%),
+        linear-gradient(165deg, #ECE8D8 0%, #F5F2E6 55%, var(--color-bg-cream) 100%);
+      border-bottom: 1px solid var(--color-border);
+      padding: 48px 0 38px;
+    }
+    .hero-highlight {
+      background: linear-gradient(120deg, #1B4635 0%, #2D7A5B 55%, #D96B43 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .about-hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (min-width: 900px) {
+      .about-hero-grid {
+        grid-template-columns: 1.45fr 0.85fr;
+        gap: 32px;
+      }
+    }
+    .hero-highlight-card {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FCFBF7 100%);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: 0 10px 26px rgba(24, 46, 36, 0.07);
+    }
+    .hero-highlight-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px dashed var(--color-border);
+    }
+    .hero-highlight-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .hero-highlight-row i {
+      color: var(--ketemu-emerald);
+      margin-top: 3px;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .section-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .section-header-row h2 {
+      margin: 0 0 4px;
+    }
+    .section-header-row p {
+      margin: 0;
+      color: var(--color-text-muted);
+      font-size: 0.92rem;
+    }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .stat-card {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FCFBF7 100%);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(24, 46, 36, 0.05);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .stat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(24, 46, 36, 0.09);
+    }
+    .stat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .stat-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--color-text-muted);
+    }
+    .stat-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+    .stat-number {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.95rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .stat-sub {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      margin: 0;
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-top: 22px;
+    }
+    @media (min-width: 860px) {
+      .breakdown-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      margin-top: 14px;
+    }
+    .bar-item-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      margin-bottom: 5px;
+      gap: 8px;
+    }
+    .bar-item-name {
+      font-weight: 600;
+      color: var(--color-text-dark);
+    }
+    .bar-item-val {
+      font-weight: 700;
+      color: var(--ketemu-emerald);
+      white-space: nowrap;
+    }
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      background: #EFECE0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #245B45 0%, #3E8A6A 100%);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .bar-fill.amber {
+      background: linear-gradient(90deg, #E8933A 0%, #D96B43 100%);
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+    @media (min-width: 768px) {
+      .pillars-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    .pillar-card {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FCFBF7 100%);
+    }
+    .pillar-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--ketemu-mint-soft);
+      color: var(--ketemu-emerald);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+    }
+    .pillar-list {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: var(--color-text-muted);
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+    .pillar-list li + li {
+      margin-top: 6px;
+    }
+
+    .cta-banner {
+      margin-top: 34px;
+      background: linear-gradient(135deg, #1B4635 0%, #245B45 65%, #2E6E54 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 28px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      box-shadow: 0 14px 30px rgba(27, 70, 53, 0.18);
+    }
+    .cta-banner h3 {
+      color: #FFFFFF;
+      margin: 0 0 6px;
+    }
+    .cta-banner p {
+      color: rgba(255, 255, 255, 0.88);
+      margin: 0;
+      max-width: 600px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+    .cta-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-light-solid {
+      background: #FFFFFF;
+      color: #183E2F;
+      border: 1px solid #FFFFFF;
+      font-weight: 700;
+    }
+    .btn-light-solid:hover {
+      background: #F4F1E6;
+    }
+    .btn-light-outline {
+      background: transparent;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+    .btn-light-outline:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-icon" style="background:transparent;padding:0;overflow:hidden;">
+          <img src="logo.png" alt="Logo KETEMU" style="width:100%;height:100%;object-fit:contain;display:block;" />
+        </span>
+        <span>KETEMU</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi Utama">
+        <a href="index.html">Beranda</a>
+        <a href="explore.html">Cari Barang</a>
+        <a href="map.html">Peta Jakarta</a>
+        <a href="how-it-works.html">Cara Kerja &amp; Keamanan</a>
+        <a href="about.html" class="active" aria-current="page">Dampak KETEMU</a>
+      </nav>
+      <div class="nav-actions" id="navActions">
+        <a href="login.html" class="btn btn-outline btn-sm">Masuk</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Daftar</a>
+      </div>
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka Menu" aria-expanded="false" aria-controls="mobileDrawer">
+        <i class="fa-solid fa-bars" style="pointer-events:none;"></i>
+      </button>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer" style="display:none;">
+      <a href="index.html">Beranda</a>
+      <a href="explore.html">Cari Barang</a>
+      <a href="map.html">Peta Jakarta</a>
+      <a href="how-it-works.html">Cara Kerja &amp; Keamanan</a>
+      <a href="about.html" class="active" aria-current="page">Dampak KETEMU</a>
+      <div id="mobileAuthSection" class="mobile-auth-group">
+        <a href="login.html" class="btn btn-outline">Masuk</a>
+        <a href="register.html" class="btn btn-primary">Daftar Sekarang</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="about-hero">
+    <div class="container">
+      <div class="about-hero-grid">
+        <div>
+          <span class="badge badge-found" style="margin-bottom:12px;">
+            <i class="fa-solid fa-seedling"></i> VISI &amp; DAMPAK KOMUNITAS
+          </span>
+          <h1 style="font-size:clamp(1.85rem,3.6vw,2.6rem);line-height:1.15;margin-bottom:12px;">
+            Setiap Barang Punya <span class="hero-highlight">Kesempatan untuk Kembali</span>
+          </h1>
+          <p style="color:var(--color-text-muted);max-width:680px;margin:0 0 20px;line-height:1.65;">
+            KETEMU menghubungkan warga, petugas pos layanan publik, dan pengelola ruang bersama di DKI Jakarta agar barang tertinggal maupun hilang dapat terlacak, terverifikasi, dan kembali ke pemilik aslinya secara tertib, aman, dan transparan.
+          </p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="explore.html" class="btn btn-primary">
+              <i class="fa-solid fa-magnifying-glass"></i> Jelajahi Barang
+            </a>
+            <a href="how-it-works.html" class="btn btn-outline" style="background:rgba(255,255,255,0.75);">
+              <i class="fa-solid fa-shield-halved"></i> Pelajari Standar Keamanan
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-highlight-card">
+          <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--ketemu-emerald);margin-bottom:8px;">
+            Prinsip Operasional KETEMU
+          </div>
+          <div class="hero-highlight-row">
+            <i class="fa-solid fa-user-check"></i>
+            <div>
+              <strong style="font-size:0.9rem;display:block;">Verifikasi Berbasis Bukti</strong>
+              <span style="font-size:0.83rem;color:var(--color-text-muted);">Klaim barang divalidasi melalui jawaban detail kepemilikan dan peninjauan terarah.</span>
+            </div>
+          </div>
+          <div class="hero-highlight-row">
+            <i class="fa-solid fa-location-dot"></i>
+            <div>
+              <strong style="font-size:0.9rem;display:block;">Titik Temu Ruang Publik Aman</strong>
+              <span style="font-size:0.83rem;color:var(--color-text-muted);">Serah terima diarahkan ke pos layanan resmi atau area publik terpantau.</span>
+            </div>
+          </div>
+          <div class="hero-highlight-row">
+            <i class="fa-solid fa-lock"></i>
+            <div>
+              <strong style="font-size:0.9rem;display:block;">Privasi &amp; Jejak Audit Terjaga</strong>
+              <span style="font-size:0.83rem;color:var(--color-text-muted);">Detail sensitif dipisahkan dari tampilan publik dan aktivitas penting tercatat di log.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" style="padding-top:36px;padding-bottom:60px;">
+    <section>
+      <div class="section-header-row">
+        <div>
+          <h2>Ringkasan Statistik Platform</h2>
+          <p>Data agregat laporan aktif dan serah terima yang tercatat pada sistem KETEMU.</p>
+        </div>
+        <button type="button" id="btnRefreshStats" class="btn btn-outline btn-sm">
+          <i class="fa-solid fa-rotate"></i> Segarkan Statistik
+        </button>
+      </div>
+
+      <div class="impact-grid">
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Laporan Kehilangan Aktif</span>
+            <span class="stat-icon" style="background:#E7F2ED;color:var(--ketemu-emerald);">
+              <i class="fa-solid fa-circle-exclamation"></i>
+            </span>
+          </div>
+          <div id="abLost" class="stat-number" style="color:var(--ketemu-emerald);">--</div>
+          <p class="stat-sub">Barang hilang yang sedang dipantau &amp; dicocokkan</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Laporan Penemuan Aktif</span>
+            <span class="stat-icon" style="background:#FDF0E4;color:#B45B12;">
+              <i class="fa-solid fa-box-open"></i>
+            </span>
+          </div>
+          <div id="abFound" class="stat-number" style="color:#B45B12;">--</div>
+          <p class="stat-sub">Barang temuan yang menanti pemilik sah</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Penemuan Terverifikasi</span>
+            <span class="stat-icon" style="background:#E7F5EE;color:#1F5A42;">
+              <i class="fa-solid fa-circle-check"></i>
+            </span>
+          </div>
+          <div id="abVerified" class="stat-number" style="color:#1F5A42;">--</div>
+          <p class="stat-sub">Laporan temuan yang lolos moderasi awal</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Serah Terima Selesai</span>
+            <span class="stat-icon" style="background:#E4EEF9;color:#1B4F82;">
+              <i class="fa-solid fa-handshake"></i>
+            </span>
+          </div>
+          <div id="abHandover" class="stat-number" style="color:#1B4F82;">--</div>
+          <p class="stat-sub" id="abRecoveryRate">Barang yang berhasil kembali ke pemilik</p>
+        </div>
+      </div>
+
+      <div class="breakdown-grid">
+        <div class="card">
+          <h3 style="margin:0 0 4px;font-size:1.05rem;">
+            <i class="fa-solid fa-map-location-dot" style="color:var(--ketemu-emerald);"></i> Sebaran Laporan per Wilayah
+          </h3>
+          <p style="font-size:0.84rem;color:var(--color-text-muted);margin:0;">
+            Ringkasan kota/wilayah dengan aktivitas laporan tercatat.
+          </p>
+          <div id="cityBreakdownList" class="bar-list">
+            <div style="font-size:0.86rem;color:var(--color-text-muted);">Memuat sebaran wilayah...</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 4px;font-size:1.05rem;">
+            <i class="fa-solid fa-layer-group" style="color:#B45B12;"></i> Kategori Barang Terbanyak
+          </h3>
+          <p style="font-size:0.84rem;color:var(--color-text-muted);margin:0;">
+            Kelompok barang yang paling sering dilaporkan hilang atau ditemukan.
+          </p>
+          <div id="categoryBreakdownList" class="bar-list">
+            <div style="font-size:0.86rem;color:var(--color-text-muted);">Memuat sebaran kategori...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-top:36px;">
+      <div class="section-header-row">
+        <div>
+          <h2>Komitmen Privasi, Keamanan &amp; Integritas Data</h2>
+          <p>Dirancang untuk mencegah penyalahgunaan data, klaim palsu, maupun risiko pertemuan tidak aman.</p>
+        </div>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="card pillar-card">
+          <div class="pillar-icon"><i class="fa-solid fa-eye-slash"></i></div>
+          <h3 style="margin:0 0 6px;font-size:1.05rem;">Pemisahan Data Publik &amp; Privat</h3>
+          <p style="font-size:0.88rem;color:var(--color-text-muted);margin:0;">
+            Informasi sensitif tidak diekspos sembarangan ke halaman publik agar detail pembeda tetap berfungsi sebagai alat verifikasi kepemilikan.
+          </p>
+          <ul class="pillar-list">
+            <li>Detail privat barang &amp; pertanyaan verifikasi dikelola terpisah dari ringkasan publik.</li>
+            <li>Berkas foto/bukti disimpan pada folder privat dengan kontrol akses ketat.</li>
+          </ul>
+        </div>
+
+        <div class="card pillar-card">
+          <div class="pillar-icon"><i class="fa-solid fa-user-shield"></i></div>
+          <h3 style="margin:0 0 6px;font-size:1.05rem;">Moderasi &amp; Pencegahan Penipuan</h3>
+          <p style="font-size:0.88rem;color:var(--color-text-muted);margin:0;">
+            Setiap pengajuan klaim dan laporan dapat ditinjau oleh petugas atau admin serta dilengkapi kanal pelaporan penyalahgunaan.
+          </p>
+          <ul class="pillar-list">
+            <li>Verifikasi berbasis jawaban spesifik sebelum penyerahan diproses.</li>
+            <li>Waspada pihak tidak resmi yang meminta tebusan di luar prosedur.</li>
+          </ul>
+        </div>
+
+        <div class="card pillar-card">
+          <div class="pillar-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+          <h3 style="margin:0 0 6px;font-size:1.05rem;">Jejak Audit &amp; Transparansi</h3>
+          <p style="font-size:0.88rem;color:var(--color-text-muted);margin:0;">
+            Perubahan status moderasi, penugasan petugas, hingga penyelesaian serah terima dicatat secara terstruktur untuk akuntabilitas.
+          </p>
+          <ul class="pillar-list">
+            <li>Status laporan diperbarui konsisten dari pengajuan hingga serah terima selesai.</li>
+            <li>Log aktivitas server membantu penelusuran saat terjadi sengketa atau audit.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner">
+      <div>
+        <h3>Menemukan atau Kehilangan Barang di Sekitar Anda?</h3>
+        <p>
+          Bergabunglah menjaga kepedulian komunitas di DKI Jakarta—periksa daftar barang terbaru atau buat laporan baru dengan informasi yang jelas.
+        </p>
+      </div>
+      <div class="cta-actions">
+        <a href="explore.html" class="btn btn-light-solid">
+          <i class="fa-solid fa-compass"></i> Cari &amp; Lapor Barang
+        </a>
+        <a href="map.html" class="btn btn-light-outline">
+          <i class="fa-solid fa-map"></i> Lihat Peta
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="color:#FFF;margin-bottom:12px;">
+            <span class="brand-icon" style="background:transparent;padding:0;overflow:hidden;"><img src="logo.png" alt="Logo KETEMU" style="width:100%;height:100%;object-fit:contain;display:block;" /></span>
+            <span>KETEMU</span>
+          </div>
+          <p style="font-size:0.9rem;max-width:340px;">Setiap Barang Punya Kesempatan untuk Kembali. Platform Lost &amp; Found berbasis komunitas dengan verifikasi kepemilikan berlapis.</p>
+        </div>
+        <div>
+          <h4>Navigasi</h4>
+          <ul class="footer-links">
+            <li><a href="explore.html">Cari Barang</a></li>
+            <li><a href="map.html">Peta Jakarta</a></li>
+            <li><a href="user/lost-report.html">Lapor Kehilangan</a></li>
+            <li><a href="user/found-report.html">Lapor Penemuan</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Keamanan</h4>
+          <ul class="footer-links">
+            <li><a href="how-it-works.html">Panduan Anti-Penipuan</a></li>
+            <li><a href="how-it-works.html#handover">Titik Serah Terima Aman</a></li>
+            <li><a href="about.html">Transparansi Data &amp; Dampak</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Wilayah Aktif</h4>
+          <p style="font-size:0.88rem;margin:0;">DKI Jakarta (Jakarta Pusat, Utara, Barat, Selatan, Timur, &amp; Kepulauan Seribu). Siap ekspansi nasional.</p>
+        </div>
+      </div>
+      <hr style="border:0;border-top:1px solid rgba(255,255,255,0.12);margin:32px 0 20px;" />
+      <div style="font-size:0.85rem;color:#9FB0A6;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <span>&copy; 2026 KETEMU — Lost &amp; Found Community Platform.</span>
+        <span>Privasi &amp; Keamanan Data Terproteksi.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="config/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script>
+    const CATEGORY_LABELS = {
+      "CAT-01": "Dompet dan uang",
+      "CAT-02": "Smartphone",
+      "CAT-03": "Laptop dan elektronik",
+      "CAT-04": "Tas dan koper",
+      "CAT-05": "Kartu identitas",
+      "CAT-06": "Dokumen",
+      "CAT-07": "Kunci kendaraan",
+      "CAT-08": "Perhiasan",
+      "CAT-09": "Aksesori",
+      "CAT-10": "Pakaian",
+      "CAT-11": "Barang lainnya"
+    };
+
+    function formatCategoryName(code) {
+      const cleanCode = String(code || "").trim().toUpperCase();
+      if (!cleanCode) return "Barang lainnya";
+
+      if (window.KetemuUI && typeof KetemuUI.getCategoryName === "function") {
+        const uiName = KetemuUI.getCategoryName(cleanCode);
+        if (uiName && String(uiName).trim().toUpperCase() !== cleanCode) {
+          return String(uiName).trim();
+        }
+      }
+
+      if (window.KETEMU_CONFIG && Array.isArray(KETEMU_CONFIG.CATEGORIES)) {
+        const found = KETEMU_CONFIG.CATEGORIES.find(
+          c => String((c && (c.id || c.category_id || c.code)) || "").trim().toUpperCase() === cleanCode
+        );
+        if (found && (found.name || found.label)) {
+          return String(found.name || found.label).trim();
+        }
+      }
+
+      return CATEGORY_LABELS[cleanCode] || cleanCode;
+    }
+
+    function renderBreakdownList(containerId, rawMap, labelFormatter, barClass = "") {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+
+      const entries = Object.entries(rawMap || {})
+        .filter(([, val]) => Number(val) > 0)
+        .sort((a, b) => Number(b[1]) - Number(a[1]))
+        .slice(0, 6);
+
+      if (!entries.length) {
+        el.innerHTML = `<div style="font-size:0.86rem;color:var(--color-text-muted);">Belum ada rincian data untuk ditampilkan.</div>`;
+        return;
+      }
+
+      const maxVal = Math.max(...entries.map(([, v]) => Number(v) || 0), 1);
+
+      el.innerHTML = entries.map(([key, count]) => {
+        const num = Number(count) || 0;
+        const pct = Math.max(8, Math.round((num / maxVal) * 100));
+        const label = labelFormatter ? labelFormatter(key) : key;
+        return `
+          <div>
+            <div class="bar-item-head">
+              <span class="bar-item-name">${KetemuUI.escapeHTML(label)}</span>
+              <span class="bar-item-val">${num}</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill ${barClass}" style="width:${pct}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function setStatLoading(isLoading) {
+      const ids = ["abLost", "abFound", "abVerified", "abHandover"];
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (isLoading) {
+          el.innerHTML = `<i class="fa-solid fa-spinner fa-spin" style="font-size:1.15rem;"></i>`;
+        }
+      });
+    }
+
+    async function loadImpactStatistics() {
+      const btn = document.getElementById("btnRefreshStats");
+      if (btn) btn.disabled = true;
+      setStatLoading(true);
+
+      try {
+        const stats = await KetemuAPI.request("getStatistics");
+        const lost = Number(stats?.total_lost_reports ?? 0);
+        const found = Number(stats?.total_found_reports ?? 0);
+        const verified = Number(stats?.total_verified_found ?? 0);
+        const handover = Number(stats?.total_completed_handovers ?? 0);
+
+        document.getElementById("abLost").textContent = lost;
+        document.getElementById("abFound").textContent = found;
+        document.getElementById("abVerified").textContent = verified;
+        document.getElementById("abHandover").textContent = handover;
+
+        const rateEl = document.getElementById("abRecoveryRate");
+        const totalAll = lost + found + handover;
+        if (rateEl) {
+          if (totalAll > 0) {
+            const pct = ((handover / totalAll) * 100).toFixed(1);
+            rateEl.textContent = `${pct}% rasio penyelesaian dari total catatan platform`;
+          } else {
+            rateEl.textContent = "Barang yang berhasil kembali ke pemilik";
+          }
+        }
+
+        renderBreakdownList("cityBreakdownList", stats?.by_city, city => city, "");
+        renderBreakdownList("categoryBreakdownList", stats?.by_category, formatCategoryName, "amber");
+      } catch (err) {
+        ["abLost", "abFound", "abVerified", "abHandover"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = "--";
+        });
+        document.getElementById("cityBreakdownList").innerHTML =
+          `<div style="font-size:0.86rem;color:var(--color-danger);">Gagal memuat sebaran wilayah.</div>`;
+        document.getElementById("categoryBreakdownList").innerHTML =
+          `<div style="font-size:0.86rem;color:var(--color-danger);">Gagal memuat sebaran kategori.</div>`;
+        if (window.KetemuUI && typeof KetemuUI.toast === "function") {
+          KetemuUI.toast(err.message || "Gagal memuat statistik platform.", "error");
+        }
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.KetemuUI && typeof KetemuUI.initNavbar === "function") {
+        KetemuUI.initNavbar();
+      }
+
+      const refreshBtn = document.getElementById("btnRefreshStats");
+      if (refreshBtn) {
+        refreshBtn.addEventListener("click", loadImpactStatistics);
+      }
+      loadImpactStatistics();
+    });
+  </script>
+</body>
+</html>

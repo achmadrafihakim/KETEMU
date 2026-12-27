@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peta Sebaran Jakarta — KETEMU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+  <link rel="stylesheet" href="assets/css/design-system.css" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    header.navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: #245B45;
+      color: #FFFFFF;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    header.navbar .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 60px;
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+
+    header.navbar .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #FFFFFF;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    header.navbar .brand-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-size: 0.92rem;
+    }
+
+    header.navbar .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    header.navbar .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      padding: 6px 9px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.88);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    header.navbar .nav-links a:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+
+    header.navbar .nav-links a.active,
+    header.navbar .nav-links a[aria-current="page"] {
+      background-color: #FFFFFF;
+      color: #245B45;
+      font-weight: 700;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    }
+
+    header.navbar .nav-actions {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    header.navbar .nav-actions .btn,
+    header.navbar .nav-actions .btn-outline,
+    header.navbar .nav-actions .btn-primary,
+    header.navbar .nav-actions a,
+    header.navbar .nav-actions button {
+      color: #FFFFFF !important;
+      border-color: rgba(255, 255, 255, 0.32) !important;
+      background-color: rgba(255, 255, 255, 0.12) !important;
+      padding: 6px 10px !important;
+      font-size: 0.78rem !important;
+      line-height: 1.2 !important;
+      max-width: 165px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    header.navbar .nav-actions a:hover,
+    header.navbar .nav-actions button:hover {
+      background-color: rgba(255, 255, 255, 0.24) !important;
+      border-color: rgba(255, 255, 255, 0.52) !important;
+    }
+
+    header.navbar .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    header.navbar .mobile-menu-btn:hover {
+      background-color: rgba(255, 255, 255, 0.22);
+    }
+
+    header.navbar .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 16px 16px;
+      background-color: #1D4A38;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    header.navbar .mobile-drawer.open {
+      display: flex;
+    }
+
+    header.navbar .mobile-drawer > a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #FFFFFF !important;
+      text-decoration: none;
+    }
+
+    header.navbar .mobile-drawer > a:hover,
+    header.navbar .mobile-drawer > a.active {
+      background-color: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF !important;
+      font-weight: 600;
+    }
+
+    header.navbar .mobile-drawer .mobile-auth-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      width: 100%;
+    }
+
+    header.navbar .mobile-drawer .mobile-auth-group a.btn,
+    header.navbar .mobile-drawer .mobile-auth-group a.btn-outline,
+    header.navbar .mobile-drawer .mobile-auth-group a.btn-primary,
+    header.navbar .mobile-drawer .mobile-auth-group button.btn {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 100% !important;
+      max-width: none !important;
+      min-height: 40px;
+      padding: 9px 14px !important;
+      font-size: 0.88rem !important;
+      line-height: 1.25 !important;
+      color: #FFFFFF !important;
+      border-color: rgba(255, 255, 255, 0.35) !important;
+      background-color: rgba(255, 255, 255, 0.14) !important;
+      text-decoration: none !important;
+    }
+
+    header.navbar .mobile-drawer .mobile-auth-group a.btn-primary {
+      background-color: #2F7A5B !important;
+      border-color: rgba(255, 255, 255, 0.45) !important;
+      font-weight: 700;
+    }
+
+    @media (max-width: 1080px) {
+      header.navbar .nav-links,
+      header.navbar .nav-actions {
+        display: none;
+      }
+
+      header.navbar .mobile-menu-btn {
+        display: inline-flex !important;
+        position: relative;
+        z-index: 1005;
+        pointer-events: auto !important;
+      }
+
+      header.navbar .mobile-drawer {
+        position: relative;
+        z-index: 1004;
+      }
+    }
+
+    @media (min-width: 1081px) {
+      header.navbar .mobile-drawer {
+        display: none !important;
+      }
+    }
+    /* ==========================================================================
+       PAGE CONTENT STYLES
+       ========================================================================== */
+    :root {
+      --ketemu-forest: #1B4635;
+      --ketemu-emerald: #245B45;
+      --ketemu-sage: #9DC196;
+      --ketemu-mint-soft: #E5F1E8;
+      --ketemu-amber: #E8933A;
+      --ketemu-amber-deep: #C46B16;
+      --ketemu-terracotta: #D96B43;
+    }
+
+    .map-page-head {
+      background:
+        radial-gradient(circle at 90% 14%, rgba(232, 147, 58, 0.2) 0%, transparent 42%),
+        radial-gradient(circle at 10% 85%, rgba(157, 193, 150, 0.34) 0%, transparent 45%),
+        linear-gradient(165deg, #ECE8D8 0%, #F5F2E6 55%, var(--color-bg-cream) 100%);
+      border-bottom: 1px solid var(--color-border);
+      padding: 38px 0 28px;
+    }
+    .hero-highlight {
+      background: linear-gradient(120deg, #1B4635 0%, #2D7A5B 55%, #D96B43 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .map-head-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .map-filters {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    @media (min-width: 768px) {
+      .map-filters {
+        grid-template-columns: 1fr 1fr 1fr auto auto;
+        align-items: end;
+      }
+    }
+    .map-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .map-legend {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--color-text-muted);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 600;
+      color: var(--color-text-dark);
+      background: #FFFFFF;
+      border: 1px solid var(--color-border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .legend-item:hover,
+    .legend-item.active-filter {
+      border-color: var(--ketemu-emerald);
+      background: #F2F9F4;
+    }
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      display: inline-block;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2);
+    }
+    .legend-dot.found {
+      background: #1B7A4E;
+    }
+    .legend-dot.lost {
+      background: #D46A17;
+    }
+    .map-controls-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    #fullJakartaMap {
+      height: 550px;
+      width: 100%;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-md);
+      z-index: 1;
+    }
+    .ketemu-pin-marker,
+    .ketemu-cluster-marker {
+      background: transparent !important;
+      border: none !important;
+    }
+    .ketemu-pin-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 4px 12px rgba(15, 25, 20, 0.3);
+    }
+    .ketemu-pin-badge i {
+      transform: rotate(45deg);
+      color: #FFFFFF;
+      font-size: 0.82rem;
+    }
+    .ketemu-pin-badge.found {
+      background: #1B7A4E;
+    }
+    .ketemu-pin-badge.lost {
+      background: #D46A17;
+    }
+    .ketemu-cluster-pill {
+      min-width: 40px;
+      height: 40px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: #1B7A4E;
+      color: #FFFFFF;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 6px 16px rgba(15, 25, 20, 0.32);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      transform: translate(-50%, -50%);
+    }
+    .ketemu-cluster-pill.mixed {
+      background: linear-gradient(135deg, #1B7A4E 0%, #245B45 65%, #D46A17 100%);
+    }
+    .ketemu-cluster-pill.lost-only {
+      background: #D46A17;
+    }
+    .map-note-card {
+      margin-top: 18px;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      color: var(--color-text-muted);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FCFBF7 100%);
+    }
+  </style>
+</head>
+<body>
+ <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-icon" style="background:transparent;padding:0;overflow:hidden;">
+          <img src="logo.png" alt="Logo KETEMU" style="width:100%;height:100%;object-fit:contain;display:block;" />
+        </span>
+        <span>KETEMU</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi Utama">
+        <a href="index.html">Beranda</a>
+        <a href="explore.html">Cari Barang</a>
+        <a href="map.html" class="active" aria-current="page">Peta Jakarta</a>
+        <a href="how-it-works.html">Cara Kerja &amp; Keamanan</a>
+        <a href="about.html">Dampak KETEMU</a>
+      </nav>
+      <div class="nav-actions" id="navActions">
+        <a href="login.html" class="btn btn-outline btn-sm">Masuk</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Daftar</a>
+      </div>
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka Menu" aria-expanded="false" aria-controls="mobileDrawer" onclick="toggleMobileMenuDrawer(event)">
+        <i class="fa-solid fa-bars" style="pointer-events:none;"></i>
+      </button>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer" style="display:none;">
+      <a href="index.html">Beranda</a>
+      <a href="explore.html">Cari Barang</a>
+      <a href="map.html" class="active" aria-current="page">Peta Jakarta</a>
+      <a href="how-it-works.html">Cara Kerja &amp; Keamanan</a>
+      <a href="about.html">Dampak KETEMU</a>
+      <div id="mobileAuthSection" class="mobile-auth-group">
+        <a href="login.html" class="btn btn-outline">Masuk</a>
+        <a href="register.html" class="btn btn-primary">Daftar Sekarang</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="map-page-head">
+    <div class="container">
+      <div class="map-head-top">
+        <div>
+          <span class="badge badge-found" style="margin-bottom:8px;">
+            <i class="fa-solid fa-map-location-dot"></i> PETA INTERAKTIF DKI JAKARTA
+          </span>
+          <h1 style="font-size:clamp(1.75rem,3.5vw,2.45rem);margin-bottom:6px;">
+            Peta Sebaran Laporan <span class="hero-highlight">DKI Jakarta</span>
+          </h1>
+          <p style="color:var(--color-text-muted);margin:0;">
+            Titik yang berdekatan menyatu saat zoom out (misalnya +2) dan terpisah menjadi pin masing-masing saat zoom in.
+          </p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="explore.html" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.75);">
+            <i class="fa-solid fa-list"></i> Daftar Direktori
+          </a>
+          <a href="user/lost-report.html" class="btn btn-accent btn-sm">
+            <i class="fa-solid fa-bullhorn"></i> Lapor Hilang
+          </a>
+          <a href="user/found-report.html" class="btn btn-primary btn-sm">
+            <i class="fa-solid fa-hand-holding-heart"></i> Lapor Temuan
+          </a>
+        </div>
+      </div>
+
+      <form id="mapFilterForm" class="map-filters card" style="padding:18px;">
+        <div>
+          <label class="form-label" for="mapType">Jenis Laporan</label>
+          <select id="mapType" class="form-control">
+            <option value="ALL">Semua Laporan</option>
+            <option value="FOUND">Barang Ditemukan</option>
+            <option value="LOST">Barang Hilang</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label" for="mapCity">Wilayah</label>
+          <select id="mapCity" class="form-control">
+            <option value="">Semua Wilayah</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label" for="mapCategory">Kategori</label>
+          <select id="mapCategory" class="form-control">
+            <option value="">Semua Kategori</option>
+          </select>
+        </div>
+        <div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">
+            <i class="fa-solid fa-map-pin"></i> Perbarui Peta
+          </button>
+        </div>
+        <div>
+          <button type="button" id="btnResetMapFilter" class="btn btn-outline" style="width:100%;" title="Atur ulang filter peta">
+            <i class="fa-solid fa-rotate-left"></i> Reset
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <main class="container" style="padding-top:24px;padding-bottom:52px;">
+    <div class="map-toolbar">
+      <div>
+        <div id="mapCounter" style="font-size:0.92rem;font-weight:700;color:var(--color-text-dark);">
+          Memuat titik peta...
+        </div>
+        <div class="map-legend" style="margin-top:8px;">
+          <button type="button" class="legend-item" id="legendFilterFound" title="Filter hanya Barang Ditemukan">
+            <span class="legend-dot found"></span> Barang Ditemukan (<span id="countFoundPin">0</span>)
+          </button>
+          <button type="button" class="legend-item" id="legendFilterLost" title="Filter hanya Barang Hilang">
+            <span class="legend-dot lost"></span> Barang Hilang (<span id="countLostPin">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <div class="map-controls-right">
+        <button type="button" id="btnFocusLost" class="btn btn-outline btn-sm" style="color:#B45B12;border-color:#E7C3A3;background:#FFFDF9;">
+          <i class="fa-solid fa-magnifying-glass"></i> Fokus Barang Hilang
+        </button>
+        <button type="button" id="btnCenterJakarta" class="btn btn-outline btn-sm" style="background:#FFFFFF;">
+          <i class="fa-solid fa-crosshairs"></i> Pusatkan ke Jakarta
+        </button>
+      </div>
+    </div>
+
+    <div id="fullJakartaMap"></div>
+
+    <div class="card map-note-card">
+      <div>
+        <strong style="color:var(--color-text-dark);">
+          <i class="fa-solid fa-shield-halved" style="color:var(--ketemu-emerald);"></i> Catatan Privasi Lokasi:
+        </strong>
+        Koordinat yang tampil di peta merupakan estimasi area/pos terdekat, bukan alamat rumah pribadi atau titik penyimpanan rahasia.
+      </div>
+      <a href="how-it-works.html" style="font-weight:700;color:var(--ketemu-emerald);white-space:nowrap;">
+        Panduan Serah Terima Aman &rarr;
+      </a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="color:#FFF;margin-bottom:12px;">
+            <span class="brand-icon" style="background:transparent;padding:0;overflow:hidden;"><img src="logo.png" alt="Logo KETEMU" style="width:100%;height:100%;object-fit:contain;display:block;" /></span>
+            <span>KETEMU</span>
+          </div>
+          <p style="font-size:0.9rem;max-width:340px;">Setiap Barang Punya Kesempatan untuk Kembali. Platform Lost &amp; Found berbasis komunitas dengan verifikasi kepemilikan berlapis.</p>
+        </div>
+        <div>
+          <h4>Navigasi</h4>
+          <ul class="footer-links">
+            <li><a href="explore.html">Cari Barang</a></li>
+            <li><a href="map.html">Peta Jakarta</a></li>
+            <li><a href="user/lost-report.html">Lapor Kehilangan</a></li>
+            <li><a href="user/found-report.html">Lapor Penemuan</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Keamanan</h4>
+          <ul class="footer-links">
+            <li><a href="how-it-works.html">Panduan Anti-Penipuan</a></li>
+            <li><a href="how-it-works.html#handover">Titik Serah Terima Aman</a></li>
+            <li><a href="about.html">Transparansi Data &amp; Dampak</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Wilayah Aktif</h4>
+          <p style="font-size:0.88rem;margin:0;">DKI Jakarta (Jakarta Pusat, Utara, Barat, Selatan, Timur, &amp; Kepulauan Seribu). Siap ekspansi nasional.</p>
+        </div>
+      </div>
+      <hr style="border:0;border-top:1px solid rgba(255,255,255,0.12);margin:32px 0 20px;" />
+      <div style="font-size:0.85rem;color:#9FB0A6;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <span>&copy; 2026 KETEMU — Lost &amp; Found Community Platform.</span>
+        <span>Privasi &amp; Keamanan Data Terproteksi.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="config/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script>
+    function applyMobileMenuState(isOpen) {
+      const btn = document.getElementById("mobileMenuBtn");
+      const drawer = document.getElementById("mobileDrawer");
+      if (!btn || !drawer) return;
+
+      const openBool = Boolean(isOpen);
+      drawer.classList.toggle("open", openBool);
+      drawer.style.display = openBool ? "flex" : "none";
+      btn.setAttribute("aria-expanded", String(openBool));
+
+      const icon = btn.querySelector("i");
+      if (icon) {
+        icon.className = openBool ? "fa-solid fa-xmark" : "fa-solid fa-bars";
+        icon.style.pointerEvents = "none";
+      }
+    }
+
+    function toggleMobileMenuDrawer(event) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        if (typeof event.stopImmediatePropagation === "function") {
+          event.stopImmediatePropagation();
+        }
+      }
+      const drawer = document.getElementById("mobileDrawer");
+      if (!drawer) return;
+      const currentlyOpen = drawer.classList.contains("open") || drawer.style.display === "flex";
+      applyMobileMenuState(!currentlyOpen);
+    }
+
+    document.addEventListener("click", function (e) {
+      const drawer = document.getElementById("mobileDrawer");
+      if (!drawer) return;
+      const isOpen = drawer.classList.contains("open") || drawer.style.display === "flex";
+      if (!isOpen) return;
+
+      if (e.target.closest("#mobileMenuBtn")) return;
+      if (e.target.closest("#mobileDrawer a")) {
+        applyMobileMenuState(false);
+        return;
+      }
+      if (!e.target.closest("#mobileDrawer")) {
+        applyMobileMenuState(false);
+      }
+    }, true);
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 1080) {
+        applyMobileMenuState(false);
+      }
+    });
+
+    let mapInstance = null;
+    let markersClusterGroup = null;
+    let lostBoundsList = [];
+
+    function initMapTiles(map) {
+      const googleTiles = L.tileLayer("https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}", {
+        subdomains: ["0", "1", "2", "3"],
+        maxZoom: 20,
+        attribution: "&copy; Google Maps"
+      }).addTo(map);
+
+      let fallbackAdded = false;
+      googleTiles.on("tileerror", () => {
+        if (!fallbackAdded) {
+          fallbackAdded = true;
+          map.removeLayer(googleTiles);
+          L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+            maxZoom: 19,
+            attribution: "Tiles &copy; Esri"
+          }).addTo(map);
+        }
+      });
+    }
+
+    function isFoundReport(item) {
+      const id = String(item?.id || item?.found_id || item?.lost_id || "").trim().toUpperCase();
+      const rawType = String(item?.report_type || item?.type || "").trim().toUpperCase();
+
+      if (id.startsWith("FND") || id.includes("FOUND") || id.includes("TEMUAN")) return true;
+      if (id.startsWith("LST") || id.includes("LOST") || id.includes("HILANG")) return false;
+
+      return ["FOUND", "DITEMUKAN", "TEMUAN", "BARANG_DITEMUKAN"].includes(rawType);
+    }
+
+    function applyDuplicateOffset(lat, lng, coordCountMap) {
+      const key = `${lat.toFixed(4)},${lng.toFixed(4)}`;
+      const idx = coordCountMap.get(key) || 0;
+      coordCountMap.set(key, idx + 1);
+
+      if (idx === 0) return [lat, lng];
+
+      const ring = Math.ceil(idx / 6);
+      const stepAngle = (idx % 6) * (Math.PI / 3);
+      const offsetDeg = 0.00045 * ring;
+
+      return [
+        lat + Math.sin(stepAngle) * offsetDeg,
+        lng + Math.cos(stepAngle) * offsetDeg
+      ];
+    }
+
+    function createKetemuMarkerIcon(isFound) {
+      if (isFound) {
+        return L.divIcon({
+          className: "ketemu-pin-marker",
+          html: `<div class="ketemu-pin-badge found" title="Barang Ditemukan"><i class="fa-solid fa-box-open"></i></div>`,
+          iconSize: [34, 34],
+          iconAnchor: [17, 34],
+          popupAnchor: [0, -30]
+        });
+      }
+      return L.divIcon({
+        className: "ketemu-pin-marker",
+        html: `<div class="ketemu-pin-badge lost" title="Barang Hilang"><i class="fa-solid fa-magnifying-glass"></i></div>`,
+        iconSize: [34, 34],
+        iconAnchor: [17, 34],
+        popupAnchor: [0, -30]
+      });
+    }
+
+    function createClusterGroup() {
+      return L.markerClusterGroup({
+        showCoverageOnHover: false,
+        spiderfyOnMaxZoom: true,
+        zoomToBoundsOnClick: true,
+        maxClusterRadius: 34,
+        disableClusteringAtZoom: 13,
+        iconCreateFunction(cluster) {
+          const childMarkers = cluster.getAllChildMarkers();
+          const total = childMarkers.length;
+          let foundInCluster = 0;
+          let lostInCluster = 0;
+
+          childMarkers.forEach(m => {
+            if (m.options && m.options.ketemuIsFound) {
+              foundInCluster += 1;
+            } else {
+              lostInCluster += 1;
+            }
+          });
+
+          let styleClass = "mixed";
+          if (foundInCluster > 0 && lostInCluster === 0) {
+            styleClass = "";
+          } else if (lostInCluster > 0 && foundInCluster === 0) {
+            styleClass = "lost-only";
+          }
+
+          return L.divIcon({
+            className: "ketemu-cluster-marker",
+            html: `<div class="ketemu-cluster-pill ${styleClass}">+${total}</div>`,
+            iconSize: [40, 40],
+            iconAnchor: [20, 20]
+          });
+        }
+      });
+    }
+
+    function formatMapDate(raw) {
+      if (!raw) return "";
+      const str = String(raw).trim();
+      return str.includes("T") ? str.split("T")[0] : str;
+    }
+
+    function syncLegendFilterState() {
+      const currentType = document.getElementById("mapType").value;
+      document.getElementById("legendFilterFound").classList.toggle("active-filter", currentType === "FOUND");
+      document.getElementById("legendFilterLost").classList.toggle("active-filter", currentType === "LOST");
+    }
+
+    function centerDefaultJakarta() {
+      if (!mapInstance) return;
+      const center = (KETEMU_CONFIG && KETEMU_CONFIG.MAP_DEFAULT && KETEMU_CONFIG.MAP_DEFAULT.CENTER) || [-6.2088, 106.8456];
+      const zoom = (KETEMU_CONFIG && KETEMU_CONFIG.MAP_DEFAULT && KETEMU_CONFIG.MAP_DEFAULT.ZOOM) || 11;
+      mapInstance.setView(center, zoom);
+    }
+
+    function focusLostReports() {
+      if (!mapInstance) return;
+      if (!lostBoundsList.length) {
+        if (window.KetemuUI && typeof KetemuUI.toast === "function") {
+          KetemuUI.toast("Tidak ada titik Barang Hilang pada filter saat ini.", "error");
+        }
+        return;
+      }
+      if (lostBoundsList.length === 1) {
+        mapInstance.setView(lostBoundsList[0], 14);
+      } else {
+        mapInstance.fitBounds(lostBoundsList, { padding: [36, 36], maxZoom: 13 });
+      }
+    }
+
+    async function renderMapMarkers(shouldFitBounds = false) {
+      const type = document.getElementById("mapType").value;
+      const city = document.getElementById("mapCity").value;
+      const categoryId = document.getElementById("mapCategory").value;
+      const counter = document.getElementById("mapCounter");
+      const foundCounter = document.getElementById("countFoundPin");
+      const lostCounter = document.getElementById("countLostPin");
+
+      syncLegendFilterState();
+      counter.textContent = "Memuat titik lokasi...";
+
+      try {
+        const res = await KetemuAPI.request("getMapReports", { type, city, category_id: categoryId });
+        const items = Array.isArray(res)
+          ? res
+          : (Array.isArray(res?.reports)
+              ? res.reports
+              : (Array.isArray(res?.data)
+                  ? res.data
+                  : (Array.isArray(res?.items) ? res.items : [])));
+
+        markersClusterGroup.clearLayers();
+        const bounds = [];
+        lostBoundsList = [];
+        const coordCountMap = new Map();
+        const newMarkers = [];
+        let foundCount = 0;
+        let lostCount = 0;
+        let validPlotted = 0;
+
+        items.forEach(m => {
+          const rawLat = Number(m.latitude_approx ?? m.lat ?? m.latitude);
+          const rawLng = Number(m.longitude_approx ?? m.lng ?? m.longitude);
+          if (isNaN(rawLat) || isNaN(rawLng)) return;
+
+          const id = m.id || m.found_id || m.lost_id || "";
+          const isFound = isFoundReport(m);
+          if (isFound) {
+            foundCount += 1;
+          } else {
+            lostCount += 1;
+          }
+          validPlotted += 1;
+
+          const [plotLat, plotLng] = applyDuplicateOffset(rawLat, rawLng, coordCountMap);
+          if (!isFound) {
+            lostBoundsList.push([plotLat, plotLng]);
+          }
+
+          const marker = L.marker([plotLat, plotLng], {
+            icon: createKetemuMarkerIcon(isFound),
+            ketemuIsFound: isFound,
+            zIndexOffset: isFound ? 500 : 200
+          });
+
+          bounds.push([plotLat, plotLng]);
+
+          const badgeBg = isFound ? "#E7F5EE" : "#FFF4E5";
+          const badgeColor = isFound ? "#165B3B" : "#9A4E08";
+          const label = isFound ? "DITEMUKAN" : "HILANG";
+          const catName = window.KetemuUI && typeof KetemuUI.getCategoryName === "function"
+            ? KetemuUI.getCategoryName(m.category_id)
+            : (m.category_id || "");
+          const locText = [m.approximate_location, m.city].filter(Boolean).join(" • ");
+          const dateText = formatMapDate(m.date || m.found_date || m.lost_date);
+
+          marker.bindPopup(`
+            <div style="min-width:210px;max-width:260px;line-height:1.45;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px;">
+                <span style="font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:${badgeBg};color:${badgeColor};">${label}</span>
+                ${dateText ? `<span style="font-size:11px;color:#6C7A72;">${KetemuUI.escapeHTML(dateText)}</span>` : ""}
+              </div>
+              <div style="font-weight:700;font-size:0.95rem;color:#182E24;margin-bottom:4px;">
+                ${KetemuUI.escapeHTML(m.title || "Tanpa Judul")}
+              </div>
+              ${catName ? `<div style="font-size:0.78rem;color:#245B45;font-weight:600;margin-bottom:3px;">${KetemuUI.escapeHTML(catName)}</div>` : ""}
+              <div style="font-size:0.8rem;color:#5A6B60;">
+                <i class="fa-solid fa-location-dot"></i> ${KetemuUI.escapeHTML(locText || "-")}
+              </div>
+              ${id ? `<a href="detail.html?id=${encodeURIComponent(id)}" style="display:inline-block;margin-top:8px;font-size:0.84rem;font-weight:700;color:#245B45;text-decoration:none;">Buka Detail &rarr;</a>` : ""}
+            </div>
+          `);
+
+          newMarkers.push(marker);
+        });
+
+        if (newMarkers.length) {
+          markersClusterGroup.addLayers(newMarkers);
+        }
+
+        foundCounter.textContent = foundCount;
+        lostCounter.textContent = lostCount;
+        counter.textContent = `Menampilkan ${validPlotted} titik lokasi perkiraan di peta`;
+
+        if (shouldFitBounds) {
+          if (bounds.length === 1) {
+            mapInstance.setView(bounds[0], 14);
+          } else if (bounds.length > 1) {
+            mapInstance.fitBounds(bounds, { padding: [36, 36], maxZoom: 12 });
+          }
+        }
+      } catch (err) {
+        foundCounter.textContent = "0";
+        lostCounter.textContent = "0";
+        counter.textContent = "Gagal memuat titik peta";
+        if (window.KetemuUI && typeof KetemuUI.toast === "function") {
+          KetemuUI.toast(err.message || "Gagal memuat data peta.", "error");
+        }
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      applyMobileMenuState(false);
+
+      document.getElementById("mapCity").innerHTML = `<option value="">Semua Wilayah</option>` + (KETEMU_CONFIG.CITIES || []).map(c =>
+        `<option value="${KetemuUI.escapeHTML(c)}">${KetemuUI.escapeHTML(c)}</option>`
+      ).join("");
+
+      document.getElementById("mapCategory").innerHTML = `<option value="">Semua Kategori</option>` + (KETEMU_CONFIG.CATEGORIES || []).map(c =>
+        `<option value="${KetemuUI.escapeHTML(c.id)}">${KetemuUI.escapeHTML(c.name)}</option>`
+      ).join("");
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("type")) document.getElementById("mapType").value = params.get("type").toUpperCase();
+      if (params.get("city")) document.getElementById("mapCity").value = params.get("city");
+      if (params.get("category")) document.getElementById("mapCategory").value = params.get("category");
+
+      mapInstance = L.map("fullJakartaMap", { preferCanvas: true });
+      centerDefaultJakarta();
+      initMapTiles(mapInstance);
+      markersClusterGroup = createClusterGroup().addTo(mapInstance);
+
+      document.getElementById("mapFilterForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        renderMapMarkers(true);
+      });
+
+      document.getElementById("legendFilterFound").addEventListener("click", () => {
+        const selectEl = document.getElementById("mapType");
+        selectEl.value = selectEl.value === "FOUND" ? "ALL" : "FOUND";
+        renderMapMarkers(true);
+      });
+
+      document.getElementById("legendFilterLost").addEventListener("click", () => {
+        const selectEl = document.getElementById("mapType");
+        selectEl.value = selectEl.value === "LOST" ? "ALL" : "LOST";
+        renderMapMarkers(true);
+      });
+
+      document.getElementById("btnResetMapFilter").addEventListener("click", () => {
+        document.getElementById("mapType").value = "ALL";
+        document.getElementById("mapCity").value = "";
+        document.getElementById("mapCategory").value = "";
+        window.history.replaceState({}, "", "map.html");
+        centerDefaultJakarta();
+        renderMapMarkers(true);
+      });
+
+      document.getElementById("btnFocusLost").addEventListener("click", () => {
+        focusLostReports();
+      });
+
+      document.getElementById("btnCenterJakarta").addEventListener("click", () => {
+        centerDefaultJakarta();
+      });
+
+      window.addEventListener("resize", () => {
+        if (mapInstance) {
+          mapInstance.invalidateSize();
+        }
+      });
+
+      renderMapMarkers(true);
+    });
+  </script>
+</body>
+</html>

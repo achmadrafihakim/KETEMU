@@ -1,0 +1,2404 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Pengguna — KETEMU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="../assets/css/design-system.css" />
+  <link rel="icon" type="image/png" href="../logo.png" />
+  <style>
+    /* ==========================================================================
+       KETEMU USER — UNIFIED SINGLE-ROW NAVBAR (.navbar) & MOBILE MENU
+       ========================================================================== */
+    header.navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: #245B45;
+      color: #FFFFFF;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    header.navbar .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 60px;
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+
+    header.navbar .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #FFFFFF;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    header.navbar .brand-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-size: 0.92rem;
+    }
+
+    header.navbar .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    header.navbar .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      padding: 6px 9px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.88);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    header.navbar .nav-links a:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+
+    header.navbar .nav-links a.active,
+    header.navbar .nav-links a[aria-current="page"] {
+      background-color: #FFFFFF;
+      color: #245B45;
+      font-weight: 700;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    }
+
+    header.navbar .nav-actions {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    header.navbar .nav-actions .btn,
+    header.navbar .nav-actions .btn-outline,
+    header.navbar .nav-actions .btn-primary,
+    header.navbar .nav-actions a,
+    header.navbar .nav-actions button {
+      color: #FFFFFF !important;
+      border-color: rgba(255, 255, 255, 0.32) !important;
+      background-color: rgba(255, 255, 255, 0.12) !important;
+      padding: 6px 10px !important;
+      font-size: 0.78rem !important;
+      line-height: 1.2 !important;
+      max-width: 165px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    header.navbar .nav-actions a:hover,
+    header.navbar .nav-actions button:hover {
+      background-color: rgba(255, 255, 255, 0.24) !important;
+      border-color: rgba(255, 255, 255, 0.52) !important;
+    }
+
+    header.navbar .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    header.navbar .mobile-menu-btn:hover {
+      background-color: rgba(255, 255, 255, 0.22);
+    }
+
+    header.navbar .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 16px 16px;
+      background-color: #1D4A38;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    header.navbar .mobile-drawer.open {
+      display: flex;
+    }
+
+    header.navbar .mobile-drawer a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #FFFFFF !important;
+      text-decoration: none;
+    }
+
+    header.navbar .mobile-drawer a:hover,
+    header.navbar .mobile-drawer a.active {
+      background-color: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF !important;
+      font-weight: 600;
+    }
+
+    @media (max-width: 1080px) {
+      header.navbar .nav-links,
+      header.navbar .nav-actions {
+        display: none;
+      }
+
+      header.navbar .mobile-menu-btn {
+        display: inline-flex !important;
+        position: relative;
+        z-index: 1005;
+        pointer-events: auto !important;
+      }
+
+      header.navbar .mobile-drawer {
+        position: relative;
+        z-index: 1004;
+      }
+    }
+
+    @media (min-width: 1081px) {
+      header.navbar .mobile-drawer {
+        display: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       PAGE CONTENT & MODERN TABLE STYLES
+       ========================================================================== */
+    :root {
+      --ketemu-forest: #1B4635;
+      --ketemu-emerald: #245B45;
+      --ketemu-sage: #9DC196;
+      --ketemu-mint-soft: #E5F1E8;
+      --ketemu-amber: #E8933A;
+      --ketemu-amber-deep: #C46B16;
+      --ketemu-terracotta: #D96B43;
+      --tbl-border: #E4E9E5;
+      --tbl-header-bg: #F3F7F4;
+      --tbl-row-hover: #F7FBF8;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 92% 6%, rgba(232, 147, 58, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 8% 35%, rgba(157, 193, 150, 0.22) 0%, transparent 42%),
+        var(--color-bg-cream);
+    }
+
+    .dash-head {
+      background:
+        radial-gradient(circle at 90% 15%, rgba(232, 147, 58, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 12% 85%, rgba(157, 193, 150, 0.35) 0%, transparent 45%),
+        linear-gradient(165deg, #F5EFE2 0%, #EFE9D8 55%, var(--color-bg-cream) 100%);
+      border-bottom: 1px solid var(--color-border);
+      padding: 26px 0 22px;
+    }
+    .hero-highlight {
+      background: linear-gradient(120deg, #1B4635 0%, #2D7A5B 55%, #D96B43 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .chat-nav-btn {
+      position: relative;
+      overflow: visible !important;
+    }
+    .chat-notif-dot {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #DC2626;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      pointer-events: none;
+    }
+    .chat-notif-dot.hidden {
+      display: none;
+    }
+
+    .hero-notif-btn {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--color-border);
+      background: #FFFFFF;
+      color: var(--ketemu-forest);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 0.92rem;
+      transition: all 0.16s ease;
+    }
+    .hero-notif-btn:hover {
+      border-color: var(--ketemu-emerald);
+      background: #F4FAF6;
+    }
+    .hero-notif-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--ketemu-terracotta);
+      color: #FFFFFF;
+      font-size: 0.66rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #FFFFFF;
+    }
+    .hero-notif-badge.hidden {
+      display: none;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FCFBF7 100%);
+      border: 1px solid var(--color-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(27, 70, 53, 0.06);
+    }
+    .kpi-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--ketemu-mint-soft);
+      color: var(--ketemu-emerald);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .kpi-icon.amber {
+      background: #FFF0DF;
+      color: var(--ketemu-amber-deep);
+    }
+    .kpi-icon.terracotta {
+      background: #FDECE6;
+      color: var(--ketemu-terracotta);
+    }
+
+    .section-card {
+      padding: 20px 22px;
+      border-radius: 18px;
+      background: #FFFFFF;
+      border: 1px solid var(--tbl-border);
+      box-shadow: 0 8px 24px rgba(27, 70, 53, 0.05);
+      margin-bottom: 20px;
+    }
+    .section-card:last-child {
+      margin-bottom: 0;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--tbl-border);
+    }
+    .section-title {
+      margin: 0;
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: var(--ketemu-forest);
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #F8FAF8;
+      border: 1px solid #E6ECE7;
+    }
+    .filter-input-wrap {
+      position: relative;
+      flex: 1 1 220px;
+      min-width: 180px;
+    }
+    .filter-input-wrap i {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #7B8C82;
+      font-size: 0.78rem;
+      pointer-events: none;
+    }
+    .filter-input {
+      width: 100%;
+      padding: 7px 11px 7px 31px;
+      border-radius: 9px;
+      border: 1px solid #D7DFD9;
+      background: #FFFFFF;
+      color: var(--color-text-dark);
+      font-size: 0.82rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .filter-input:focus {
+      outline: none;
+      border-color: var(--ketemu-emerald);
+      box-shadow: 0 0 0 3px rgba(36, 91, 69, 0.1);
+    }
+    .filter-select {
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid #D7DFD9;
+      background: #FFFFFF;
+      color: var(--color-text-dark);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-select:focus {
+      outline: none;
+      border-color: var(--ketemu-emerald);
+    }
+    .filter-count {
+      font-size: 0.76rem;
+      color: var(--ketemu-emerald);
+      background: #E8F3EC;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-left: auto;
+      white-space: nowrap;
+    }
+
+    /* Polished Scrollable Table */
+    .table-scroll-box {
+      width: 100%;
+      max-height: 380px;
+      overflow-y: auto;
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--tbl-border);
+      background: #FFFFFF;
+      box-shadow: inset 0 1px 2px rgba(27, 70, 53, 0.03);
+    }
+    .table-scroll-box::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    .table-scroll-box::-webkit-scrollbar-track {
+      background: #F4F6F4;
+    }
+    .table-scroll-box::-webkit-scrollbar-thumb {
+      background: #C4D1C9;
+      border-radius: 999px;
+    }
+    .table-scroll-box::-webkit-scrollbar-thumb:hover {
+      background: #9DB0A5;
+    }
+
+    .dash-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      min-width: 660px;
+      font-size: 0.84rem;
+    }
+    .dash-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      background: var(--tbl-header-bg);
+      color: var(--ketemu-forest);
+      font-weight: 700;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1.5px solid #D7E2DA;
+      white-space: nowrap;
+    }
+    .dash-table tbody tr {
+      transition: background-color 0.14s ease;
+    }
+    .dash-table tbody td {
+      padding: 11px 14px;
+      border-bottom: 1px solid #EEF2EF;
+      vertical-align: middle;
+      color: var(--color-text-dark);
+      background: #FFFFFF;
+    }
+    .dash-table tbody td:first-child {
+      border-left: 3px solid transparent;
+    }
+    .dash-table tbody tr.row-lost td:first-child {
+      border-left-color: #2D7A5B;
+    }
+    .dash-table tbody tr.row-found td:first-child {
+      border-left-color: #E8933A;
+    }
+    .dash-table tbody tr.row-match td:first-child {
+      border-left-color: #245B45;
+    }
+    .dash-table tbody tr.row-handover td:first-child {
+      border-left-color: #3B7A62;
+    }
+    .dash-table tbody tr:hover td {
+      background: var(--tbl-row-hover);
+    }
+    .dash-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .item-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .item-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 0.85rem;
+    }
+    .item-avatar.lost {
+      background: #E7F3EC;
+      color: #215B44;
+    }
+    .item-avatar.found {
+      background: #FFF1E1;
+      color: #C46B16;
+    }
+    .item-avatar.handover {
+      background: #E9F2EE;
+      color: #1F5741;
+    }
+    .item-meta {
+      min-width: 0;
+    }
+    .item-title {
+      font-weight: 700;
+      color: #16241D;
+      font-size: 0.85rem;
+      line-height: 1.3;
+      max-width: 230px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .item-subrow {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 3px;
+      flex-wrap: wrap;
+    }
+    .code-pill {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: #F1F4F2;
+      border: 1px solid #E1E7E3;
+      color: #4A5B52;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .loc-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 210px;
+      color: #394A41;
+      font-size: 0.81rem;
+    }
+    .loc-cell i {
+      color: #798D82;
+      font-size: 0.75rem;
+      flex-shrink: 0;
+    }
+    .loc-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+    }
+    .status-chip::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .status-chip.emerald {
+      background: #E6F4EC;
+      color: #1B5E3F;
+      border: 1px solid #C3E5D2;
+    }
+    .status-chip.amber {
+      background: #FFF2E3;
+      color: #A8570C;
+      border: 1px solid #F6D5B0;
+    }
+    .status-chip.neutral {
+      background: #EEF2F0;
+      color: #3F4E46;
+      border: 1px solid #D7DFDA;
+    }
+
+    .cell-truncate {
+      max-width: 220px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .table-actions {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .table-actions .btn-sm {
+      padding: 5px 9px;
+      font-size: 0.75rem;
+      border-radius: 8px;
+    }
+    .done-check-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #E5F4EC;
+      color: #165B3B;
+      border: 1px solid #B7E4CE;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .empty-state-box {
+      text-align: center;
+      padding: 22px 16px;
+      border-radius: 12px;
+      background: #FAF8F2;
+      border: 1px dashed var(--color-border);
+      color: var(--color-text-muted);
+      font-size: 0.85rem;
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      background: #E4F3EA;
+      color: #1B5A3E;
+      border: 1px solid #BEE2CD;
+      white-space: nowrap;
+    }
+    .status-select-sm {
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid #D5DDD8;
+      background: #FFFFFF;
+      color: var(--color-text-dark);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .claim-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 25, 20, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+      z-index: 9999;
+    }
+    .claim-modal-backdrop.open {
+      display: flex;
+    }
+    .claim-modal-card {
+      background: #FFFFFF;
+      border-radius: 14px;
+      max-width: 480px;
+      width: 100%;
+      max-height: calc(100vh - 32px);
+      overflow-y: auto;
+      margin: auto;
+      padding: 18px 20px;
+      box-shadow: 0 22px 48px rgba(15, 25, 20, 0.28);
+      border: 1px solid var(--color-border);
+    }
+    .claim-modal-card .form-group {
+      margin-bottom: 10px;
+    }
+    .claim-modal-card .form-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      display: block;
+    }
+    .claim-modal-card .form-control {
+      padding: 7px 10px;
+      font-size: 0.83rem;
+    }
+
+    #photoPreviewModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.68);
+      z-index: 10000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .photo-preview-card {
+      background: #FFFFFF;
+      border-radius: 14px;
+      max-width: 560px;
+      width: 100%;
+      padding: 18px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--color-border);
+    }
+    .handover-action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 180px;
+    }
+    .handover-action-row {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .role-hint-box {
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: #F4FAF6;
+      border: 1px solid #C8E3D2;
+      font-size: 0.77rem;
+      line-height: 1.4;
+      color: var(--ketemu-forest);
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="brand-logo">
+        <span class="brand-icon" style="background:transparent;padding:0;overflow:hidden;">
+          <img src="../logo.png" alt="Logo KETEMU" style="width:100%;height:100%;object-fit:contain;display:block;" />
+        </span>
+        <span>KETEMU</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi Utama">
+        <a href="../index.html">Beranda</a>
+        <a href="../explore.html">Cari Barang</a>
+        <a href="../map.html">Peta Jakarta</a>
+        <a href="dashboard.html" class="active" aria-current="page">Dashboard</a>
+        <a href="chat.html">Chat</a>
+        <a href="claims.html">Klaim</a>
+        <a href="notifications.html">Notifikasi</a>
+      </nav>
+      <div class="nav-actions" id="navActions">
+        <a href="../login.html" class="btn btn-outline btn-sm">Masuk</a>
+      </div>
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka Menu" aria-expanded="false" aria-controls="mobileDrawer" onclick="toggleMobileMenuDrawer(event)">
+        <i class="fa-solid fa-bars" style="pointer-events:none;"></i>
+      </button>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer" style="display:none;">
+      <a href="../index.html">Beranda</a>
+      <a href="../explore.html">Cari Barang</a>
+      <a href="../map.html">Peta Jakarta</a>
+      <a href="dashboard.html" class="active" aria-current="page">Dashboard</a>
+      <a href="chat.html">Chat</a>
+      <a href="claims.html">Klaim</a>
+      <a href="notifications.html">Notifikasi</a>
+    </div>
+  </header>
+
+  <section class="dash-head">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
+        <div>
+          <span class="badge badge-trust" style="margin-bottom:6px;">
+            <i class="fa-solid fa-user-shield"></i> Ruang Kendali Pengguna
+          </span>
+          <h1 id="welcomeTitle" style="font-size:clamp(1.55rem,3vw,2.1rem);margin:0 0 2px;">
+            <span class="hero-highlight">Dashboard Saya</span>
+          </h1>
+          <p id="welcomeSub" style="color:var(--color-text-muted);margin:0;font-size:0.88rem;">
+            Pantau laporan kehilangan, penemuan, rekomendasi Smart Match, chat pengguna, dan serah terima Anda.
+          </p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <a href="chat.html" id="heroChatLink" class="btn btn-outline btn-sm chat-nav-btn" aria-label="Chat Pengguna">
+            <i class="fa-regular fa-comments"></i> Chat Pengguna
+            <span id="heroChatDot" class="chat-notif-dot hidden" aria-hidden="true"></span>
+          </a>
+          <a href="claims.html" class="btn btn-outline btn-sm">
+            <i class="fa-solid fa-file-shield"></i> Klaim (<span id="topClaimsCount">0</span>)
+          </a>
+          <a href="notifications.html" id="heroNotifLink" class="hero-notif-btn" title="Notifikasi" aria-label="Notifikasi">
+            <i class="fa-regular fa-bell"></i>
+            <span id="heroNotifBadge" class="hero-notif-badge hidden">0</span>
+          </a>
+          <a href="lost-report.html" class="btn btn-accent btn-sm"><i class="fa-solid fa-bullhorn"></i> Lapor Kehilangan</a>
+          <a href="found-report.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-hand-holding-heart"></i> Lapor Penemuan</a>
+          <a href="profile.html" class="btn btn-outline btn-sm">
+            <i class="fa-solid fa-user-gear"></i> Profil
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" style="padding-top:20px;padding-bottom:44px;">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div>
+          <div style="font-size:0.76rem;color:var(--color-text-muted);font-weight:600;">Laporan Kehilangan</div>
+          <div id="kpiLost" style="font-size:1.45rem;font-weight:800;color:var(--ketemu-emerald);">0</div>
+        </div>
+        <div class="kpi-icon"><i class="fa-solid fa-bullhorn"></i></div>
+      </div>
+
+      <div class="kpi-card">
+        <div>
+          <div style="font-size:0.76rem;color:var(--color-text-muted);font-weight:600;">Laporan Penemuan</div>
+          <div id="kpiFound" style="font-size:1.45rem;font-weight:800;color:var(--ketemu-amber-deep);">0</div>
+        </div>
+        <div class="kpi-icon amber"><i class="fa-solid fa-hand-holding-heart"></i></div>
+      </div>
+
+      <div class="kpi-card">
+        <div>
+          <div style="font-size:0.76rem;color:var(--color-text-muted);font-weight:600;">Smart Match</div>
+          <div id="kpiMatch" style="font-size:1.45rem;font-weight:800;color:var(--ketemu-emerald);">0</div>
+        </div>
+        <div class="kpi-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+      </div>
+
+      <a href="claims.html" class="kpi-card" style="text-decoration:none;">
+        <div>
+          <div style="font-size:0.76rem;color:var(--color-text-muted);font-weight:600;">Total Klaim</div>
+          <div id="kpiClaims" style="font-size:1.45rem;font-weight:800;color:var(--ketemu-terracotta);">0</div>
+        </div>
+        <div class="kpi-icon terracotta"><i class="fa-solid fa-file-shield"></i></div>
+      </a>
+    </div>
+
+    <section class="section-card">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title"><i class="fa-solid fa-wand-magic-sparkles" style="color:var(--ketemu-emerald);"></i> Rekomendasi Smart Match</h2>
+          <p style="font-size:0.78rem;color:var(--color-text-muted);margin:2px 0 0;">Kecocokan otomatis berdasarkan kategori, warna, merek, lokasi &amp; waktu.</p>
+        </div>
+        <button type="button" id="btnRefreshMatch" class="btn btn-outline btn-sm"><i class="fa-solid fa-rotate"></i> Pindai Ulang</button>
+      </div>
+      <div class="filter-bar">
+        <div class="filter-input-wrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" id="filterMatchQuery" class="filter-input" placeholder="Cari barang temuan, ID, atau alasan..." />
+        </div>
+        <select id="filterMatchScore" class="filter-select" aria-label="Filter skor Smart Match">
+          <option value="ALL">Semua Skor</option>
+          <option value="80">Skor &ge; 80</option>
+          <option value="60">Skor &ge; 60</option>
+        </select>
+        <button type="button" id="btnResetMatchFilter" class="btn btn-outline btn-sm">Reset</button>
+        <span id="countMatchLabel" class="filter-count">0 data</span>
+      </div>
+      <div id="smartMatchList"><div class="skeleton" style="height:95px;"></div></div>
+    </section>
+
+    <section class="section-card">
+      <div class="section-head">
+        <h2 class="section-title"><i class="fa-solid fa-box-tissue" style="color:var(--ketemu-emerald);"></i> Laporan Kehilangan Saya</h2>
+        <a href="lost-report.html" class="btn btn-outline btn-sm">+ Tambah</a>
+      </div>
+      <div class="filter-bar">
+        <div class="filter-input-wrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" id="filterLostQuery" class="filter-input" placeholder="Cari nama barang hilang, ID, atau lokasi..." />
+        </div>
+        <select id="filterLostStatus" class="filter-select" aria-label="Filter status laporan kehilangan">
+          <option value="ALL">Semua Status</option>
+          <option value="ACTIVE">Aktif / Proses</option>
+          <option value="RECEIVED">Sudah Diterima</option>
+        </select>
+        <button type="button" id="btnResetLostFilter" class="btn btn-outline btn-sm">Reset</button>
+        <span id="countLostLabel" class="filter-count">0 data</span>
+      </div>
+      <div id="myLostList"><div class="skeleton" style="height:95px;"></div></div>
+    </section>
+
+    <section class="section-card">
+      <div class="section-head">
+        <h2 class="section-title"><i class="fa-solid fa-box-open" style="color:var(--ketemu-amber-deep);"></i> Laporan Penemuan Saya</h2>
+        <a href="found-report.html" class="btn btn-outline btn-sm">+ Tambah</a>
+      </div>
+      <div class="filter-bar">
+        <div class="filter-input-wrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" id="filterFoundQuery" class="filter-input" placeholder="Cari nama barang temuan, ID, atau lokasi..." />
+        </div>
+        <select id="filterFoundStatus" class="filter-select" aria-label="Filter status laporan penemuan">
+          <option value="ALL">Semua Status</option>
+          <option value="ACTIVE">Aktif / Diamankan</option>
+          <option value="RECEIVED">Diterima Pemilik</option>
+        </select>
+        <button type="button" id="btnResetFoundFilter" class="btn btn-outline btn-sm">Reset</button>
+        <span id="countFoundLabel" class="filter-count">0 data</span>
+      </div>
+      <div id="myFoundList"><div class="skeleton" style="height:95px;"></div></div>
+    </section>
+
+    <section class="section-card" id="handoverSection">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title"><i class="fa-solid fa-handshake" style="color:var(--ketemu-emerald);"></i> Jadwal &amp; Konfirmasi Serah Terima</h2>
+          <p id="handoverRoleSubtitle" style="font-size:0.78rem;color:var(--color-text-muted);margin:2px 0 0;">Buat jadwal serah terima antara pemilik barang hilang dan penemu, lalu konfirmasi saat barang diserahkan.</p>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" id="btnOpenCreateHandover" class="btn btn-primary btn-sm">
+            <i class="fa-solid fa-calendar-plus"></i> Buat Jadwal
+          </button>
+          <button type="button" id="btnReloadHandovers" class="btn btn-outline btn-sm"><i class="fa-solid fa-rotate"></i> Muat Ulang</button>
+        </div>
+      </div>
+      <div class="filter-bar">
+        <div class="filter-input-wrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" id="filterHandoverQuery" class="filter-input" placeholder="Cari ID handover, barang, atau titik temu..." />
+        </div>
+        <select id="filterHandoverStatus" class="filter-select" aria-label="Filter status serah terima">
+          <option value="ALL">Semua Status</option>
+          <option value="ACTIVE">Berjalan / Dijadwalkan</option>
+          <option value="DONE">Selesai</option>
+        </select>
+        <button type="button" id="btnResetHandoverFilter" class="btn btn-outline btn-sm">Reset</button>
+        <span id="countHandoverLabel" class="filter-count">0 data</span>
+      </div>
+      <div id="handoverList"><div class="skeleton" style="height:95px;"></div></div>
+    </section>
+  </main>
+
+  <div class="claim-modal-backdrop" id="createHandoverModal" role="dialog" aria-modal="true" aria-labelledby="createHandoverTitle">
+    <div class="claim-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
+        <h3 id="createHandoverTitle" style="margin:0;font-size:1.02rem;display:inline-flex;align-items:center;gap:7px;">
+          <i class="fa-solid fa-calendar-plus" style="color:var(--ketemu-emerald);"></i> Buat Jadwal Serah Terima
+        </h3>
+        <button type="button" id="btnCloseCreateHandover" class="btn btn-outline btn-sm" aria-label="Tutup">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="handoverRoleBanner" class="role-hint-box"></div>
+
+      <form id="createHandoverForm">
+        <div class="form-group">
+          <label class="form-label" for="handoverRoleSelect">Peran Jadwal Anda *</label>
+          <select id="handoverRoleSelect" class="form-control" required>
+            <option value="LOST_OWNER">Pemilik Barang Hilang (menjadwalkan dengan penemu)</option>
+            <option value="FINDER">Penemu Barang (menjadwalkan dengan pemilik)</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="handoverLostGroup">
+          <label class="form-label" for="handoverLostSelect">Laporan Kehilangan Anda *</label>
+          <select id="handoverLostSelect" class="form-control"></select>
+        </div>
+
+        <div class="form-group" id="handoverFoundGroup">
+          <label class="form-label" for="handoverFoundSelect">Barang Temuan / Laporan Penemuan *</label>
+          <select id="handoverFoundSelect" class="form-control"></select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="handoverMeetingPoint">Titik Temu / Lokasi Serah Terima *</label>
+          <input type="text" id="handoverMeetingPoint" class="form-control" required placeholder="Contoh: Pos Keamanan Stasiun Manggarai / Lobby Gedung A" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="handoverScheduleAt">Waktu Rencana Serah Terima *</label>
+          <input type="datetime-local" id="handoverScheduleAt" class="form-control" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="handoverNotes">Catatan Tambahan</label>
+          <textarea id="handoverNotes" rows="2" class="form-control" placeholder="Contoh: Bawa identitas diri dan bukti ciri barang..."></textarea>
+        </div>
+
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;padding-top:10px;border-top:1px solid var(--color-border);">
+          <button type="button" id="btnCancelCreateHandover" class="btn btn-outline btn-sm">Batal</button>
+          <button type="submit" id="btnSubmitCreateHandover" class="btn btn-primary btn-sm">
+            <i class="fa-solid fa-check"></i> Simpan Jadwal
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="claim-modal-backdrop" id="confirmReceivedModal" role="dialog" aria-modal="true" aria-labelledby="confirmReceivedTitle">
+    <div class="claim-modal-card" style="max-width:420px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+        <h3 id="confirmReceivedTitle" style="margin:0;font-size:1.06rem;display:inline-flex;align-items:center;gap:8px;">
+          <i class="fa-solid fa-circle-check" style="color:var(--ketemu-emerald);"></i> Barang sudah Anda terima?
+        </h3>
+        <button type="button" id="btnCloseConfirmReceived" class="btn btn-outline btn-sm" aria-label="Tutup">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <p id="confirmReceivedDesc" style="font-size:0.84rem;color:var(--color-text-muted);margin:0 0 18px;"></p>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button type="button" id="btnCancelConfirmReceived" class="btn btn-outline btn-sm">Batal</button>
+        <button type="button" id="btnConfirmReceivedYes" class="btn btn-primary btn-sm">
+          <i class="fa-solid fa-check"></i> Ya, Sudah Diterima
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="claim-modal-backdrop" id="claimModal" role="dialog" aria-modal="true" aria-labelledby="claimModalTitle">
+    <div class="claim-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+        <h3 id="claimModalTitle" style="margin:0;font-size:1.1rem;">Ajukan Klaim Barang</h3>
+        <button type="button" id="btnCloseClaimModal" class="btn btn-outline btn-sm" aria-label="Tutup">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <p id="claimTargetInfo" style="font-size:0.84rem;color:var(--color-text-muted);margin:0 0 14px;"></p>
+
+      <form id="quickClaimForm">
+        <input type="hidden" id="claimFoundId" />
+        <div class="form-group">
+          <label class="form-label" for="claimPhoneInput">Nomor HP / WhatsApp Anda *</label>
+          <input type="tel" id="claimPhoneInput" class="form-control" required placeholder="Contoh: 081234567890" />
+          <div style="font-size:0.76rem;color:var(--color-text-muted);margin-top:4px;">
+            Diambil otomatis dari profil akun Anda bila tersedia; Anda dapat mengisi atau menyesuaikannya.
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="claimAnswersInput">Jawaban Verifikasi Kepemilikan *</label>
+          <textarea id="claimAnswersInput" rows="3" class="form-control" required placeholder="Jelaskan ciri spesifik, isi barang, atau tanda kepemilikan asli..."></textarea>
+        </div>
+        <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;">
+          <button type="button" id="btnCancelClaim" class="btn btn-outline btn-sm">Batal</button>
+          <button type="submit" id="btnSubmitClaim" class="btn btn-primary btn-sm">
+            <i class="fa-solid fa-paper-plane"></i> Kirim Klaim
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="photoPreviewModal" role="dialog" aria-modal="true" aria-labelledby="photoPreviewTitle">
+    <div class="photo-preview-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;">
+        <strong id="photoPreviewTitle" style="font-size:0.98rem;">Pratinjau Foto</strong>
+        <button type="button" id="closePhotoPreviewBtn" class="btn btn-outline btn-sm">Tutup</button>
+      </div>
+      <div id="photoPreviewBody" style="text-align:center;min-height:140px;display:flex;align-items:center;justify-content:center;">
+        Memuat foto...
+      </div>
+    </div>
+  </div>
+
+  <div class="claim-modal-backdrop" id="adminChatModal" role="dialog" aria-modal="true" aria-labelledby="adminChatModalTitle">
+    <div class="claim-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+        <h3 id="adminChatModalTitle" style="margin:0;font-size:1.08rem;">
+          <i class="fa-regular fa-comment-dots" style="color:var(--ketemu-emerald);"></i> Chat Admin / Minta Verifikasi
+        </h3>
+        <button type="button" id="btnCloseAdminChatModal" class="btn btn-outline btn-sm" aria-label="Tutup">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <p id="adminChatTargetInfo" style="font-size:0.82rem;color:var(--color-text-muted);margin:0 0 12px;"></p>
+
+      <form id="adminChatForm">
+        <input type="hidden" id="adminChatReportId" />
+        <div class="form-group">
+          <label class="form-label" for="adminChatPreset">Pesan Cepat</label>
+          <select id="adminChatPreset" class="form-control" style="margin-bottom:8px;">
+            <option value="Mohon segera diverifikasi agar laporan saya cepat tampil dan dapat diproses.">Mohon segera diverifikasi agar laporan cepat tampil</option>
+            <option value="Halo admin, mohon bantu cek status laporan saya dan beri notifikasi pembaruan.">Mohon bantu cek status &amp; beri notifikasi</option>
+            <option value="Saya sudah melengkapi detail barang, mohon tinjau ulang verifikasi laporan ini.">Detail barang sudah dilengkapi, mohon tinjau ulang</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="adminChatMessage">Pesan untuk Admin *</label>
+          <textarea id="adminChatMessage" rows="3" class="form-control" required placeholder="Tulis pesan permintaan verifikasi atau informasi tambahan..."></textarea>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;">
+          <button type="button" id="btnCancelAdminChat" class="btn btn-outline btn-sm">Batal</button>
+          <button type="submit" id="btnSendAdminChat" class="btn btn-primary btn-sm">
+            <i class="fa-regular fa-paper-plane"></i> Kirim ke Admin
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../config/config.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script>
+    const CHAT_DOT_CLEARED_KEY = "ketemu_chat_dot_cleared_signature";
+
+    let latestMatches_ = [];
+    let myLostData_ = [];
+    let myFoundData_ = [];
+    let myHandovers_ = [];
+    let incomingClaims_ = [];
+    let myClaims_ = [];
+    let pendingReceivedAction_ = null;
+    let currentUserId_ = "";
+    let latestUnreadChatSignature_ = "";
+
+    function applyMobileMenuState(isOpen) {
+      const btn = document.getElementById("mobileMenuBtn");
+      const drawer = document.getElementById("mobileDrawer");
+      if (!btn || !drawer) return;
+
+      const openBool = Boolean(isOpen);
+      drawer.classList.toggle("open", openBool);
+      drawer.style.display = openBool ? "flex" : "none";
+      btn.setAttribute("aria-expanded", String(openBool));
+
+      const icon = btn.querySelector("i");
+      if (icon) {
+        icon.className = openBool ? "fa-solid fa-xmark" : "fa-solid fa-bars";
+        icon.style.pointerEvents = "none";
+      }
+    }
+
+    function toggleMobileMenuDrawer(event) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        if (typeof event.stopImmediatePropagation === "function") {
+          event.stopImmediatePropagation();
+        }
+      }
+      const drawer = document.getElementById("mobileDrawer");
+      if (!drawer) return;
+      const currentlyOpen = drawer.classList.contains("open") || drawer.style.display === "flex";
+      applyMobileMenuState(!currentlyOpen);
+    }
+
+    document.addEventListener("click", function (e) {
+      const drawer = document.getElementById("mobileDrawer");
+      if (!drawer) return;
+      const isOpen = drawer.classList.contains("open") || drawer.style.display === "flex";
+      if (!isOpen) return;
+
+      if (e.target.closest("#mobileMenuBtn")) return;
+      if (e.target.closest("#mobileDrawer a")) {
+        applyMobileMenuState(false);
+        return;
+      }
+      if (!e.target.closest("#mobileDrawer")) {
+        applyMobileMenuState(false);
+      }
+    }, true);
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 1080) {
+        applyMobileMenuState(false);
+      }
+    });
+
+    function getCurrentUserContact(userObj) {
+      if (!userObj || typeof userObj !== "object") return "";
+      return String(
+        userObj.phone ||
+        userObj.phone_encrypted ||
+        userObj.phone_number ||
+        userObj.whatsapp ||
+        userObj.wa_number ||
+        userObj.contact_phone ||
+        ""
+      ).trim();
+    }
+
+    function updateNotificationBadge(unreadCount) {
+      const count = Number(unreadCount || 0);
+      const badge = document.getElementById("heroNotifBadge");
+      if (badge) {
+        badge.textContent = count > 99 ? "99+" : String(count);
+        badge.classList.toggle("hidden", count <= 0);
+      }
+    }
+
+    function updateChatNotifDot(hasUnread) {
+      const dot = document.getElementById("heroChatDot");
+      if (!dot) return;
+      dot.classList.toggle("hidden", !Boolean(hasUnread));
+    }
+
+    async function refreshChatUnreadDot(dashboardData) {
+      let unreadCount = 0;
+      let signatureParts = [];
+
+      try {
+        if (dashboardData && typeof dashboardData.unread_chat_count !== "undefined") {
+          unreadCount = Number(dashboardData.unread_chat_count || 0);
+          if (unreadCount > 0) signatureParts.push("cnt:" + unreadCount);
+        } else {
+          const threads = await KetemuAPI.request("getChatThreads", {});
+          if (Array.isArray(threads)) {
+            unreadCount = threads.reduce(function (sum, t, idx) {
+              if (!t || typeof t !== "object") return sum;
+              const c = Number(t.unread_count ?? t.unreadCount ?? t.unread ?? 0);
+              const flagged = c > 0 || Boolean(t.has_unread || t.is_unread);
+              if (flagged) {
+                const key = String(t.thread_id || t.peer_id || t.last_message_id || idx) + ":" + (c || 1);
+                signatureParts.push(key);
+                return sum + (c > 0 ? c : 1);
+              }
+              return sum;
+            }, 0);
+          }
+        }
+      } catch (_) {}
+
+      const notifs = Array.isArray(dashboardData?.notifications) ? dashboardData.notifications : [];
+      const unreadChatNotifs = notifs.filter(function (n) {
+        if (!n || n.is_read === true || String(n.is_read).toUpperCase() === "TRUE") return false;
+        const info = [n.type, n.notif_type, n.category, n.title, n.message].join(" ").toUpperCase();
+        return info.includes("CHAT") || info.includes("PESAN BARU");
+      });
+
+      if (unreadCount <= 0 && unreadChatNotifs.length > 0) {
+        unreadCount = unreadChatNotifs.length;
+      }
+      unreadChatNotifs.forEach(function (n, idx) {
+        signatureParts.push("n:" + String(n.notification_id || n.created_at || idx));
+      });
+
+      if (unreadCount <= 0) {
+        latestUnreadChatSignature_ = "";
+        sessionStorage.removeItem(CHAT_DOT_CLEARED_KEY);
+        updateChatNotifDot(false);
+        return;
+      }
+
+      const currentSignature = signatureParts.length ? signatureParts.join("|") : ("unread:" + unreadCount);
+      latestUnreadChatSignature_ = currentSignature;
+
+      const clearedSignature = sessionStorage.getItem(CHAT_DOT_CLEARED_KEY) || "";
+      if (clearedSignature && clearedSignature === currentSignature) {
+        updateChatNotifDot(false);
+        return;
+      }
+
+      updateChatNotifDot(true);
+    }
+
+    function updateClaimsCount(incomingCount, myClaimsCount) {
+      const total = Number(incomingCount || 0) + Number(myClaimsCount || 0);
+      document.getElementById("kpiClaims").textContent = total;
+      const topEl = document.getElementById("topClaimsCount");
+      if (topEl) topEl.textContent = total;
+    }
+
+    function isReceivedStatus(statusText) {
+      const s = String(statusText || "").trim().toUpperCase();
+      return (
+        s.includes("TERIMA") ||
+        s.includes("SELESAI") ||
+        s.includes("KEMBALI") ||
+        s.includes("COMPLETED") ||
+        s.includes("RETURNED")
+      );
+    }
+
+    function getStatusChipClass(statusText, defaultTone = "neutral") {
+      const s = String(statusText || "").trim().toUpperCase();
+      if (isReceivedStatus(s) || s.includes("TERVERIFIKASI") || s.includes("AKTIF")) return "emerald";
+      if (s.includes("MENUNGGU") || s.includes("DIAMANKAN") || s.includes("PROSES")) return "amber";
+      return defaultTone;
+    }
+
+    function updateCountLabel(elId, shown, total) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.textContent = shown === total ? `${total} data` : `${shown} dari ${total} data`;
+    }
+
+    function detectDefaultHandoverRole() {
+      const hasLost = myLostData_.length > 0;
+      const hasFound = myFoundData_.length > 0;
+      if (hasLost && !hasFound) return "LOST_OWNER";
+      if (hasFound && !hasLost) return "FINDER";
+      if (incomingClaims_.length > 0 && myClaims_.length === 0) return "FINDER";
+      return "LOST_OWNER";
+    }
+
+    function syncHandoverRoleUI() {
+      const roleSelect = document.getElementById("handoverRoleSelect");
+      const lostSelect = document.getElementById("handoverLostSelect");
+      const foundSelect = document.getElementById("handoverFoundSelect");
+      const banner = document.getElementById("handoverRoleBanner");
+      if (!roleSelect || !lostSelect || !foundSelect || !banner) return;
+
+      const role = roleSelect.value;
+      const lostOptions = myLostData_.map(r => {
+        const id = r.lost_id || r.id || "";
+        return `<option value="${KetemuUI.escapeHTML(id)}">${KetemuUI.escapeHTML(r.title || id)} (${KetemuUI.escapeHTML(id)})</option>`;
+      });
+
+      const foundMap = new Map();
+      myFoundData_.forEach(r => {
+        const id = r.found_id || r.id || "";
+        if (id) foundMap.set(id, `${r.title || id} (${id})`);
+      });
+      latestMatches_.forEach(m => {
+        const id = m.found_item?.id || "";
+        if (id && !foundMap.has(id)) {
+          foundMap.set(id, `${m.found_item?.title || id} (${id}) • Smart Match ${m.match_score || ""}%`);
+        }
+      });
+      myClaims_.forEach(c => {
+        const id = c.found_id || "";
+        if (id && !foundMap.has(id)) {
+          foundMap.set(id, `${c.found_title || id} (${id}) • Klaim Anda`);
+        }
+      });
+      incomingClaims_.forEach(c => {
+        const id = c.found_id || "";
+        if (id && !foundMap.has(id)) {
+          foundMap.set(id, `${c.found_title || id} (${id}) • Klaim Masuk`);
+        }
+      });
+
+      const foundOptions = Array.from(foundMap.entries()).map(
+        ([id, label]) => `<option value="${KetemuUI.escapeHTML(id)}">${KetemuUI.escapeHTML(label)}</option>`
+      );
+
+      lostSelect.innerHTML = lostOptions.length
+        ? lostOptions.join("")
+        : `<option value="">Tidak ada laporan kehilangan di akun ini</option>`;
+
+      foundSelect.innerHTML = foundOptions.length
+        ? foundOptions.join("")
+        : `<option value="">Tidak ada barang temuan terkait di akun ini</option>`;
+
+      if (role === "LOST_OWNER") {
+        banner.innerHTML = `<strong>Mode Pemilik Barang Hilang:</strong> Anda menjadwalkan serah terima untuk barang yang Anda cari bersama penemunya.`;
+      } else {
+        banner.innerHTML = `<strong>Mode Penemu Barang:</strong> Anda menjadwalkan serah terima untuk menyerahkan barang temuan kepada pemiliknya.`;
+      }
+    }
+
+    function openCreateHandoverModal(prefill) {
+      const modal = document.getElementById("createHandoverModal");
+      const roleSelect = document.getElementById("handoverRoleSelect");
+      const lostSelect = document.getElementById("handoverLostSelect");
+      const foundSelect = document.getElementById("handoverFoundSelect");
+      const meetingInput = document.getElementById("handoverMeetingPoint");
+      const scheduleInput = document.getElementById("handoverScheduleAt");
+      const notesInput = document.getElementById("handoverNotes");
+      if (!modal || !roleSelect) return;
+
+      roleSelect.value = (prefill && prefill.role) ? prefill.role : detectDefaultHandoverRole();
+      syncHandoverRoleUI();
+
+      if (prefill && prefill.lostId && lostSelect) {
+        lostSelect.value = prefill.lostId;
+      }
+      if (prefill && prefill.foundId && foundSelect) {
+        foundSelect.value = prefill.foundId;
+      }
+      if (meetingInput) meetingInput.value = "";
+      if (notesInput) notesInput.value = "";
+      if (scheduleInput) {
+        const now = new Date(Date.now() + 3600 * 1000);
+        const pad = n => String(n).padStart(2, "0");
+        scheduleInput.value = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}T${pad(now.getHours())}:00`;
+      }
+
+      modal.classList.add("open");
+      modal.scrollTop = 0;
+      const card = modal.querySelector(".claim-modal-card");
+      if (card) card.scrollTop = 0;
+      if (meetingInput) meetingInput.focus();
+    }
+
+    function closeCreateHandoverModal() {
+      const modal = document.getElementById("createHandoverModal");
+      if (modal) modal.classList.remove("open");
+    }
+
+    function openConfirmReceivedModal(options) {
+      const modal = document.getElementById("confirmReceivedModal");
+      const descEl = document.getElementById("confirmReceivedDesc");
+      const yesBtn = document.getElementById("btnConfirmReceivedYes");
+      if (!modal || !descEl || !yesBtn) return;
+
+      pendingReceivedAction_ = options || null;
+      const itemTitle = options && options.title ? ` "${options.title}"` : "";
+      const itemId = options && options.id ? ` (${options.id})` : "";
+      descEl.textContent = `Barang sudah Anda terima? Konfirmasi ini akan memperbarui status laporan${itemTitle}${itemId}.`;
+      yesBtn.disabled = false;
+      yesBtn.innerHTML = `<i class="fa-solid fa-check"></i> Ya, Sudah Diterima`;
+      modal.classList.add("open");
+      yesBtn.focus();
+    }
+
+    function closeConfirmReceivedModal() {
+      const modal = document.getElementById("confirmReceivedModal");
+      if (modal) modal.classList.remove("open");
+      pendingReceivedAction_ = null;
+    }
+
+    function openAdminChatModal(reportId, titleText, statusText) {
+      const modal = document.getElementById("adminChatModal");
+      const preset = document.getElementById("adminChatPreset");
+      const msgInput = document.getElementById("adminChatMessage");
+      const idInput = document.getElementById("adminChatReportId");
+      const infoEl = document.getElementById("adminChatTargetInfo");
+      if (!modal || !idInput || !msgInput || !infoEl) return;
+
+      idInput.value = reportId;
+      infoEl.textContent = `Laporan: ${titleText || reportId} (${reportId}) • Status: ${statusText || "-"}`;
+      msgInput.value = (preset && preset.value) ? preset.value : "";
+
+      modal.classList.add("open");
+      msgInput.focus();
+    }
+
+    function closeAdminChatModal() {
+      const modal = document.getElementById("adminChatModal");
+      if (modal) modal.classList.remove("open");
+    }
+
+    async function openReportPhotoPreview(optionsOrId, titleText) {
+      const modal = document.getElementById("photoPreviewModal");
+      const titleEl = document.getElementById("photoPreviewTitle");
+      const bodyEl = document.getElementById("photoPreviewBody");
+      if (!modal || !titleEl || !bodyEl) return;
+
+      const opts = typeof optionsOrId === "object" && optionsOrId !== null
+        ? optionsOrId
+        : { id: optionsOrId };
+
+      const payload = {};
+      if (opts.file_id) payload.file_id = String(opts.file_id).trim();
+      if (opts.handover_id) payload.handover_id = String(opts.handover_id).trim();
+      if (opts.id) payload.id = String(opts.id).trim();
+
+      const fallbackLabel = payload.handover_id || payload.id || payload.file_id || "Foto";
+      titleEl.textContent = titleText || `Foto (${fallbackLabel})`;
+      bodyEl.innerHTML = `<span style="color:var(--color-text-muted);"><i class="fa-solid fa-spinner fa-spin"></i> Mengambil foto dari Drive...</span>`;
+      modal.style.display = "flex";
+
+      try {
+        const res = await KetemuAPI.request("getReportPhoto", payload);
+        if (res && res.has_photo && res.data_url) {
+          bodyEl.innerHTML = `<img src="${res.data_url}" alt="${KetemuUI.escapeHTML(titleText || fallbackLabel)}" style="max-width:100%;max-height:420px;border-radius:10px;object-fit:contain;" />`;
+        } else {
+          bodyEl.innerHTML = `<span style="color:var(--color-text-muted);">Tidak ada foto terlampir pada data ini.</span>`;
+        }
+      } catch (err) {
+        bodyEl.innerHTML = `<span style="color:var(--color-danger);">${KetemuUI.escapeHTML(err.message || "Gagal memuat foto.")}</span>`;
+      }
+    }
+
+    function readFileAsBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = String(reader.result || "");
+          const parts = result.split(",");
+          resolve({
+            base64: parts.length > 1 ? parts[1] : "",
+            mime: file.type || "image/jpeg"
+          });
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function confirmHandover(handoverId, confirmRole, fileInputId) {
+      try {
+        let proofPayload = {};
+        const fileInput = fileInputId ? document.getElementById(fileInputId) : null;
+        if (fileInput && fileInput.files && fileInput.files[0]) {
+          const file = fileInput.files[0];
+          if (file.size > 3 * 1024 * 1024) {
+            KetemuUI.toast("Ukuran foto bukti maksimal 3 MB.", "error");
+            return;
+          }
+          const encoded = await readFileAsBase64(file);
+          proofPayload = {
+            proof_base64: encoded.base64,
+            proof_mime: encoded.mime
+          };
+        }
+
+        const res = await KetemuAPI.request("updateHandover", Object.assign({
+          handover_id: handoverId,
+          confirm_role: confirmRole
+        }, proofPayload));
+
+        KetemuUI.toast(`Handover ${handoverId}: ${res.handover_status || "Diperbarui"}`);
+        await loadHandovers();
+      } catch (err) {
+        KetemuUI.toast(err.message || "Gagal mengonfirmasi serah terima.", "error");
+      }
+    }
+
+    async function loadHandovers() {
+      const container = document.getElementById("handoverList");
+      if (!container) return;
+      try {
+        const list = await KetemuAPI.request("getHandovers", {});
+        myHandovers_ = Array.isArray(list) ? list : [];
+        renderHandoverTable();
+      } catch (err) {
+        myHandovers_ = [];
+        updateCountLabel("countHandoverLabel", 0, 0);
+        container.innerHTML = `<div class="empty-state-box" style="color:var(--color-danger);">${KetemuUI.escapeHTML(err.message || "Gagal memuat jadwal serah terima.")}</div>`;
+      }
+    }
+
+    function renderHandoverTable() {
+      const container = document.getElementById("handoverList");
+      if (!container) return;
+
+      const q = String(document.getElementById("filterHandoverQuery")?.value || "").trim().toLowerCase();
+      const statusFilter = String(document.getElementById("filterHandoverStatus")?.value || "ALL");
+
+      const filtered = myHandovers_.filter(h => {
+        const isDone = isReceivedStatus(h.handover_status);
+        if (statusFilter === "DONE" && !isDone) return false;
+        if (statusFilter === "ACTIVE" && isDone) return false;
+        if (!q) return true;
+        const hay = [
+          h.handover_id,
+          h.claim_id,
+          h.found_id,
+          h.lost_id,
+          h.found_title,
+          h.meeting_point_public,
+          h.handover_status
+        ].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+
+      updateCountLabel("countHandoverLabel", filtered.length, myHandovers_.length);
+
+      if (!myHandovers_.length) {
+        container.innerHTML = `<div class="empty-state-box">Belum ada jadwal serah terima aktif. Klik <strong>Buat Jadwal</strong> untuk menjadwalkan penyerahan barang.</div>`;
+        return;
+      }
+      if (!filtered.length) {
+        container.innerHTML = `<div class="empty-state-box">Tidak ada jadwal serah terima yang cocok dengan filter.</div>`;
+        return;
+      }
+
+      const rows = filtered.map((h, idx) => {
+        const hId = String(h.handover_id || "").trim();
+        const proofFileId = String(h.proof_file_id || "").trim();
+        const detailTargetId = String(h.found_id || h.lost_id || "").trim();
+        const inputId = `handoverProof_${idx}`;
+        const isDone = isReceivedStatus(h.handover_status);
+        const chipCls = getStatusChipClass(h.handover_status, "neutral");
+        const peerId = (currentUserId_ && String(h.finder_id || "") === currentUserId_)
+          ? String(h.claimant_id || "")
+          : String(h.finder_id || "");
+        const chatHref = peerId
+          ? `chat.html?peer_id=${encodeURIComponent(peerId)}&report_id=${encodeURIComponent(detailTargetId || hId)}`
+          : "chat.html";
+        const statusText = [
+          h.finder_confirmed ? "Penemu ✓" : "Penemu ⏳",
+          h.claimant_confirmed ? "Penerima ✓" : "Penerima ⏳"
+        ].join(" • ");
+
+        const actionCellHtml = isDone
+          ? `
+            <div class="table-actions">
+              <span class="done-check-badge"><i class="fa-solid fa-circle-check"></i> Selesai</span>
+              ${detailTargetId ? `<a href="../detail.html?id=${encodeURIComponent(detailTargetId)}" class="btn btn-outline btn-sm">Detail</a>` : ""}
+              <a href="${chatHref}" class="btn btn-outline btn-sm"><i class="fa-regular fa-comments"></i> Chat</a>
+              ${proofFileId ? `<button type="button" class="btn btn-outline btn-sm" onclick="openReportPhotoPreview({ handover_id: '${KetemuUI.escapeHTML(hId)}', file_id: '${KetemuUI.escapeHTML(proofFileId)}' }, 'Bukti Serah Terima ${KetemuUI.escapeHTML(hId)}')"><i class="fa-regular fa-image"></i> Lihat Bukti</button>` : ""}
+            </div>
+          `
+          : `
+            <div class="handover-action-stack">
+              <input type="file" id="${inputId}" accept="image/jpeg,image/png,image/webp" style="font-size:0.72rem;" />
+              <div class="handover-action-row">
+                <button type="button" class="btn btn-primary btn-sm" onclick="confirmHandover('${KetemuUI.escapeHTML(hId)}', 'CLAIMANT', '${inputId}')">Konfirmasi Penerima</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="confirmHandover('${KetemuUI.escapeHTML(hId)}', 'FINDER', '${inputId}')">Konfirmasi Penemu</button>
+              </div>
+              <div class="handover-action-row">
+                ${detailTargetId ? `<a href="../detail.html?id=${encodeURIComponent(detailTargetId)}" class="btn btn-outline btn-sm">Detail</a>` : ""}
+                <a href="${chatHref}" class="btn btn-outline btn-sm"><i class="fa-regular fa-comments"></i> Chat</a>
+                ${proofFileId ? `<button type="button" class="btn btn-outline btn-sm" onclick="openReportPhotoPreview({ handover_id: '${KetemuUI.escapeHTML(hId)}', file_id: '${KetemuUI.escapeHTML(proofFileId)}' }, 'Bukti Serah Terima ${KetemuUI.escapeHTML(hId)}')"><i class="fa-regular fa-image"></i> Lihat Bukti</button>` : ""}
+              </div>
+            </div>
+          `;
+
+        return `
+          <tr class="row-handover">
+            <td>
+              <div class="item-cell">
+                <span class="item-avatar handover"><i class="fa-solid fa-handshake"></i></span>
+                <div class="item-meta">
+                  <div class="item-title" title="${KetemuUI.escapeHTML(h.found_title || h.found_id || "-")}">${KetemuUI.escapeHTML(h.found_title || h.found_id || "-")}</div>
+                  <div class="item-subrow">
+                    <span class="code-pill">${KetemuUI.escapeHTML(hId)}</span>
+                    ${h.claim_id ? `<span class="code-pill">${KetemuUI.escapeHTML(h.claim_id)}</span>` : ""}
+                  </div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div class="loc-cell" title="${KetemuUI.escapeHTML(h.meeting_point_public || "-")}">
+                <i class="fa-solid fa-location-dot"></i>
+                <span class="loc-text">${KetemuUI.escapeHTML(h.meeting_point_public || "-")}</span>
+              </div>
+            </td>
+            <td style="white-space:nowrap;">
+              <span class="status-chip ${chipCls}">${KetemuUI.escapeHTML(h.handover_status || "DIJADWALKAN")}</span>
+              <div style="font-size:0.72rem;color:var(--color-text-muted);margin-top:4px;">${KetemuUI.escapeHTML(statusText)}</div>
+            </td>
+            <td>${actionCellHtml}</td>
+          </tr>
+        `;
+      }).join("");
+
+      container.innerHTML = `
+        <div class="table-scroll-box">
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>Barang &amp; ID</th>
+                <th>Titik Temu</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderSmartMatchTable() {
+      const matchContainer = document.getElementById("smartMatchList");
+      const q = String(document.getElementById("filterMatchQuery")?.value || "").trim().toLowerCase();
+      const minScore = Number(document.getElementById("filterMatchScore")?.value || 0);
+
+      const filtered = latestMatches_.filter(m => {
+        const score = Number(m.match_score || 0);
+        if (minScore > 0 && score < minScore) return false;
+        if (!q) return true;
+        const hay = [
+          m.found_item?.title,
+          m.found_item?.id,
+          m.lost_title,
+          m.lost_id,
+          ...(m.match_reasons || [])
+        ].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+
+      updateCountLabel("countMatchLabel", filtered.length, latestMatches_.length);
+
+      if (!latestMatches_.length) {
+        matchContainer.innerHTML = `<div class="empty-state-box">Belum ada kecocokan skor &ge; 60. Coba klik <strong>Pindai Ulang</strong> atau lengkapi detail laporan kehilangan Anda.</div>`;
+        return;
+      }
+      if (!filtered.length) {
+        matchContainer.innerHTML = `<div class="empty-state-box">Tidak ada rekomendasi Smart Match yang sesuai filter.</div>`;
+        return;
+      }
+
+      const rows = filtered.map(m => {
+        const fId = m.found_item?.id || "";
+        const lId = m.lost_id || "";
+        const peerId = String(m.finder_id || m.found_item?.finder_id || "").trim();
+        const chatHref = peerId
+          ? `chat.html?peer_id=${encodeURIComponent(peerId)}&report_id=${encodeURIComponent(fId)}`
+          : "chat.html";
+        const hasPhoto = Boolean(m.found_item?.photo_file_id);
+        const reasonsText = (m.match_reasons || []).join(" • ") || "-";
+        return `
+          <tr class="row-match">
+            <td style="white-space:nowrap;">
+              <span class="score-pill"><i class="fa-solid fa-bolt"></i> ${KetemuUI.escapeHTML(String(m.match_score || 0))}/100</span>
+              <div style="font-size:0.71rem;color:var(--color-text-muted);margin-top:3px;">${KetemuUI.escapeHTML(m.match_level || "Cocok")}</div>
+            </td>
+            <td>
+              <div class="item-cell">
+                <span class="item-avatar found"><i class="fa-solid fa-box-open"></i></span>
+                <div class="item-meta">
+                  <div class="item-title" title="${KetemuUI.escapeHTML(m.found_item?.title || "Barang Temuan")}">${KetemuUI.escapeHTML(m.found_item?.title || "Barang Temuan")}</div>
+                  <div class="item-subrow">
+                    <span class="code-pill">${KetemuUI.escapeHTML(fId)}</span>
+                  </div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div class="cell-truncate" style="font-size:0.82rem;font-weight:600;" title="${KetemuUI.escapeHTML(m.lost_title || "-")}">${KetemuUI.escapeHTML(m.lost_title || "-")}</div>
+              <div class="cell-truncate" style="font-size:0.74rem;color:var(--color-text-muted);margin-top:2px;" title="${KetemuUI.escapeHTML(reasonsText)}">${KetemuUI.escapeHTML(reasonsText)}</div>
+            </td>
+            <td>
+              <div class="table-actions">
+                <a href="../detail.html?id=${encodeURIComponent(fId)}" class="btn btn-outline btn-sm">Detail</a>
+                <a href="${chatHref}" class="btn btn-outline btn-sm"><i class="fa-regular fa-comments"></i> Chat</a>
+                ${hasPhoto ? `<button type="button" class="btn btn-outline btn-sm" onclick="openReportPhotoPreview('${KetemuUI.escapeHTML(fId)}', '${KetemuUI.escapeHTML(m.found_item?.title || fId)}')" title="Lihat Foto"><i class="fa-regular fa-image"></i></button>` : ""}
+                <button type="button" class="btn btn-outline btn-sm" onclick="openCreateHandoverModal({ role: 'LOST_OWNER', lostId: '${KetemuUI.escapeHTML(lId)}', foundId: '${KetemuUI.escapeHTML(fId)}' })">Jadwal</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="openClaimModal('${KetemuUI.escapeHTML(fId)}')">Klaim</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      matchContainer.innerHTML = `
+        <div class="table-scroll-box">
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>Skor</th>
+                <th>Barang Temuan</th>
+                <th>Laporan &amp; Alasan</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderMyLostTable() {
+      const lostContainer = document.getElementById("myLostList");
+      const q = String(document.getElementById("filterLostQuery")?.value || "").trim().toLowerCase();
+      const statusFilter = String(document.getElementById("filterLostStatus")?.value || "ALL");
+
+      const filtered = myLostData_.filter(r => {
+        const isReceived = isReceivedStatus(r.status);
+        if (statusFilter === "RECEIVED" && !isReceived) return false;
+        if (statusFilter === "ACTIVE" && isReceived) return false;
+        if (!q) return true;
+        const hay = [
+          r.title,
+          r.lost_id,
+          r.approximate_location,
+          r.city,
+          r.district,
+          r.status
+        ].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+
+      updateCountLabel("countLostLabel", filtered.length, myLostData_.length);
+
+      if (!myLostData_.length) {
+        lostContainer.innerHTML = `<div class="empty-state-box">Anda belum membuat laporan kehilangan.</div>`;
+        return;
+      }
+      if (!filtered.length) {
+        lostContainer.innerHTML = `<div class="empty-state-box">Tidak ada barang hilang yang sesuai dengan filter.</div>`;
+        return;
+      }
+
+      const rows = filtered.map(r => {
+        const isReceived = isReceivedStatus(r.status);
+        const hasPhoto = Boolean(r.photo_file_id);
+        const chipCls = getStatusChipClass(r.status, "emerald");
+
+        const actionsHtml = isReceived
+          ? `
+            <div class="table-actions">
+              <span class="done-check-badge"><i class="fa-solid fa-circle-check"></i> Sudah Diterima</span>
+              <a href="../detail.html?id=${encodeURIComponent(r.lost_id)}" class="btn btn-outline btn-sm">Detail</a>
+            </div>
+          `
+          : `
+            <div class="table-actions">
+              <a href="../detail.html?id=${encodeURIComponent(r.lost_id)}" class="btn btn-outline btn-sm">Detail</a>
+              ${hasPhoto ? `<button type="button" class="btn btn-outline btn-sm" onclick="openReportPhotoPreview('${KetemuUI.escapeHTML(r.lost_id)}', '${KetemuUI.escapeHTML(r.title || r.lost_id)}')" title="Lihat Foto"><i class="fa-regular fa-image"></i></button>` : ""}
+              <button type="button" class="btn btn-outline btn-sm" onclick="openCreateHandoverModal({ role: 'LOST_OWNER', lostId: '${KetemuUI.escapeHTML(r.lost_id)}' })">Jadwal</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="openAdminChatModal('${KetemuUI.escapeHTML(r.lost_id)}', '${KetemuUI.escapeHTML(r.title || r.lost_id)}', '${KetemuUI.escapeHTML(r.status || "AKTIF")}')" title="Chat Admin / Minta Verifikasi">
+                <i class="fa-regular fa-comment-dots"></i> Chat Admin
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="promptLostReceived('${KetemuUI.escapeHTML(r.lost_id)}', '${KetemuUI.escapeHTML(r.title || r.lost_id)}')">
+                Sudah Diterima
+              </button>
+              <button type="button" class="btn btn-outline btn-sm" style="color:var(--color-danger);" onclick="deleteReportItem('${KetemuUI.escapeHTML(r.lost_id)}')">Hapus</button>
+            </div>
+          `;
+
+        return `
+          <tr class="row-lost">
+            <td>
+              <div class="item-cell">
+                <span class="item-avatar lost"><i class="fa-solid fa-bullhorn"></i></span>
+                <div class="item-meta">
+                  <div class="item-title" title="${KetemuUI.escapeHTML(r.title)}">${KetemuUI.escapeHTML(r.title)}</div>
+                  <div class="item-subrow">
+                    <span class="code-pill">${KetemuUI.escapeHTML(r.lost_id)}</span>
+                  </div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div class="loc-cell" title="${KetemuUI.escapeHTML(r.approximate_location || "-")}">
+                <i class="fa-solid fa-location-dot"></i>
+                <span class="loc-text">${KetemuUI.escapeHTML(r.approximate_location || "-")}</span>
+              </div>
+            </td>
+            <td style="white-space:nowrap;">
+              <span class="status-chip ${chipCls}">${KetemuUI.escapeHTML(r.status || "AKTIF")}</span>
+            </td>
+            <td>${actionsHtml}</td>
+          </tr>
+        `;
+      }).join("");
+
+      lostContainer.innerHTML = `
+        <div class="table-scroll-box">
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>Barang Hilang</th>
+                <th>Lokasi</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderMyFoundTable() {
+      const foundContainer = document.getElementById("myFoundList");
+      const q = String(document.getElementById("filterFoundQuery")?.value || "").trim().toLowerCase();
+      const statusFilter = String(document.getElementById("filterFoundStatus")?.value || "ALL");
+
+      const filtered = myFoundData_.filter(r => {
+        const currentStatus = String(r.status || "").toUpperCase();
+        const isReceived = isReceivedStatus(currentStatus);
+        if (statusFilter === "RECEIVED" && !isReceived) return false;
+        if (statusFilter === "ACTIVE" && isReceived) return false;
+        if (!q) return true;
+        const hay = [
+          r.title,
+          r.found_id,
+          r.approximate_location,
+          r.city,
+          r.district,
+          r.status
+        ].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+
+      updateCountLabel("countFoundLabel", filtered.length, myFoundData_.length);
+
+      if (!myFoundData_.length) {
+        foundContainer.innerHTML = `<div class="empty-state-box">Anda belum membuat laporan penemuan.</div>`;
+        return;
+      }
+      if (!filtered.length) {
+        foundContainer.innerHTML = `<div class="empty-state-box">Tidak ada barang temuan yang sesuai dengan filter.</div>`;
+        return;
+      }
+
+      const rows = filtered.map(r => {
+        const currentStatus = String(r.status || "").toUpperCase();
+        const isReceived = isReceivedStatus(currentStatus);
+        const hasPhoto = Boolean(r.photo_file_id);
+        const chipCls = getStatusChipClass(currentStatus, "amber");
+
+        const actionsHtml = isReceived
+          ? `
+            <div class="table-actions">
+              <span class="done-check-badge"><i class="fa-solid fa-circle-check"></i> Diterima Pemilik</span>
+              <a href="../detail.html?id=${encodeURIComponent(r.found_id)}" class="btn btn-outline btn-sm">Detail</a>
+            </div>
+          `
+          : `
+            <div class="table-actions">
+              <a href="../detail.html?id=${encodeURIComponent(r.found_id)}" class="btn btn-outline btn-sm">Detail</a>
+              ${hasPhoto ? `<button type="button" class="btn btn-outline btn-sm" onclick="openReportPhotoPreview('${KetemuUI.escapeHTML(r.found_id)}', '${KetemuUI.escapeHTML(r.title || r.found_id)}')" title="Lihat Foto"><i class="fa-regular fa-image"></i></button>` : ""}
+              <button type="button" class="btn btn-outline btn-sm" onclick="openCreateHandoverModal({ role: 'FINDER', foundId: '${KetemuUI.escapeHTML(r.found_id)}' })">Jadwal</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="openAdminChatModal('${KetemuUI.escapeHTML(r.found_id)}', '${KetemuUI.escapeHTML(r.title || r.found_id)}', '${KetemuUI.escapeHTML(r.status || "AKTIF")}')" title="Chat Admin / Minta Verifikasi">
+                <i class="fa-regular fa-comment-dots"></i> Chat Admin
+              </button>
+              <select class="status-select-sm" aria-label="Perbarui status barang temuan ${KetemuUI.escapeHTML(r.found_id)}" onchange="handleFoundStatusSelect(this, '${KetemuUI.escapeHTML(r.found_id)}', '${KetemuUI.escapeHTML(r.title || r.found_id)}')">
+                <option value="">Status...</option>
+                <option value="SUDAH_DIAMANKAN" ${currentStatus.includes("DIAMANKAN") ? "selected" : ""}>Sudah Diamankan</option>
+                <option value="DITERIMA_PEMILIK" ${currentStatus.includes("DITERIMA") || currentStatus.includes("PEMILIK") ? "selected" : ""}>Diterima Pemilik</option>
+              </select>
+              <button type="button" class="btn btn-outline btn-sm" style="color:var(--color-danger);" onclick="deleteReportItem('${KetemuUI.escapeHTML(r.found_id)}')">Hapus</button>
+            </div>
+          `;
+
+        return `
+          <tr class="row-found">
+            <td>
+              <div class="item-cell">
+                <span class="item-avatar found"><i class="fa-solid fa-hand-holding-heart"></i></span>
+                <div class="item-meta">
+                  <div class="item-title" title="${KetemuUI.escapeHTML(r.title)}">${KetemuUI.escapeHTML(r.title)}</div>
+                  <div class="item-subrow">
+                    <span class="code-pill">${KetemuUI.escapeHTML(r.found_id)}</span>
+                  </div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div class="loc-cell" title="${KetemuUI.escapeHTML(r.approximate_location || "-")}">
+                <i class="fa-solid fa-location-dot"></i>
+                <span class="loc-text">${KetemuUI.escapeHTML(r.approximate_location || "-")}</span>
+              </div>
+            </td>
+            <td style="white-space:nowrap;">
+              <span class="status-chip ${chipCls}">${KetemuUI.escapeHTML(r.status || "AKTIF")}</span>
+            </td>
+            <td>${actionsHtml}</td>
+          </tr>
+        `;
+      }).join("");
+
+      foundContainer.innerHTML = `
+        <div class="table-scroll-box">
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>Barang Temuan</th>
+                <th>Lokasi</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    async function callWithFallback(actionNames, payload) {
+      let lastErr = null;
+      for (const action of actionNames) {
+        try {
+          return await KetemuAPI.request(action, payload);
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+      throw lastErr || new Error("Gagal memperbarui data.");
+    }
+
+    async function openClaimModal(foundId) {
+      const matchObj = latestMatches_.find(m => (m.found_item && m.found_item.id) === foundId);
+      let userObj = KetemuAPI.getCachedUser();
+      try {
+        const freshUser = await KetemuAPI.request("getCurrentUser", {});
+        if (freshUser && typeof freshUser === "object") {
+          userObj = Object.assign({}, userObj || {}, freshUser);
+        }
+      } catch (_) {}
+      const autoPhone = getCurrentUserContact(userObj);
+
+      document.getElementById("claimFoundId").value = foundId;
+      document.getElementById("claimTargetInfo").textContent = matchObj
+        ? `Barang temuan: ${matchObj.found_item.title} (${foundId})`
+        : `ID Barang Temuan: ${foundId}`;
+      document.getElementById("claimPhoneInput").value = autoPhone;
+      document.getElementById("claimAnswersInput").value = "";
+      document.getElementById("claimModal").classList.add("open");
+      document.getElementById("claimPhoneInput").focus();
+    }
+
+    function closeClaimModal() {
+      document.getElementById("claimModal").classList.remove("open");
+    }
+
+    function promptLostReceived(lostId, titleText) {
+      openConfirmReceivedModal({
+        type: "lost",
+        id: lostId,
+        title: titleText,
+        status: "SELESAI_DITERIMA"
+      });
+    }
+
+    function handleFoundStatusSelect(selectEl, foundId, titleText) {
+      const nextStatus = selectEl ? selectEl.value : "";
+      if (!nextStatus) return;
+      if (nextStatus === "DITERIMA_PEMILIK") {
+        selectEl.value = "";
+        openConfirmReceivedModal({
+          type: "found",
+          id: foundId,
+          title: titleText,
+          status: nextStatus
+        });
+        return;
+      }
+      updateFoundStatus(foundId, nextStatus);
+    }
+
+    async function executeConfirmedReceived() {
+      if (!pendingReceivedAction_) return;
+      const action = pendingReceivedAction_;
+      const yesBtn = document.getElementById("btnConfirmReceivedYes");
+      if (yesBtn) {
+        yesBtn.disabled = true;
+        yesBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...`;
+      }
+
+      try {
+        if (action.type === "lost") {
+          await callWithFallback(
+            ["updateLostReportStatus", "markLostReceived", "updateReportStatus"],
+            { lost_id: action.id, id: action.id, status: action.status }
+          );
+          KetemuUI.toast(`Laporan ${action.id} ditandai sudah diterima.`);
+        } else {
+          await callWithFallback(
+            ["updateFoundReportStatus", "markFoundStatus", "updateReportStatus"],
+            { found_id: action.id, id: action.id, status: action.status }
+          );
+          KetemuUI.toast(`Status ${action.id} diperbarui ke "Diterima Pemilik".`);
+        }
+        closeConfirmReceivedModal();
+        loadDashboard();
+      } catch (err) {
+        KetemuUI.toast(err.message || "Gagal memperbarui status.", "error");
+        if (yesBtn) {
+          yesBtn.disabled = false;
+          yesBtn.innerHTML = `<i class="fa-solid fa-check"></i> Ya, Sudah Diterima`;
+        }
+      }
+    }
+
+    async function updateFoundStatus(foundId, nextStatus) {
+      if (!nextStatus) return;
+      const label = nextStatus === "DITERIMA_PEMILIK" ? "Diterima Pemilik" : "Sudah Diamankan";
+      try {
+        await callWithFallback(
+          ["updateFoundReportStatus", "markFoundStatus", "updateReportStatus"],
+          { found_id: foundId, id: foundId, status: nextStatus }
+        );
+        KetemuUI.toast(`Status ${foundId} diperbarui ke "${label}".`);
+        loadDashboard();
+      } catch (err) {
+        KetemuUI.toast(err.message, "error");
+      }
+    }
+
+    async function loadDashboard() {
+      const token = KetemuAPI.getToken();
+      const cachedUser = KetemuAPI.getCachedUser();
+      if (!token) {
+        KetemuUI.toast("Silakan masuk terlebih dahulu.", "error");
+        setTimeout(() => { window.location.href = "../login.html"; }, 600);
+        return;
+      }
+
+      if (cachedUser && cachedUser.user_id) {
+        currentUserId_ = String(cachedUser.user_id);
+      }
+
+      if (cachedUser && cachedUser.full_name) {
+        document.getElementById("welcomeTitle").innerHTML =
+          `Halo, <span class="hero-highlight">${KetemuUI.escapeHTML(cachedUser.full_name)}</span>`;
+      }
+
+      try {
+        const data = await KetemuAPI.request("getDashboardData");
+
+        latestMatches_ = Array.isArray(data.smart_matches) ? data.smart_matches : [];
+        myLostData_ = Array.isArray(data.my_lost) ? data.my_lost : [];
+        myFoundData_ = Array.isArray(data.my_found) ? data.my_found : [];
+        incomingClaims_ = Array.isArray(data.incoming_claims) ? data.incoming_claims : [];
+        myClaims_ = Array.isArray(data.my_claims) ? data.my_claims : [];
+
+        document.getElementById("kpiLost").textContent = myLostData_.length;
+        document.getElementById("kpiFound").textContent = myFoundData_.length;
+        document.getElementById("kpiMatch").textContent = latestMatches_.length;
+        updateNotificationBadge(data.unread_notifications || 0);
+        await refreshChatUnreadDot(data);
+        updateClaimsCount(incomingClaims_.length, myClaims_.length);
+        syncHandoverRoleUI();
+
+        renderSmartMatchTable();
+        renderMyLostTable();
+        renderMyFoundTable();
+        await loadHandovers();
+      } catch (err) {
+        KetemuUI.toast(err.message, "error");
+      }
+    }
+
+    async function deleteReportItem(id) {
+      try {
+        await KetemuAPI.request("deleteOwnReport", { id });
+        KetemuUI.toast("Laporan berhasil dihapus.");
+        loadDashboard();
+      } catch (err) {
+        KetemuUI.toast(err.message, "error");
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      applyMobileMenuState(false);
+
+      document.getElementById("heroChatLink")?.addEventListener("click", function () {
+        if (latestUnreadChatSignature_) {
+          sessionStorage.setItem(CHAT_DOT_CLEARED_KEY, latestUnreadChatSignature_);
+        }
+        updateChatNotifDot(false);
+      });
+
+      document.getElementById("filterMatchQuery")?.addEventListener("input", renderSmartMatchTable);
+      document.getElementById("filterMatchScore")?.addEventListener("change", renderSmartMatchTable);
+      document.getElementById("btnResetMatchFilter")?.addEventListener("click", () => {
+        document.getElementById("filterMatchQuery").value = "";
+        document.getElementById("filterMatchScore").value = "ALL";
+        renderSmartMatchTable();
+      });
+
+      document.getElementById("filterLostQuery")?.addEventListener("input", renderMyLostTable);
+      document.getElementById("filterLostStatus")?.addEventListener("change", renderMyLostTable);
+      document.getElementById("btnResetLostFilter")?.addEventListener("click", () => {
+        document.getElementById("filterLostQuery").value = "";
+        document.getElementById("filterLostStatus").value = "ALL";
+        renderMyLostTable();
+      });
+
+      document.getElementById("filterFoundQuery")?.addEventListener("input", renderMyFoundTable);
+      document.getElementById("filterFoundStatus")?.addEventListener("change", renderMyFoundTable);
+      document.getElementById("btnResetFoundFilter")?.addEventListener("click", () => {
+        document.getElementById("filterFoundQuery").value = "";
+        document.getElementById("filterFoundStatus").value = "ALL";
+        renderMyFoundTable();
+      });
+
+      document.getElementById("filterHandoverQuery")?.addEventListener("input", renderHandoverTable);
+      document.getElementById("filterHandoverStatus")?.addEventListener("change", renderHandoverTable);
+      document.getElementById("btnResetHandoverFilter")?.addEventListener("click", () => {
+        document.getElementById("filterHandoverQuery").value = "";
+        document.getElementById("filterHandoverStatus").value = "ALL";
+        renderHandoverTable();
+      });
+
+      const openCreateHandoverBtn = document.getElementById("btnOpenCreateHandover");
+      const closeCreateHandoverBtn = document.getElementById("btnCloseCreateHandover");
+      const cancelCreateHandoverBtn = document.getElementById("btnCancelCreateHandover");
+      const createHandoverModal = document.getElementById("createHandoverModal");
+      const handoverRoleSelect = document.getElementById("handoverRoleSelect");
+      const createHandoverForm = document.getElementById("createHandoverForm");
+
+      if (openCreateHandoverBtn) {
+        openCreateHandoverBtn.addEventListener("click", () => openCreateHandoverModal());
+      }
+      if (closeCreateHandoverBtn) closeCreateHandoverBtn.addEventListener("click", closeCreateHandoverModal);
+      if (cancelCreateHandoverBtn) cancelCreateHandoverBtn.addEventListener("click", closeCreateHandoverModal);
+      if (createHandoverModal) {
+        createHandoverModal.addEventListener("click", (e) => {
+          if (e.target.id === "createHandoverModal") closeCreateHandoverModal();
+        });
+      }
+      if (handoverRoleSelect) {
+        handoverRoleSelect.addEventListener("change", syncHandoverRoleUI);
+      }
+      if (createHandoverForm) {
+        createHandoverForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const submitBtn = document.getElementById("btnSubmitCreateHandover");
+          const role = document.getElementById("handoverRoleSelect").value;
+          const lostId = document.getElementById("handoverLostSelect").value.trim();
+          const foundId = document.getElementById("handoverFoundSelect").value.trim();
+          const meetingPoint = document.getElementById("handoverMeetingPoint").value.trim();
+          const scheduleAt = document.getElementById("handoverScheduleAt").value.trim();
+          const notes = document.getElementById("handoverNotes").value.trim();
+
+          if (!meetingPoint || !scheduleAt) {
+            KetemuUI.toast("Lengkapi titik temu dan waktu serah terima.", "error");
+            return;
+          }
+          if (!lostId && !foundId) {
+            KetemuUI.toast("Pilih laporan kehilangan atau barang temuan terkait.", "error");
+            return;
+          }
+
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...`;
+          }
+
+          try {
+            await callWithFallback(
+              ["createHandover", "scheduleHandover", "addHandover"],
+              {
+                role: role,
+                initiator_role: role,
+                lost_id: lostId,
+                found_id: foundId,
+                meeting_point_public: meetingPoint,
+                meeting_point: meetingPoint,
+                scheduled_at: scheduleAt,
+                schedule_time: scheduleAt,
+                notes: notes
+              }
+            );
+            KetemuUI.toast("Jadwal serah terima berhasil dibuat.");
+            closeCreateHandoverModal();
+            await loadHandovers();
+          } catch (err) {
+            KetemuUI.toast(err.message || "Gagal membuat jadwal serah terima.", "error");
+          } finally {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = `<i class="fa-solid fa-check"></i> Simpan Jadwal`;
+            }
+          }
+        });
+      }
+
+      const confirmReceivedModal = document.getElementById("confirmReceivedModal");
+      const closeConfirmReceivedBtn = document.getElementById("btnCloseConfirmReceived");
+      const cancelConfirmReceivedBtn = document.getElementById("btnCancelConfirmReceived");
+      const confirmReceivedYesBtn = document.getElementById("btnConfirmReceivedYes");
+
+      if (closeConfirmReceivedBtn) closeConfirmReceivedBtn.addEventListener("click", closeConfirmReceivedModal);
+      if (cancelConfirmReceivedBtn) cancelConfirmReceivedBtn.addEventListener("click", closeConfirmReceivedModal);
+      if (confirmReceivedYesBtn) confirmReceivedYesBtn.addEventListener("click", executeConfirmedReceived);
+      if (confirmReceivedModal) {
+        confirmReceivedModal.addEventListener("click", (e) => {
+          if (e.target.id === "confirmReceivedModal") closeConfirmReceivedModal();
+        });
+      }
+
+      document.getElementById("btnCloseClaimModal").addEventListener("click", closeClaimModal);
+      document.getElementById("btnCancelClaim").addEventListener("click", closeClaimModal);
+      document.getElementById("claimModal").addEventListener("click", (e) => {
+        if (e.target.id === "claimModal") closeClaimModal();
+      });
+
+      const closePhotoBtn = document.getElementById("closePhotoPreviewBtn");
+      const photoModal = document.getElementById("photoPreviewModal");
+      if (closePhotoBtn && photoModal) {
+        closePhotoBtn.addEventListener("click", () => { photoModal.style.display = "none"; });
+        photoModal.addEventListener("click", (e) => {
+          if (e.target.id === "photoPreviewModal") photoModal.style.display = "none";
+        });
+      }
+
+      const adminChatModal = document.getElementById("adminChatModal");
+      const closeAdminChatBtn = document.getElementById("btnCloseAdminChatModal");
+      const cancelAdminChatBtn = document.getElementById("btnCancelAdminChat");
+      const adminChatPreset = document.getElementById("adminChatPreset");
+      const adminChatForm = document.getElementById("adminChatForm");
+
+      if (closeAdminChatBtn) closeAdminChatBtn.addEventListener("click", closeAdminChatModal);
+      if (cancelAdminChatBtn) cancelAdminChatBtn.addEventListener("click", closeAdminChatModal);
+      if (adminChatModal) {
+        adminChatModal.addEventListener("click", (e) => {
+          if (e.target.id === "adminChatModal") closeAdminChatModal();
+        });
+      }
+      if (adminChatPreset) {
+        adminChatPreset.addEventListener("change", () => {
+          const msgInput = document.getElementById("adminChatMessage");
+          if (msgInput && adminChatPreset.value) msgInput.value = adminChatPreset.value;
+        });
+      }
+      if (adminChatForm) {
+        adminChatForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const btn = document.getElementById("btnSendAdminChat");
+          const reportId = document.getElementById("adminChatReportId").value.trim();
+          const message = document.getElementById("adminChatMessage").value.trim();
+
+          if (!reportId || message.length < 4) {
+            KetemuUI.toast("Pesan untuk admin minimal 4 karakter.", "error");
+            return;
+          }
+
+          if (btn) {
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Mengirim...`;
+          }
+
+          try {
+            await KetemuAPI.request("requestAdminVerification", {
+              report_id: reportId,
+              id: reportId,
+              message: message
+            });
+            KetemuUI.toast(`Pesan verifikasi untuk ${reportId} berhasil dikirim ke admin.`);
+            closeAdminChatModal();
+          } catch (err) {
+            KetemuUI.toast(err.message || "Gagal mengirim pesan ke admin.", "error");
+          } finally {
+            if (btn) {
+              btn.disabled = false;
+              btn.innerHTML = `<i class="fa-regular fa-paper-plane"></i> Kirim ke Admin`;
+            }
+          }
+        });
+      }
+
+      const reloadHandoversBtn = document.getElementById("btnReloadHandovers");
+      if (reloadHandoversBtn) {
+        reloadHandoversBtn.addEventListener("click", loadHandovers);
+      }
+
+      document.getElementById("quickClaimForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById("btnSubmitClaim");
+        const foundId = document.getElementById("claimFoundId").value.trim();
+        const phone = document.getElementById("claimPhoneInput").value.trim();
+        const answers = document.getElementById("claimAnswersInput").value.trim();
+
+        if (!phone || !answers) {
+          KetemuUI.toast("Lengkapi nomor kontak dan jawaban verifikasi.", "error");
+          return;
+        }
+
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Mengirim...`;
+
+        try {
+          await callWithFallback(["createClaim", "submitClaim"], {
+            found_id: foundId,
+            claimant_phone: phone,
+            phone: phone,
+            verification_answers: answers
+          });
+          KetemuUI.toast("Klaim berhasil diajukan!");
+          closeClaimModal();
+          loadDashboard();
+        } catch (err) {
+          KetemuUI.toast(err.message || "Gagal mengajukan klaim.", "error");
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Kirim Klaim`;
+        }
+      });
+
+      document.getElementById("btnRefreshMatch").addEventListener("click", async () => {
+        try {
+          const res = await KetemuAPI.request("generateSmartMatches", {});
+          KetemuUI.toast(`Pemindaian selesai (${res.new_matches_created} kecocokan baru).`);
+          loadDashboard();
+        } catch (err) {
+          KetemuUI.toast(err.message, "error");
+        }
+      });
+
+      loadDashboard();
+    });
+  </script>
+</body>
+</html>

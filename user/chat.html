@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Chat Pengguna — KETEMU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="../assets/css/design-system.css" />
+  <link rel="icon" type="image/png" href="../logo.png" />
+  <style>
+    :root {
+      --ketemu-forest: #1B4635;
+      --ketemu-emerald: #245B45;
+      --ketemu-emerald-2: #2F7358;
+      --ketemu-mint: #E8F3EC;
+      --wa-bg: #EFEAE0;
+      --wa-out: #DCF7D8;
+      --wa-in: #FFFFFF;
+    }
+
+    * { box-sizing: border-box; }
+
+    header.navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: #245B45;
+      color: #FFFFFF;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    header.navbar .navbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; padding-top: 8px; padding-bottom: 8px; }
+    header.navbar .brand-logo { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; font-family: "Plus Jakarta Sans", "Inter", sans-serif; font-size: 1.05rem; font-weight: 800; color: #FFFFFF; text-decoration: none; white-space: nowrap; }
+    header.navbar .brand-icon { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; background-color: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+    header.navbar .nav-links { display: flex; align-items: center; flex-wrap: nowrap; gap: 2px; }
+    header.navbar .nav-links a { display: inline-flex; align-items: center; padding: 6px 9px; border-radius: 7px; font-size: 0.82rem; font-weight: 500; color: rgba(255, 255, 255, 0.88); text-decoration: none; white-space: nowrap; }
+    header.navbar .nav-links a.active { background-color: #FFFFFF; color: #245B45; font-weight: 700; }
+    header.navbar .nav-actions { display: flex; align-items: center; gap: 6px; }
+    header.navbar .nav-actions a, header.navbar .nav-actions button { color: #FFFFFF !important; border-color: rgba(255, 255, 255, 0.32) !important; background-color: rgba(255, 255, 255, 0.12) !important; padding: 6px 10px !important; font-size: 0.78rem !important; }
+    header.navbar .mobile-menu-btn { display: none; width: 38px; height: 38px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.25); background-color: rgba(255, 255, 255, 0.12); color: #FFFFFF; cursor: pointer; }
+    @media (max-width: 1080px) { header.navbar .nav-links, header.navbar .nav-actions { display: none; } header.navbar .mobile-menu-btn { display: inline-flex; align-items: center; justify-content: center; } }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 92% 6%, rgba(232, 147, 58, 0.14) 0%, transparent 38%), var(--color-bg-cream);
+    }
+
+    .chat-head {
+      background: linear-gradient(165deg, #F5EFE2 0%, #EFE9D8 55%, var(--color-bg-cream) 100%);
+      border-bottom: 1px solid var(--color-border);
+      padding: 14px 0 12px;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #E6F4EA;
+      color: #1B5E20;
+      border: 1px solid #B7DFC2;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #16A34A;
+      box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.65);
+      animation: pulseLive 1.8s infinite;
+    }
+    .live-pill.syncing .live-dot { background: #D97706; }
+    @keyframes pulseLive {
+      0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.55); }
+      70% { box-shadow: 0 0 0 6px rgba(22, 163, 74, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+    }
+
+    .safety-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #FFF7EB;
+      border: 1px solid #F3D3A6;
+      color: #8A4A0B;
+      font-size: 0.79rem;
+      margin-bottom: 12px;
+    }
+
+    .chat-layout {
+      display: grid;
+      grid-template-columns: 350px minmax(0, 1fr);
+      gap: 14px;
+      height: min(720px, calc(100dvh - 235px));
+      min-height: 540px;
+    }
+
+    .chat-sidebar, .chat-panel {
+      background: #FFFFFF;
+      border: 1px solid #DCE5DF;
+      border-radius: 20px;
+      box-shadow: 0 14px 32px rgba(27, 70, 53, 0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    /* Sidebar kiri */
+    .chat-sidebar-top {
+      padding: 14px;
+      border-bottom: 1px solid #E5ECE7;
+      background: linear-gradient(180deg, #F6FAF7 0%, #EDF4EF 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sidebar-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .sidebar-title { font-size: 0.9rem; font-weight: 800; color: var(--ketemu-forest); margin: 0; }
+    .filter-pills { display: flex; gap: 6px; }
+    .filter-pill {
+      border: 1px solid #CFE0D5;
+      background: #FFFFFF;
+      color: #365345;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-pill.active {
+      background: var(--ketemu-emerald);
+      color: #FFFFFF;
+      border-color: var(--ketemu-emerald);
+    }
+
+    .thread-list { flex: 1; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+    .thread-item {
+      width: 100%;
+      border: 1px solid transparent;
+      border-radius: 14px;
+      background: #FFFFFF;
+      padding: 11px 12px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      transition: all 0.15s ease;
+    }
+    .thread-item:hover { background: #F4F9F6; border-color: #DCE9E1; }
+    .thread-item.active {
+      background: linear-gradient(135deg, #E5F3EA 0%, #F1FAF4 100%);
+      border-color: #A9D3B8;
+      box-shadow: 0 4px 12px rgba(36, 91, 69, 0.08);
+    }
+
+    .wa-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--ketemu-forest) 0%, var(--ketemu-emerald-2) 100%);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.86rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(27, 70, 53, 0.18);
+    }
+
+    .thread-body { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 3px; }
+    .thread-row-top, .thread-sub-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .thread-name { font-weight: 700; font-size: 0.88rem; color: #16241D; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .thread-time { font-size: 0.69rem; color: var(--color-text-muted); flex-shrink: 0; }
+    .thread-time.has-unread { color: #15803D; font-weight: 700; }
+    .unread-pill { background: #16A34A; color: #FFFFFF; font-size: 0.66rem; font-weight: 800; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .thread-preview { font-size: 0.78rem; color: var(--color-text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .thread-tag { font-size: 0.67rem; color: #245B45; background: #EBF5EE; border-radius: 6px; padding: 1px 6px; font-weight: 600; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* Panel kanan */
+    .chat-panel-header {
+      padding: 11px 16px;
+      border-bottom: 1px solid #DCE5DF;
+      background: linear-gradient(180deg, #F6FAF7 0%, #EDF4EF 100%);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-danger-soft {
+      border: 1px solid #FECACA;
+      background: #FEF2F2;
+      color: #B91C1C;
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease;
+    }
+    .btn-danger-soft:hover:not(:disabled) { background: #FEE2E2; }
+    .btn-danger-soft:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .messages-box {
+      flex: 1;
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background-color: var(--wa-bg);
+      background-image:
+        radial-gradient(rgba(27, 70, 53, 0.065) 1px, transparent 0),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(27, 70, 53, 0.04));
+      background-size: 18px 18px, 100% 100%;
+    }
+
+    .msg-row { display: flex; flex-direction: column; max-width: min(76%, 540px); position: relative; }
+    .msg-row.mine { align-self: flex-end; align-items: flex-end; }
+    .msg-row.theirs { align-self: flex-start; align-items: flex-start; }
+
+    .msg-bubble {
+      position: relative;
+      padding: 9px 13px 8px;
+      border-radius: 16px;
+      font-size: 0.86rem;
+      line-height: 1.48;
+      word-break: break-word;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+    .msg-row.mine .msg-bubble { background: var(--wa-out); color: #111B21; border-top-right-radius: 4px; }
+    .msg-row.theirs .msg-bubble { background: var(--wa-in); color: #111B21; border-top-left-radius: 4px; }
+
+    .msg-top-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 2px; }
+    .msg-sender-label { font-size: 0.7rem; font-weight: 700; color: #245B45; }
+
+    /* Tombol hapus di dalam gelembung chat */
+    .bubble-del-btn {
+      border: none;
+      background: rgba(15, 23, 42, 0.06);
+      color: #475569;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.7rem;
+      opacity: 0.82;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+    .bubble-del-btn:hover { background: #FEE2E2; color: #DC2626; opacity: 1; transform: scale(1.05); }
+    @media (hover: hover) {
+      .msg-bubble .bubble-del-btn { opacity: 0; }
+      .msg-bubble:hover .bubble-del-btn,
+      .msg-bubble:focus-within .bubble-del-btn { opacity: 1; }
+    }
+
+    .msg-meta { display: inline-flex; align-items: center; gap: 6px; font-size: 0.68rem; color: #54656F; margin-top: 5px; flex-wrap: wrap; }
+    .retry-btn { border: none; background: transparent; color: #B91C1C; font-weight: 700; font-size: 0.69rem; cursor: pointer; text-decoration: underline; padding: 0; }
+
+    .chat-composer {
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      border-top: 1px solid #DCE5DF;
+      background: #F4F8F5;
+      display: flex;
+      gap: 8px;
+      align-items: flex-end;
+    }
+    .chat-composer textarea {
+      flex: 1;
+      resize: none;
+      min-height: 44px;
+      max-height: 120px;
+      padding: 11px 15px;
+      border-radius: 22px;
+      border: 1px solid #C5D2CA;
+      font-family: inherit;
+      font-size: 0.88rem;
+      background: #FFFFFF;
+    }
+    .chat-composer textarea:focus { outline: none; border-color: #245B45; box-shadow: 0 0 0 3px rgba(36, 91, 69, 0.12); }
+    .wa-send-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, var(--ketemu-emerald) 0%, var(--ketemu-emerald-2) 100%);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(36, 91, 69, 0.25);
+    }
+    .wa-send-btn:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+
+    .empty-chat-state {
+      margin: auto;
+      text-align: center;
+      padding: 24px 18px;
+      color: var(--color-text-muted);
+      font-size: 0.84rem;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 16px;
+      border: 1px solid #E2E8E4;
+      max-width: 340px;
+    }
+
+    .mobile-back-threads { display: none; }
+
+    /* Mobile WA-style full screen */
+    @media (max-width: 900px) {
+      .chat-head { padding: 10px 0; }
+      .safety-banner { display: none; }
+      main.chat-main { padding: 0 !important; max-width: 100% !important; }
+      .chat-layout {
+        grid-template-columns: 1fr;
+        gap: 0;
+        height: calc(100dvh - 116px);
+        min-height: 420px;
+      }
+      .chat-sidebar, .chat-panel {
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        box-shadow: none;
+      }
+      .chat-layout.show-thread .chat-sidebar { display: none; }
+      .chat-layout:not(.show-thread) .chat-panel { display: none; }
+      .mobile-back-threads { display: inline-flex !important; }
+      .msg-row { max-width: 86%; }
+    }
+
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 28, 22, 0.58); z-index: 9999; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { background: #FFFFFF; border-radius: 18px; max-width: 410px; width: 100%; padding: 20px; box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25); }
+    .modal-quote {
+      margin: 10px 0 16px;
+      padding: 10px 12px;
+      border-left: 3px solid #DC2626;
+      background: #FEF2F2;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      color: #7F1D1D;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="brand-logo">
+        <span class="brand-icon" style="background:transparent;padding:0;overflow:hidden;">
+          <img src="../logo.png" alt="Logo KETEMU" style="width:100%;height:100%;object-fit:contain;display:block;" />
+        </span>
+        <span>KETEMU</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../index.html">Beranda</a>
+        <a href="../explore.html">Cari Barang</a>
+        <a href="../map.html">Peta Jakarta</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="chat.html" class="active">Chat</a>
+        <a href="claims.html">Klaim</a>
+        <a href="notifications.html">Notifikasi</a>
+      </nav>
+      <div class="nav-actions" id="navActions">
+        <a href="../login.html" class="btn btn-outline btn-sm">Masuk</a>
+      </div>
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <section class="chat-head">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div>
+          <h1 style="font-size:clamp(1.25rem,2.6vw,1.7rem);margin:0;">Chat KETEMU</h1>
+          <p style="color:var(--color-text-muted);margin:0;font-size:0.8rem;">Koordinasi verifikasi ciri barang &amp; titik temu serah terima.</p>
+        </div>
+        <span class="live-pill" id="liveSyncBadge"><span class="live-dot"></span><span id="liveSyncText">Auto-sync 3d</span></span>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <a href="dashboard.html" class="btn btn-outline btn-sm"><i class="fa-solid fa-arrow-left"></i> Dashboard</a>
+        <button type="button" id="btnRefreshChat" class="btn btn-outline btn-sm"><i class="fa-solid fa-rotate"></i> Refresh</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container chat-main" style="padding-top:12px;padding-bottom:28px;">
+    <div class="safety-banner">
+      <i class="fa-solid fa-shield-halved" style="margin-top:2px;"></i>
+      <div><strong>Keamanan Serah Terima:</strong> Sepakati titik pertemuan di area publik yang aman dan lakukan pengecekan barang langsung sebelum serah terima.</div>
+    </div>
+
+    <div class="chat-layout" id="chatLayout">
+      <aside class="chat-sidebar">
+        <div class="chat-sidebar-top">
+          <div class="sidebar-title-row">
+            <h2 class="sidebar-title">Percakapan</h2>
+            <div class="filter-pills">
+              <button type="button" class="filter-pill active" data-filter="all">Semua</button>
+              <button type="button" class="filter-pill" data-filter="unread">Belum dibaca</button>
+            </div>
+          </div>
+          <input type="search" id="threadSearchInput" class="filter-input" style="padding-left:11px;" placeholder="Cari nama pengguna atau barang..." />
+        </div>
+        <div id="threadList" class="thread-list">
+          <div class="empty-chat-state">Menyiapkan daftar obrolan...</div>
+        </div>
+      </aside>
+
+      <section class="chat-panel">
+        <div class="chat-panel-header">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <button type="button" id="btnBackToThreads" class="btn btn-outline btn-sm mobile-back-threads" aria-label="Kembali ke daftar chat">
+              <i class="fa-solid fa-arrow-left"></i>
+            </button>
+            <span class="wa-avatar" id="headerAvatar">?</span>
+            <div style="min-width:0;">
+              <div id="activePeerName" style="font-weight:700;font-size:0.94rem;color:#16241D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Memuat Obrolan...</div>
+              <div id="activeThreadMeta" style="font-size:0.74rem;color:var(--color-text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Tekan Enter untuk langsung mengirim pesan</div>
+            </div>
+          </div>
+          <div class="header-actions">
+            <span id="activeReportBadge" class="code-pill" style="display:none;"></span>
+            <button type="button" id="btnDeleteChat" class="btn-danger-soft" disabled title="Hapus percakapan ini">
+              <i class="fa-regular fa-trash-can"></i> <span>Hapus Chat</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="messagesBox" class="messages-box">
+          <div class="empty-chat-state">Pilih percakapan atau buka dari detail laporan.</div>
+        </div>
+
+        <form id="chatComposerForm" class="chat-composer" novalidate>
+          <textarea id="chatMessageInput" rows="1" maxlength="1000" placeholder="Ketik pesan lalu tekan Enter..."></textarea>
+          <button type="submit" id="btnSendChat" class="wa-send-btn" aria-label="Kirim pesan">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modal Konfirmasi Hapus Percakapan -->
+  <div class="modal-backdrop" id="deleteChatModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-card">
+      <h3 id="deleteModalTitle" style="margin:0 0 8px;font-size:1.05rem;color:#16241D;">Hapus Percakapan?</h3>
+      <p id="deleteModalDesc" style="margin:0 0 16px;font-size:0.86rem;color:var(--color-text-muted);line-height:1.5;">
+        Seluruh riwayat pesan pada obrolan ini akan dihapus permanen dari database.
+      </p>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" id="btnCancelDeleteChat" class="btn btn-outline btn-sm">Batal</button>
+        <button type="button" id="btnConfirmDeleteChat" class="btn-danger-soft" style="background:#DC2626;color:#FFFFFF;border-color:#DC2626;">
+          <i class="fa-regular fa-trash-can"></i> Ya, Hapus
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Hapus 1 Pesan -->
+  <div class="modal-backdrop" id="deleteMessageModal" role="dialog" aria-modal="true" aria-labelledby="deleteMsgTitle">
+    <div class="modal-card">
+      <h3 id="deleteMsgTitle" style="margin:0 0 6px;font-size:1.05rem;color:#16241D;">Hapus Pesan Ini?</h3>
+      <p style="margin:0;font-size:0.84rem;color:var(--color-text-muted);">Pesan yang dihapus tidak dapat dikembalikan.</p>
+      <div class="modal-quote" id="deleteMsgPreview"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" id="btnCancelDeleteMsg" class="btn btn-outline btn-sm">Batal</button>
+        <button type="button" id="btnConfirmDeleteMsg" class="btn-danger-soft" style="background:#DC2626;color:#FFFFFF;border-color:#DC2626;">
+          <i class="fa-regular fa-trash-can"></i> Hapus Pesan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../config/config.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script>
+    const FALLBACK_API_URL = "https://script.google.com/macros/s/AKfycbwrOQvXxFY4P74Y-alq7tXD1dlZ2UhPrknUqglyUIv6BGeuIrIslNO9suZ4unvN6mki/exec";
+    const FALLBACK_SESSION_KEY = "ketemu_session_token";
+    const FALLBACK_USER_KEY = "ketemu_user_profile";
+
+    let allThreads = [];
+    let allContacts = [];
+    let threadFilter = "all";
+    let activeThread = null;
+    let selectedPeerId = "";
+    let selectedPeerName = "";
+    let isSelfReportLocked = false;
+    let serverMessages = [];
+    let optimisticMessages = [];
+    let lastRenderedSignature = "";
+    let syncInFlight = false;
+    let pendingDeleteMessage = null;
+
+    function showToast(msg, type) {
+      if (window.KetemuUI && typeof window.KetemuUI.toast === "function") {
+        window.KetemuUI.toast(msg, type || "success");
+      }
+    }
+
+    function setSyncIndicator(state, label) {
+      const badge = document.getElementById("liveSyncBadge");
+      const text = document.getElementById("liveSyncText");
+      if (!badge || !text) return;
+      badge.classList.toggle("syncing", state === "syncing");
+      text.textContent = label;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function getInitials(name) {
+      const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+      if (!parts.length) return "?";
+      return parts.length === 1 ? parts[0].slice(0, 2).toUpperCase() : (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+
+    function formatShortTime(isoStr) {
+      if (!isoStr) return "";
+      const d = new Date(isoStr);
+      return isNaN(d.getTime()) ? String(isoStr).slice(11, 16) : d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function formatListTime(isoStr) {
+      if (!isoStr) return "";
+      const d = new Date(isoStr);
+      if (isNaN(d.getTime())) return "";
+      const now = new Date();
+      return d.toDateString() === now.toDateString()
+        ? d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })
+        : d.toLocaleDateString("id-ID", { day: "2-digit", month: "short" });
+    }
+
+    function getEndpointUrl() {
+      return (window.KETEMU_CONFIG && window.KETEMU_CONFIG.API_BASE_URL) || FALLBACK_API_URL;
+    }
+
+    function getAuthToken() {
+      if (window.KetemuAPI && typeof window.KetemuAPI.getToken === "function") {
+        const t = window.KetemuAPI.getToken();
+        if (t) return String(t).trim();
+      }
+      const key = (window.KETEMU_CONFIG && window.KETEMU_CONFIG.SESSION_STORAGE_KEY) || FALLBACK_SESSION_KEY;
+      return String(sessionStorage.getItem(key) || localStorage.getItem(key) || "").trim();
+    }
+
+    function getCurrentCachedUser() {
+      if (window.KetemuAPI && typeof window.KetemuAPI.getCachedUser === "function") {
+        const u = window.KetemuAPI.getCachedUser();
+        if (u) return u;
+      }
+      const key = (window.KETEMU_CONFIG && window.KETEMU_CONFIG.USER_CACHE_KEY) || FALLBACK_USER_KEY;
+      try {
+        const raw = sessionStorage.getItem(key) || localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : null;
+      } catch (_) { return null; }
+    }
+
+    function clearStoredSession() {
+      const sKey = (window.KETEMU_CONFIG && window.KETEMU_CONFIG.SESSION_STORAGE_KEY) || FALLBACK_SESSION_KEY;
+      const uKey = (window.KETEMU_CONFIG && window.KETEMU_CONFIG.USER_CACHE_KEY) || FALLBACK_USER_KEY;
+      [sessionStorage, localStorage].forEach(function (st) { st.removeItem(sKey); st.removeItem(uKey); });
+    }
+
+    function unwrapPayload(res) {
+      return (res && res.data && typeof res.data === "object" && !Array.isArray(res.data)) ? res.data : (res || {});
+    }
+
+    function unwrapArray(res, key) {
+      if (Array.isArray(res)) return res;
+      if (res && Array.isArray(res.data)) return res.data;
+      if (res && res.data && key && Array.isArray(res.data[key])) return res.data[key];
+      return (res && key && Array.isArray(res[key])) ? res[key] : [];
+    }
+
+    async function callKetemu(action, payload) {
+      const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timeout = setTimeout(function () { if (controller) controller.abort(); }, 18000);
+      try {
+        const response = await fetch(getEndpointUrl(), {
+          method: "POST",
+          mode: "cors",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(Object.assign({ action: action, token: getAuthToken() }, payload || {})),
+          signal: controller ? controller.signal : undefined
+        });
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        const rawText = await response.text();
+        let result;
+        try {
+          result = JSON.parse(rawText);
+        } catch (_) {
+          throw new Error("Respons server tidak valid (cek deployment Web App Apps Script).");
+        }
+        if (!result.success) {
+          if (result.message && /sesi|login|masuk/i.test(String(result.message))) clearStoredSession();
+          throw new Error(result.message || "Permintaan gagal diproses.");
+        }
+        return result.data;
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+
+    function isGenericPeerLabel_(name) {
+      const s = String(name || "").trim().toLowerCase();
+      return !s || ["pelapor barang", "pelapor barang hilang", "penemu barang", "pengguna", "pelapor", "penemu"].includes(s);
+    }
+
+    function updateDeleteButtonState_() {
+      const btn = document.getElementById("btnDeleteChat");
+      if (!btn) return;
+      btn.disabled = Boolean(isSelfReportLocked || !(selectedPeerId || (activeThread && (activeThread.thread_id || activeThread.report_id))));
+    }
+
+    function syncComposerState_() {
+      const input = document.getElementById("chatMessageInput");
+      const btn = document.getElementById("btnSendChat");
+      const disabled = Boolean(isSelfReportLocked);
+      if (input) {
+        input.disabled = disabled;
+        input.placeholder = disabled ? "Laporan ini milik akun Anda sendiri." : "Ketik pesan lalu tekan Enter...";
+      }
+      if (btn) btn.disabled = disabled;
+      updateDeleteButtonState_();
+    }
+
+    function setSelectedPeer(peerId, peerName) {
+      selectedPeerId = String(peerId || "").trim();
+      const matched = allContacts.find(function (c) {
+        return String(c.user_id || "").trim().toUpperCase() === selectedPeerId.toUpperCase();
+      });
+      selectedPeerName = String(peerName || (matched && matched.full_name) || (activeThread && activeThread.peer_name) || "Pengguna").trim();
+      document.getElementById("headerAvatar").textContent = getInitials(selectedPeerName);
+      document.getElementById("activePeerName").textContent = (selectedPeerId || selectedPeerName) ? selectedPeerName : "Belum Ada Percakapan";
+      updateDeleteButtonState_();
+    }
+
+    function renderThreadList() {
+      const box = document.getElementById("threadList");
+      const q = (document.getElementById("threadSearchInput")?.value || "").trim().toLowerCase();
+      const filtered = allThreads.filter(function (t) {
+        if (threadFilter === "unread" && Number(t.unread_count || 0) <= 0) return false;
+        if (!q) return true;
+        return [t.peer_name, t.report_title, t.context_label, t.last_message].join(" ").toLowerCase().includes(q);
+      });
+      if (!filtered.length) {
+        box.innerHTML = `<div class="empty-chat-state">${threadFilter === "unread" ? "Tidak ada pesan belum dibaca." : "Belum ada percakapan."}</div>`;
+        return;
+      }
+      const activeKey = activeThread ? String(activeThread.thread_id || activeThread.report_id || activeThread.peer_id || "") : "";
+      box.innerHTML = filtered.map(function (t) {
+        const tid = String(t.thread_id || t.report_id || t.peer_id || "");
+        const unread = Number(t.unread_count || 0);
+        return `
+          <button type="button" class="thread-item ${activeKey && activeKey === tid ? "active" : ""}" data-thread-key="${escapeHtml(tid)}">
+            <span class="wa-avatar">${escapeHtml(getInitials(t.peer_name))}</span>
+            <span class="thread-body">
+              <span class="thread-row-top">
+                <span class="thread-name">${escapeHtml(t.peer_name || "Pengguna")}</span>
+                <span class="thread-time ${unread > 0 ? "has-unread" : ""}">${escapeHtml(formatListTime(t.last_time || ""))}</span>
+              </span>
+              <span class="thread-sub-row">
+                <span class="thread-preview">${escapeHtml(t.last_message || t.report_title || "Ketuk untuk mulai chat")}</span>
+                ${unread > 0 ? `<span class="unread-pill">${unread}</span>` : `<span class="thread-tag">${escapeHtml(t.context_label || "Chat")}</span>`}
+              </span>
+            </span>
+          </button>
+        `;
+      }).join("");
+      box.querySelectorAll(".thread-item[data-thread-key]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const found = allThreads.find(function (t) { return String(t.thread_id || t.report_id || t.peer_id || "") === btn.getAttribute("data-thread-key"); });
+          if (found) openThread(found);
+        });
+      });
+    }
+
+    function getCombinedMessages() {
+      const serverIds = new Set(serverMessages.map(function (m) { return String(m.message_id || m.id || "").trim(); }).filter(Boolean));
+      const pendingFiltered = optimisticMessages.filter(function (pm) {
+        if (pm._status === "error" || pm._status === "sending") return true;
+        return !(pm.message_id && serverIds.has(String(pm.message_id).trim()));
+      });
+      return serverMessages.concat(pendingFiltered);
+    }
+
+    function buildMessagesSignature(list) {
+      return list.map(function (m) {
+        return [m._tempId || m.message_id || "", m.message_text || "", m.created_at || "", m._status || "ok"].join("~");
+      }).join("||");
+    }
+
+    function openDeleteMessageModal(msg) {
+      pendingDeleteMessage = msg;
+      document.getElementById("deleteMsgPreview").textContent = `"${msg.message_text || ""}"`;
+      document.getElementById("deleteMessageModal").classList.add("open");
+    }
+
+    function closeDeleteMessageModal() {
+      pendingDeleteMessage = null;
+      document.getElementById("deleteMessageModal").classList.remove("open");
+    }
+
+    async function confirmDeleteSingleMessage() {
+      if (!pendingDeleteMessage || !pendingDeleteMessage.message_id) return;
+      const btn = document.getElementById("btnConfirmDeleteMsg");
+      const messageId = String(pendingDeleteMessage.message_id);
+      btn.disabled = true;
+      try {
+        await callKetemu("deleteChatMessage", { message_id: messageId });
+        serverMessages = serverMessages.filter(function (m) { return String(m.message_id || "") !== messageId; });
+        lastRenderedSignature = "";
+        closeDeleteMessageModal();
+        renderMessages(false);
+        await loadThreadsAndAutoSelect(true);
+        showToast("Pesan dihapus.", "success");
+      } catch (err) {
+        showToast((err && err.message) || "Gagal menghapus pesan.", "error");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function renderMessages(forceScroll) {
+      const box = document.getElementById("messagesBox");
+      const combined = getCombinedMessages();
+      const sig = buildMessagesSignature(combined);
+      if (!forceScroll && sig === lastRenderedSignature) return;
+      lastRenderedSignature = sig;
+
+      if (!combined.length) {
+        box.innerHTML = `<div class="empty-chat-state">Mulai percakapan dengan <strong>${escapeHtml(selectedPeerName || "pelapor/penemu ini")}</strong>.</div>`;
+        return;
+      }
+
+      const cachedUser = getCurrentCachedUser();
+      const myId = String((cachedUser && (cachedUser.user_id || cachedUser.id)) || "").trim().toLowerCase();
+      const wasNearBottom = (box.scrollHeight - box.scrollTop - box.clientHeight) < 130;
+
+      box.innerHTML = combined.map(function (m, idx) {
+        const isMine = typeof m.is_mine === "boolean" ? m.is_mine : Boolean(m._optimistic || (myId && String(m.sender_id || "").toLowerCase() === myId));
+        let statusHtml = "";
+        if (isMine) {
+          if (m._status === "sending") statusHtml = `<span>Mengirim...</span>`;
+          else if (m._status === "error") {
+            statusHtml = `<span style="color:#DC2626;font-weight:700;" title="${escapeHtml(m._error || "")}">Gagal</span>
+              <button type="button" class="retry-btn" data-retry-id="${escapeHtml(m._tempId)}">Coba Lagi</button>`;
+          } else {
+            statusHtml = `<i class="fa-solid fa-check-double" style="color:#245B45;"></i>`;
+          }
+        }
+        const canDeleteBubble = isMine && m.message_id && m._status !== "sending" && m._status !== "error";
+        return `
+          <div class="msg-row ${isMine ? "mine" : "theirs"}">
+            <div class="msg-bubble">
+              <div class="msg-top-bar">
+                ${!isMine ? `<span class="msg-sender-label">${escapeHtml(selectedPeerName || m.sender_name || "Pengguna")}</span>` : `<span></span>`}
+                ${canDeleteBubble ? `<button type="button" class="bubble-del-btn" data-msg-idx="${idx}" title="Hapus pesan"><i class="fa-regular fa-trash-can"></i></button>` : ""}
+              </div>
+              <div>${escapeHtml(m.message_text || "")}</div>
+              <div class="msg-meta"><span>${escapeHtml(formatShortTime(m.created_at || ""))}</span>${statusHtml}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      box.querySelectorAll(".retry-btn[data-retry-id]").forEach(function (btn) {
+        btn.addEventListener("click", function () { retryMessage(btn.getAttribute("data-retry-id")); });
+      });
+      box.querySelectorAll(".bubble-del-btn[data-msg-idx]").forEach(function (btn) {
+        btn.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          const msg = combined[Number(btn.getAttribute("data-msg-idx"))];
+          if (msg) openDeleteMessageModal(msg);
+        });
+      });
+      if (forceScroll || wasNearBottom) box.scrollTop = box.scrollHeight;
+    }
+
+    function executeSendRequest(tempId, text, recipientId, recipientName, reportId, nowIso) {
+      const cachedUser = getCurrentCachedUser();
+      const safeRecipientName = isGenericPeerLabel_(recipientName) ? "" : recipientName;
+      return callKetemu("sendChatMessage", {
+        recipient_id: recipientId,
+        peer_id: recipientId,
+        recipient_name: safeRecipientName,
+        report_id: reportId,
+        message_text: text
+      })
+        .then(function (saved) {
+          if (saved && saved.recipient_id) {
+            selectedPeerId = String(saved.recipient_id).trim();
+            if (activeThread) activeThread.peer_id = selectedPeerId;
+            if (saved.recipient_name) {
+              selectedPeerName = String(saved.recipient_name).trim();
+              if (activeThread) activeThread.peer_name = selectedPeerName;
+              document.getElementById("activePeerName").textContent = selectedPeerName;
+              document.getElementById("headerAvatar").textContent = getInitials(selectedPeerName);
+            }
+          }
+          optimisticMessages = optimisticMessages.filter(function (item) { return item._tempId !== tempId; });
+          serverMessages.push(Object.assign({
+            sender_id: (cachedUser && (cachedUser.user_id || cachedUser.id)) || "ME",
+            sender_name: "Anda",
+            is_mine: true,
+            message_text: text,
+            created_at: nowIso
+          }, saved || {}));
+          renderMessages(true);
+          return Promise.all([loadMessagesForActiveThread(false), loadThreadsAndAutoSelect(true)]);
+        })
+        .catch(function (err) {
+          const errMsg = (err && err.message) || "Gagal mengirim pesan ke server.";
+          optimisticMessages = optimisticMessages.map(function (item) {
+            return item._tempId === tempId ? Object.assign({}, item, { _status: "error", _error: errMsg }) : item;
+          });
+          renderMessages(true);
+          showToast(errMsg, "error");
+        });
+    }
+
+    function retryMessage(tempId) {
+      const target = optimisticMessages.find(function (item) { return item._tempId === tempId; });
+      if (!target) return;
+      const recipientId = String(selectedPeerId || "").trim();
+      const reportId = String((activeThread && activeThread.report_id) || "").trim().toUpperCase();
+      optimisticMessages = optimisticMessages.map(function (item) {
+        return item._tempId === tempId ? Object.assign({}, item, { _status: "sending", _error: "" }) : item;
+      });
+      renderMessages(true);
+      executeSendRequest(tempId, target.message_text, recipientId, selectedPeerName, reportId, target.created_at || new Date().toISOString());
+    }
+
+    function sendCurrentMessage() {
+      if (isSelfReportLocked) return showToast("Laporan ini milik akun Anda sendiri.", "error");
+      const input = document.getElementById("chatMessageInput");
+      const text = input ? input.value.trim() : "";
+      const recipientId = String(selectedPeerId || (activeThread && activeThread.peer_id) || "").trim();
+      const reportId = String((activeThread && activeThread.report_id) || "").trim().toUpperCase();
+      if (!text) return input && input.focus();
+      if (!recipientId && !reportId) return showToast("Target percakapan belum ditemukan.", "error");
+
+      const tempId = "opt_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+      const nowIso = new Date().toISOString();
+      const cachedUser = getCurrentCachedUser();
+
+      optimisticMessages.push({
+        _tempId: tempId, _optimistic: true, _status: "sending",
+        sender_id: (cachedUser && (cachedUser.user_id || cachedUser.id)) || "ME",
+        sender_name: "Anda", is_mine: true, message_text: text, created_at: nowIso
+      });
+      input.value = "";
+      input.style.height = "auto";
+      renderMessages(true);
+      input.focus();
+
+      executeSendRequest(tempId, text, recipientId, selectedPeerName, reportId, nowIso);
+    }
+
+    async function openThread(threadObj) {
+      activeThread = Object.assign({}, threadObj);
+      serverMessages = [];
+      optimisticMessages = [];
+      lastRenderedSignature = "";
+      setSelectedPeer(activeThread.peer_id || "", activeThread.peer_name || "");
+      renderThreadList();
+      syncComposerState_();
+      document.getElementById("chatLayout").classList.add("show-thread");
+      document.getElementById("activeThreadMeta").textContent = [activeThread.context_label, activeThread.report_title].filter(Boolean).join(" • ") || "Tekan Enter untuk langsung mengirim pesan";
+      const badge = document.getElementById("activeReportBadge");
+      if (activeThread.report_id) { badge.textContent = activeThread.report_id; badge.style.display = "inline-block"; } else badge.style.display = "none";
+      await loadMessagesForActiveThread(true);
+    }
+
+    async function loadMessagesForActiveThread(showLoading) {
+      const reportId = (activeThread && activeThread.report_id) || "";
+      if (!selectedPeerId && isGenericPeerLabel_(selectedPeerName) && !reportId) return;
+      try {
+        const res = await callKetemu("getChatMessages", {
+          peer_id: selectedPeerId,
+          peer_name: isGenericPeerLabel_(selectedPeerName) ? "" : selectedPeerName,
+          report_id: reportId
+        });
+        if (res) serverMessages = unwrapArray(res, "messages");
+        renderMessages(Boolean(showLoading));
+      } catch (err) {
+        if (showLoading && !serverMessages.length && !optimisticMessages.length) {
+          document.getElementById("messagesBox").innerHTML = `<div class="empty-chat-state" style="color:var(--color-danger);">${escapeHtml(err.message || "Gagal memuat pesan.")}</div>`;
+        }
+      }
+    }
+
+    async function loadThreadsAndAutoSelect(silentRefresh) {
+      const params = new URLSearchParams(window.location.search);
+      const qReport = (params.get("report_id") || params.get("id") || "").trim().toUpperCase();
+      let qPeer = (params.get("peer_id") || params.get("recipient_id") || "").trim();
+      let qPeerName = (params.get("peer_name") || "").trim();
+      let reportTarget = null;
+
+      try {
+        const res = await callKetemu("getChatThreads", { report_id: qReport });
+        if (res) {
+          const data = unwrapPayload(res);
+          allThreads = Array.isArray(data.threads) ? data.threads : unwrapArray(res, "threads");
+          allContacts = Array.isArray(data.contacts) ? data.contacts : unwrapArray(res, "contacts");
+          reportTarget = data.report_target || null;
+        }
+      } catch (err) {
+        if (!silentRefresh) showToast((err && err.message) || "Gagal memuat daftar percakapan.", "error");
+      }
+
+      if (silentRefresh) return renderThreadList();
+
+      if (reportTarget) {
+        isSelfReportLocked = Boolean(qReport && reportTarget.is_self);
+        if (!isSelfReportLocked) {
+          qPeer = qPeer || String(reportTarget.peer_id || "").trim();
+          if (reportTarget.peer_name && !isGenericPeerLabel_(reportTarget.peer_name)) qPeerName = qPeerName || String(reportTarget.peer_name).trim();
+        }
+      }
+      syncComposerState_();
+      renderThreadList();
+
+      if (isSelfReportLocked) {
+        document.getElementById("activePeerName").textContent = "Laporan Milik Anda";
+        document.getElementById("messagesBox").innerHTML = `<div class="empty-chat-state">Anda tidak dapat mengirim chat ke laporan milik sendiri.</div>`;
+        return;
+      }
+
+      if (qReport) {
+        const matched = allThreads.find(function (t) { return String(t.report_id || "").toUpperCase() === qReport || (qPeer && String(t.peer_id || "").toUpperCase() === qPeer.toUpperCase()); });
+        if (matched) return openThread(Object.assign({}, matched, { peer_id: qPeer || matched.peer_id, report_id: qReport }));
+        return openThread({
+          thread_id: "report_" + qReport,
+          peer_id: qPeer,
+          peer_name: qPeerName || (qReport.startsWith("FND-") ? "Penemu Barang" : "Pelapor Barang Hilang"),
+          report_id: qReport,
+          report_title: (reportTarget && reportTarget.report_title) || ("Laporan " + qReport),
+          context_label: (reportTarget && reportTarget.context_label) || (qReport.startsWith("FND-") ? "Penemu Barang" : "Pelapor Barang Hilang")
+        });
+      }
+      if (!activeThread && allThreads.length) await openThread(allThreads[0]);
+      else if (!allThreads.length) {
+        document.getElementById("activePeerName").textContent = "Belum Ada Percakapan";
+        document.getElementById("messagesBox").innerHTML = `<div class="empty-chat-state">Belum ada percakapan aktif.</div>`;
+        updateDeleteButtonState_();
+      }
+    }
+
+    function openDeleteModal() {
+      if (document.getElementById("btnDeleteChat").disabled) return;
+      document.getElementById("deleteModalDesc").textContent =
+        `Hapus seluruh riwayat pesan dengan "${selectedPeerName || "pengguna ini"}"? Tindakan ini tidak bisa dibatalkan.`;
+      document.getElementById("deleteChatModal").classList.add("open");
+    }
+
+    function closeDeleteModal() {
+      document.getElementById("deleteChatModal").classList.remove("open");
+    }
+
+    async function confirmDeleteCurrentThread() {
+      const btn = document.getElementById("btnConfirmDeleteChat");
+      btn.disabled = true;
+      try {
+        await callKetemu("deleteChatThread", {
+          peer_id: selectedPeerId || (activeThread && activeThread.peer_id) || "",
+          thread_id: (activeThread && activeThread.thread_id) || "",
+          report_id: (activeThread && activeThread.report_id) || ""
+        });
+        const removedKey = activeThread ? String(activeThread.thread_id || activeThread.report_id || activeThread.peer_id || "") : "";
+        allThreads = allThreads.filter(function (t) {
+          return String(t.thread_id || t.report_id || t.peer_id || "") !== removedKey;
+        });
+        activeThread = null;
+        selectedPeerId = "";
+        selectedPeerName = "";
+        serverMessages = [];
+        optimisticMessages = [];
+        lastRenderedSignature = "";
+        closeDeleteModal();
+        renderThreadList();
+        document.getElementById("chatLayout").classList.remove("show-thread");
+        if (allThreads.length) {
+          await openThread(allThreads[0]);
+        } else {
+          document.getElementById("headerAvatar").textContent = "?";
+          document.getElementById("activePeerName").textContent = "Belum Ada Percakapan";
+          document.getElementById("activeThreadMeta").textContent = "Percakapan telah dihapus";
+          document.getElementById("activeReportBadge").style.display = "none";
+          document.getElementById("messagesBox").innerHTML = `<div class="empty-chat-state">Percakapan berhasil dihapus.</div>`;
+          updateDeleteButtonState_();
+        }
+        showToast("Percakapan berhasil dihapus.", "success");
+      } catch (err) {
+        showToast((err && err.message) || "Gagal menghapus percakapan.", "error");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function runAutoSync() {
+      if (syncInFlight || document.hidden) return;
+      syncInFlight = true;
+      setSyncIndicator("syncing", "Sinkron...");
+      try {
+        await loadThreadsAndAutoSelect(true);
+        await loadMessagesForActiveThread(false);
+        setSyncIndicator("live", "Auto-sync 3d");
+      } catch (_) {
+        setSyncIndicator("live", "Menunggu...");
+      } finally {
+        syncInFlight = false;
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", async function () {
+      if (window.KetemuUI && typeof window.KetemuUI.initNavbar === "function") window.KetemuUI.initNavbar();
+      if (!getAuthToken() && !getCurrentCachedUser()) { window.location.href = "../login.html"; return; }
+
+      document.querySelectorAll(".filter-pill[data-filter]").forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          threadFilter = pill.getAttribute("data-filter") || "all";
+          document.querySelectorAll(".filter-pill").forEach(function (p) { p.classList.toggle("active", p === pill); });
+          renderThreadList();
+        });
+      });
+
+      document.getElementById("threadSearchInput").addEventListener("input", renderThreadList);
+      document.getElementById("btnBackToThreads").addEventListener("click", function () {
+        document.getElementById("chatLayout").classList.remove("show-thread");
+      });
+
+      document.getElementById("btnDeleteChat").addEventListener("click", openDeleteModal);
+      document.getElementById("btnCancelDeleteChat").addEventListener("click", closeDeleteModal);
+      document.getElementById("btnConfirmDeleteChat").addEventListener("click", confirmDeleteCurrentThread);
+      document.getElementById("deleteChatModal").addEventListener("click", function (ev) { if (ev.target === this) closeDeleteModal(); });
+
+      document.getElementById("btnCancelDeleteMsg").addEventListener("click", closeDeleteMessageModal);
+      document.getElementById("btnConfirmDeleteMsg").addEventListener("click", confirmDeleteSingleMessage);
+      document.getElementById("deleteMessageModal").addEventListener("click", function (ev) { if (ev.target === this) closeDeleteMessageModal(); });
+
+      const input = document.getElementById("chatMessageInput");
+      input.addEventListener("input", function () { this.style.height = "auto"; this.style.height = Math.min(this.scrollHeight, 120) + "px"; });
+      input.addEventListener("keydown", function (ev) { if (ev.key === "Enter" && !ev.shiftKey) { ev.preventDefault(); sendCurrentMessage(); } });
+      document.getElementById("chatComposerForm").addEventListener("submit", function (ev) { ev.preventDefault(); sendCurrentMessage(); });
+      document.getElementById("btnRefreshChat").addEventListener("click", async function () {
+        await runAutoSync();
+        showToast("Percakapan diperbarui.", "success");
+      });
+
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) runAutoSync();
+      });
+
+      await loadThreadsAndAutoSelect(false);
+      setInterval(runAutoSync, 3000);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laporkan Kehilangan — KETEMU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="../assets/css/design-system.css" />
+  <link rel="icon" type="image/png" href="../logo.png" />
+  <style>
+    /* ==========================================================================
+       KETEMU USER — UNIFIED SINGLE-ROW NAVBAR (.navbar) & MOBILE MENU
+       ========================================================================== */
+    header.navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: #245B45;
+      color: #FFFFFF;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    header.navbar .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 60px;
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+
+    header.navbar .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #FFFFFF;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    header.navbar .brand-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-size: 0.92rem;
+    }
+
+    header.navbar .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    header.navbar .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      padding: 6px 9px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.88);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    header.navbar .nav-links a:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+
+    header.navbar .nav-links a.active,
+    header.navbar .nav-links a[aria-current="page"] {
+      background-color: #FFFFFF;
+      color: #245B45;
+      font-weight: 700;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    }
+
+    header.navbar .nav-actions {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    header.navbar .nav-actions .btn,
+    header.navbar .nav-actions .btn-outline,
+    header.navbar .nav-actions .btn-primary,
+    header.navbar .nav-actions a,
+    header.navbar .nav-actions button {
+      color: #FFFFFF !important;
+      border-color: rgba(255, 255, 255, 0.32) !important;
+      background-color: rgba(255, 255, 255, 0.12) !important;
+      padding: 6px 10px !important;
+      font-size: 0.78rem !important;
+      line-height: 1.2 !important;
+      max-width: 165px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    header.navbar .nav-actions a:hover,
+    header.navbar .nav-actions button:hover {
+      background-color: rgba(255, 255, 255, 0.24) !important;
+      border-color: rgba(255, 255, 255, 0.52) !important;
+    }
+
+    header.navbar .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    header.navbar .mobile-menu-btn:hover {
+      background-color: rgba(255, 255, 255, 0.22);
+    }
+
+    header.navbar .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 16px 16px;
+      background-color: #1D4A38;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    header.navbar .mobile-drawer.open {
+      display: flex;
+    }
+
+    header.navbar .mobile-drawer a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #FFFFFF !important;
+      text-decoration: none;
+    }
+
+    header.navbar .mobile-drawer a:hover,
+    header.navbar .mobile-drawer a.active {
+      background-color: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF !important;
+      font-weight: 600;
+    }
+
+    @media (max-width: 1080px) {
+      header.navbar .nav-links,
+      header.navbar .nav-actions {
+        display: none;
+      }
+
+      header.navbar .mobile-menu-btn {
+        display: inline-flex !important;
+        position: relative;
+        z-index: 1005;
+        pointer-events: auto !important;
+      }
+
+      header.navbar .mobile-drawer {
+        position: relative;
+        z-index: 1004;
+      }
+    }
+
+    @media (min-width: 1081px) {
+      header.navbar .mobile-drawer {
+        display: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       PAGE CONTENT STYLES
+       ========================================================================== */
+    :root {
+      --ketemu-forest: #1B4635;
+      --ketemu-emerald: #245B45;
+      --ketemu-sage: #9DC196;
+      --ketemu-mint-soft: #E5F1E8;
+      --ketemu-amber: #E8933A;
+      --ketemu-amber-deep: #C46B16;
+      --ketemu-terracotta: #D96B43;
+    }
+
+    .page-head {
+      background:
+        radial-gradient(circle at 90% 15%, rgba(232, 147, 58, 0.2) 0%, transparent 42%),
+        radial-gradient(circle at 12% 85%, rgba(157, 193, 150, 0.32) 0%, transparent 45%),
+        linear-gradient(165deg, #F5EFE2 0%, #EFE9D8 55%, var(--color-bg-cream) 100%);
+      border-bottom: 1px solid var(--color-border);
+      padding: 40px 0 32px;
+    }
+    .hero-highlight {
+      background: linear-gradient(120deg, #1B4635 0%, #2D7A5B 55%, #D96B43 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .step-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .step-pill-card {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--color-text-dark);
+    }
+    .step-pill-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #E8933A 0%, #D96B43 100%);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.8rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 768px) {
+      .form-grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+    .section-badge-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .section-badge-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: #FFF0DF;
+      color: var(--ketemu-amber-deep);
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .section-badge-icon.emerald {
+      background: var(--ketemu-mint-soft);
+      color: var(--ketemu-emerald);
+    }
+
+    .private-box {
+      background: linear-gradient(180deg, #F5FAF7 0%, #EEF6F1 100%);
+      border: 1px solid rgba(36, 91, 69, 0.22);
+      padding: 16px;
+      border-radius: 14px;
+    }
+    .map-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    #pickMap {
+      height: 295px;
+      width: 100%;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      z-index: 1;
+    }
+    .photo-actions-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .photo-preview-wrap {
+      display: none;
+      margin-top: 12px;
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #FAF8F2;
+    }
+    .photo-preview-wrap.visible {
+      display: block;
+    }
+    .photo-preview-wrap img {
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: 10px;
+      object-fit: contain;
+      display: block;
+      background: #14221B;
+    }
+
+    .camera-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 25, 20, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+    .camera-modal-backdrop.open {
+      display: flex;
+    }
+    .camera-modal-card {
+      background: #FFFFFF;
+      border-radius: 16px;
+      max-width: 520px;
+      width: 100%;
+      padding: 18px;
+      box-shadow: 0 22px 48px rgba(15, 25, 20, 0.3);
+      border: 1px solid var(--color-border);
+    }
+    #cameraVideo {
+      width: 100%;
+      max-height: 340px;
+      border-radius: 12px;
+      background: #111815;
+      display: block;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="brand-logo">
+        <span class="brand-icon" style="background:transparent;padding:0;overflow:hidden;">
+          <img src="../logo.png" alt="Logo KETEMU" style="width:100%;height:100%;object-fit:contain;display:block;" />
+        </span>
+        <span>KETEMU</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi Utama">
+        <a href="../index.html">Beranda</a>
+        <a href="../explore.html">Cari Barang</a>
+        <a href="../map.html">Peta Jakarta</a>
+        <a href="../how-it-works.html">Cara Kerja &amp; Keamanan</a>
+      </nav>
+      <div class="nav-actions" id="navActions">
+        <a href="../login.html" class="btn btn-outline btn-sm">Masuk</a>
+        <a href="../register.html" class="btn btn-primary btn-sm">Daftar</a>
+      </div>
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka Menu" aria-expanded="false" aria-controls="mobileDrawer" onclick="toggleMobileMenuDrawer(event)">
+        <i class="fa-solid fa-bars" style="pointer-events:none;"></i>
+      </button>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer" style="display:none;">
+      <a href="../index.html">Beranda</a>
+      <a href="../explore.html">Cari Barang</a>
+      <a href="../map.html">Peta Jakarta</a>
+      <a href="../how-it-works.html">Cara Kerja &amp; Keamanan</a>
+      <hr style="border:0;border-top:1px solid rgba(255,255,255,0.14);width:100%;" />
+      <a href="../login.html" class="btn btn-outline">Masuk</a>
+      <a href="../register.html" class="btn btn-primary">Daftar Sekarang</a>
+    </div>
+  </header>
+
+  <section class="page-head">
+    <div class="container">
+      <a href="../explore.html" style="font-size:0.85rem;color:var(--color-primary);font-weight:600;display:inline-flex;align-items:center;gap:6px;margin-bottom:10px;">
+        <i class="fa-solid fa-arrow-left"></i> Kembali ke Pencarian
+      </a>
+      <span class="badge" style="background:#FFF0DF;color:#B45B12;margin-bottom:10px;display:inline-flex;align-items:center;gap:6px;">
+        <i class="fa-solid fa-bullhorn"></i> Pelaporan Kehilangan
+      </span>
+      <h1 style="font-size:clamp(1.75rem,3.6vw,2.5rem);margin-bottom:8px;">
+        Laporkan <span class="hero-highlight">Barang Hilang</span>
+      </h1>
+      <p style="color:var(--color-text-muted);margin:0;max-width:700px;line-height:1.6;">
+        Isi informasi barang secara akurat. Detail sensitif disimpan privat di database dan hanya dipakai untuk verifikasi serta pencocokan Smart Match.
+      </p>
+
+      <div class="step-strip">
+        <div class="step-pill-card">
+          <span class="step-pill-num">1</span>
+          <span>Identitas &amp; Ciri Barang</span>
+        </div>
+        <div class="step-pill-card">
+          <span class="step-pill-num">2</span>
+          <span>Waktu &amp; Lokasi Kejadian</span>
+        </div>
+        <div class="step-pill-card">
+          <span class="step-pill-num">3</span>
+          <span>Foto &amp; Kirim Laporan</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" style="padding-top:32px;padding-bottom:52px;max-width:860px;">
+    <div id="authNotice" class="card" style="display:none;border-left:4px solid var(--color-accent);margin-bottom:22px;background:#FFFDF8;">
+      <div style="display:flex;align-items:flex-start;gap:12px;">
+        <i class="fa-solid fa-circle-info" style="color:var(--ketemu-amber-deep);font-size:1.15rem;margin-top:2px;"></i>
+        <div>
+          <strong>Perlu Masuk Akun:</strong> Anda perlu masuk terlebih dahulu agar laporan tercatat pada akun Anda dan notifikasi Smart Match dapat dikirim.
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+            <a href="../login.html" class="btn btn-primary btn-sm">Masuk Sekarang</a>
+            <a href="../register.html" class="btn btn-outline btn-sm">Daftar Akun</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <form id="lostReportForm" class="card" style="padding:26px;">
+      <div class="section-badge-title">
+        <span class="section-badge-icon"><i class="fa-solid fa-tag"></i></span>
+        <h3 style="margin:0;">1. Identitas &amp; Ciri Utama Barang</h3>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label class="form-label" for="title">Nama / Judul Barang Hilang *</label>
+          <input type="text" id="title" class="form-control" required minlength="3" placeholder="Contoh: Dompet Kulit Hitam Eiger" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="categoryId">Kategori Barang *</label>
+          <select id="categoryId" class="form-control" required></select>
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label class="form-label" for="brand">Merek (Opsional)</label>
+          <input type="text" id="brand" class="form-control" placeholder="Contoh: Eiger, Apple, Honda" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="color">Warna Dominan</label>
+          <input type="text" id="color" class="form-control" placeholder="Contoh: Hitam, Abu-abu, Biru Tua" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="publicDescription">Deskripsi Publik (Aman Ditampilkan)</label>
+        <textarea id="publicDescription" rows="3" class="form-control" placeholder="Ceritakan kronologi singkat tanpa membocorkan informasi rahasia seperti nomor kartu, PIN, atau NIK."></textarea>
+      </div>
+
+      <div class="form-group private-box">
+        <label class="form-label" for="privateDetails" style="color:var(--color-primary);">
+          <i class="fa-solid fa-lock"></i> Detail Privat / Penanda Rahasia (Tidak Ditampilkan ke Publik)
+        </label>
+        <textarea id="privateDetails" rows="2" class="form-control" placeholder="Contoh: Isi dompet, stiker khusus, goresan unik, atau nomor seri/IMEI."></textarea>
+        <div style="font-size:0.78rem;color:var(--color-text-muted);margin-top:6px;">
+          Disimpan secara privat untuk verifikasi kepemilikan dan pencocokan Smart Match.
+        </div>
+      </div>
+
+      <hr style="border:0;border-top:1px solid var(--color-border);margin:26px 0;" />
+
+      <div class="section-badge-title">
+        <span class="section-badge-icon emerald"><i class="fa-solid fa-location-dot"></i></span>
+        <h3 style="margin:0;">2. Waktu &amp; Lokasi Perkiraan Kejadian</h3>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label class="form-label" for="lostDate">Tanggal Kejadian *</label>
+          <input type="date" id="lostDate" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="lostTime">Perkiraan Waktu</label>
+          <input type="time" id="lostTime" class="form-control" />
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label class="form-label" for="city">Wilayah Kota / Kabupaten *</label>
+          <select id="city" class="form-control" required></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="district">Kecamatan / Area</label>
+          <input type="text" id="district" class="form-control" placeholder="Contoh: Gambir, Tebet, Kebayoran Baru" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="approximateLocation">Lokasi Perkiraan (Titik Umum / Landmark) *</label>
+        <input type="text" id="approximateLocation" class="form-control" required placeholder="Contoh: Sekitar Stasiun Sudirman / Halte TransJakarta" />
+      </div>
+
+      <div class="form-group">
+        <div class="map-toolbar">
+          <label class="form-label" style="margin:0;">Klik Peta untuk Menentukan Titik Perkiraan (Opsional)</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="btnUseMyLoc" class="btn btn-outline btn-sm">
+              <i class="fa-solid fa-crosshairs"></i> Lokasi Saya
+            </button>
+            <button type="button" id="btnResetJakarta" class="btn btn-outline btn-sm">
+              <i class="fa-solid fa-rotate-left"></i> Reset Jakarta
+            </button>
+          </div>
+        </div>
+        <div id="pickMap"></div>
+        <div style="font-size:0.8rem;color:var(--color-text-muted);margin-top:6px;">
+          Koordinat: <span id="coordText">-6.2088, 106.8456</span>
+        </div>
+        <input type="hidden" id="latInput" value="-6.2088" />
+        <input type="hidden" id="lngInput" value="106.8456" />
+      </div>
+
+      <hr style="border:0;border-top:1px solid var(--color-border);margin:26px 0;" />
+
+      <div class="section-badge-title">
+        <span class="section-badge-icon"><i class="fa-solid fa-camera"></i></span>
+        <h3 style="margin:0;">3. Foto Barang / Bukti Pendukung (Privat)</h3>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="photoFile">Pilih File atau Ambil Foto (JPG, PNG, WEBP — Maks 3 MB)</label>
+        <input type="file" id="photoFile" class="form-control" accept="image/jpeg,image/png,image/webp" capture="environment" />
+        <div class="photo-actions-row">
+          <button type="button" id="btnOpenCamera" class="btn btn-outline btn-sm">
+            <i class="fa-solid fa-video"></i> Buka Kamera Langsung
+          </button>
+          <span style="font-size:0.78rem;color:var(--color-text-muted);">
+            Di HP bisa langsung pilih kamera, atau klik tombol di atas untuk kamera langsung di browser.
+          </span>
+        </div>
+        <div class="photo-preview-wrap" id="photoPreviewWrap">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;">
+            <span id="photoFileName" style="font-size:0.82rem;font-weight:600;color:var(--color-text-dark);"></span>
+            <button type="button" id="btnRemovePhoto" class="btn btn-outline btn-sm">Hapus Foto</button>
+          </div>
+          <img id="photoPreviewImg" src="" alt="Pratinjau foto barang hilang" />
+        </div>
+      </div>
+
+      <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:26px;flex-wrap:wrap;">
+        <a href="../explore.html" class="btn btn-outline">Batal</a>
+        <button type="submit" id="btnSubmitLost" class="btn btn-accent">
+          <i class="fa-solid fa-paper-plane"></i> Kirim Laporan Kehilangan
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <div class="camera-modal-backdrop" id="cameraModal" role="dialog" aria-modal="true" aria-labelledby="cameraModalTitle">
+    <div class="camera-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+        <h3 id="cameraModalTitle" style="margin:0;font-size:1.05rem;">
+          <i class="fa-solid fa-camera" style="color:var(--ketemu-emerald);"></i> Ambil Foto dari Kamera
+        </h3>
+        <button type="button" id="btnCloseCamera" class="btn btn-outline btn-sm" aria-label="Tutup Kamera">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <video id="cameraVideo" autoplay playsinline muted></video>
+      <canvas id="cameraCanvas" style="display:none;"></canvas>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap;">
+        <button type="button" id="btnSwitchCamera" class="btn btn-outline btn-sm">
+          <i class="fa-solid fa-camera-rotate"></i> Ganti Kamera
+        </button>
+        <div style="display:flex;gap:8px;">
+          <button type="button" id="btnCancelCamera" class="btn btn-outline btn-sm">Batal</button>
+          <button type="button" id="btnCapturePhoto" class="btn btn-primary btn-sm">
+            <i class="fa-solid fa-circle-dot"></i> Jepret Foto
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="color:#FFF;margin-bottom:12px;">
+            <span class="brand-icon" style="background:transparent;padding:0;overflow:hidden;"><img src="../logo.png" alt="Logo KETEMU" style="width:100%;height:100%;object-fit:contain;display:block;" /></span>
+            <span>KETEMU</span>
+          </div>
+          <p style="font-size:0.9rem;max-width:340px;">Setiap Barang Punya Kesempatan untuk Kembali. Platform Lost &amp; Found berbasis komunitas dengan verifikasi kepemilikan berlapis.</p>
+        </div>
+        <div>
+          <h4>Navigasi</h4>
+          <ul class="footer-links">
+            <li><a href="../explore.html">Cari Barang</a></li>
+            <li><a href="../map.html">Peta Jakarta</a></li>
+            <li><a href="lost-report.html">Lapor Kehilangan</a></li>
+            <li><a href="found-report.html">Lapor Penemuan</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Keamanan</h4>
+          <ul class="footer-links">
+            <li><a href="../how-it-works.html">Panduan Anti-Penipuan</a></li>
+            <li><a href="../how-it-works.html#handover">Titik Serah Terima Aman</a></li>
+            <li><a href="../about.html">Transparansi Data &amp; Dampak</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Wilayah Aktif</h4>
+          <p style="font-size:0.88rem;margin:0;">DKI Jakarta (Jakarta Pusat, Utara, Barat, Selatan, Timur, &amp; Kepulauan Seribu). Siap ekspansi nasional.</p>
+        </div>
+      </div>
+      <hr style="border:0;border-top:1px solid rgba(255,255,255,0.12);margin:32px 0 20px;" />
+      <div style="font-size:0.85rem;color:#9FB0A6;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <span>&copy; 2026 KETEMU — Lost &amp; Found Community Platform.</span>
+        <span>Privasi &amp; Keamanan Data Terproteksi.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="../config/config.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script>
+    const MAX_PHOTO_BYTES = 3 * 1024 * 1024;
+    let capturedPhotoData_ = null;
+    let cameraStream_ = null;
+    let facingMode_ = "environment";
+
+    function applyMobileMenuState(isOpen) {
+      const btn = document.getElementById("mobileMenuBtn");
+      const drawer = document.getElementById("mobileDrawer");
+      if (!btn || !drawer) return;
+
+      const openBool = Boolean(isOpen);
+      drawer.classList.toggle("open", openBool);
+      drawer.style.display = openBool ? "flex" : "none";
+      btn.setAttribute("aria-expanded", String(openBool));
+
+      const icon = btn.querySelector("i");
+      if (icon) {
+        icon.className = openBool ? "fa-solid fa-xmark" : "fa-solid fa-bars";
+        icon.style.pointerEvents = "none";
+      }
+    }
+
+    function toggleMobileMenuDrawer(event) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        if (typeof event.stopImmediatePropagation === "function") {
+          event.stopImmediatePropagation();
+        }
+      }
+      const drawer = document.getElementById("mobileDrawer");
+      if (!drawer) return;
+      const currentlyOpen = drawer.classList.contains("open") || drawer.style.display === "flex";
+      applyMobileMenuState(!currentlyOpen);
+    }
+
+    document.addEventListener("click", function (e) {
+      const drawer = document.getElementById("mobileDrawer");
+      if (!drawer) return;
+      const isOpen = drawer.classList.contains("open") || drawer.style.display === "flex";
+      if (!isOpen) return;
+
+      if (e.target.closest("#mobileMenuBtn")) return;
+      if (e.target.closest("#mobileDrawer a")) {
+        applyMobileMenuState(false);
+        return;
+      }
+      if (!e.target.closest("#mobileDrawer")) {
+        applyMobileMenuState(false);
+      }
+    }, true);
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 1080) {
+        applyMobileMenuState(false);
+      }
+    });
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = String(reader.result || "");
+          const parts = result.split(",");
+          resolve({
+            base64: parts.length > 1 ? parts[1] : "",
+            mime: file.type,
+            dataUrl: result
+          });
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function setPhotoPreview(dataUrl, labelText, sizeBytes) {
+      const previewWrap = document.getElementById("photoPreviewWrap");
+      const previewImg = document.getElementById("photoPreviewImg");
+      const photoFileName = document.getElementById("photoFileName");
+      previewImg.src = dataUrl;
+      photoFileName.textContent = `${labelText} (${(sizeBytes / 1024).toFixed(0)} KB)`;
+      previewWrap.classList.add("visible");
+    }
+
+    function stopCameraStream() {
+      if (cameraStream_) {
+        cameraStream_.getTracks().forEach(track => track.stop());
+        cameraStream_ = null;
+      }
+      const video = document.getElementById("cameraVideo");
+      if (video) video.srcObject = null;
+    }
+
+    async function startCameraStream() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        KetemuUI.toast("Kamera browser tidak didukung. Gunakan tombol pilih file di atas.", "error");
+        return false;
+      }
+      stopCameraStream();
+      try {
+        cameraStream_ = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: facingMode_ } },
+          audio: false
+        });
+        const video = document.getElementById("cameraVideo");
+        if (video) {
+          video.srcObject = cameraStream_;
+          await video.play();
+        }
+        return true;
+      } catch (_) {
+        try {
+          cameraStream_ = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+          const video = document.getElementById("cameraVideo");
+          if (video) {
+            video.srcObject = cameraStream_;
+            await video.play();
+          }
+          return true;
+        } catch (err) {
+          KetemuUI.toast("Izin kamera ditolak atau kamera tidak tersedia.", "error");
+          return false;
+        }
+      }
+    }
+
+    async function openCameraModal() {
+      const modal = document.getElementById("cameraModal");
+      if (!modal) return;
+      modal.classList.add("open");
+      const ok = await startCameraStream();
+      if (!ok) modal.classList.remove("open");
+    }
+
+    function closeCameraModal() {
+      stopCameraStream();
+      const modal = document.getElementById("cameraModal");
+      if (modal) modal.classList.remove("open");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      applyMobileMenuState(false);
+
+      if (!KetemuAPI.getToken()) {
+        document.getElementById("authNotice").style.display = "block";
+      }
+
+      document.getElementById("categoryId").innerHTML = KETEMU_CONFIG.CATEGORIES.map(c =>
+        `<option value="${KetemuUI.escapeHTML(c.id)}">${KetemuUI.escapeHTML(c.name)}</option>`
+      ).join("");
+
+      document.getElementById("city").innerHTML = KETEMU_CONFIG.CITIES.map(city =>
+        `<option value="${KetemuUI.escapeHTML(city)}">${KetemuUI.escapeHTML(city)}</option>`
+      ).join("");
+
+      document.getElementById("lostDate").valueAsDate = new Date();
+
+      const map = L.map("pickMap").setView(KETEMU_CONFIG.MAP_DEFAULT.CENTER, KETEMU_CONFIG.MAP_DEFAULT.ZOOM);
+      const googleLayer = L.tileLayer("https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}", {
+        subdomains: ["0", "1", "2", "3"],
+        maxZoom: 20,
+        attribution: "&copy; Google Maps"
+      }).addTo(map);
+
+      let fallbackAdded = false;
+      googleLayer.on("tileerror", () => {
+        if (!fallbackAdded) {
+          fallbackAdded = true;
+          map.removeLayer(googleLayer);
+          L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+            maxZoom: 19,
+            attribution: "Tiles &copy; Esri"
+          }).addTo(map);
+        }
+      });
+
+      const marker = L.marker(KETEMU_CONFIG.MAP_DEFAULT.CENTER, { draggable: true }).addTo(map);
+
+      function updateCoords(lat, lng, shouldPan = false) {
+        const rLat = Number(lat).toFixed(6);
+        const rLng = Number(lng).toFixed(6);
+        document.getElementById("latInput").value = rLat;
+        document.getElementById("lngInput").value = rLng;
+        document.getElementById("coordText").textContent = `${rLat}, ${rLng}`;
+        marker.setLatLng([Number(rLat), Number(rLng)]);
+        if (shouldPan) {
+          map.setView([Number(rLat), Number(rLng)], Math.max(map.getZoom(), 15));
+        }
+      }
+
+      map.on("click", (e) => {
+        updateCoords(e.latlng.lat, e.latlng.lng, false);
+      });
+
+      marker.on("dragend", (e) => {
+        const pos = e.target.getLatLng();
+        updateCoords(pos.lat, pos.lng, false);
+      });
+
+      document.getElementById("btnResetJakarta").addEventListener("click", () => {
+        const [defLat, defLng] = KETEMU_CONFIG.MAP_DEFAULT.CENTER;
+        updateCoords(defLat, defLng, false);
+        map.setView(KETEMU_CONFIG.MAP_DEFAULT.CENTER, KETEMU_CONFIG.MAP_DEFAULT.ZOOM);
+      });
+
+      document.getElementById("btnUseMyLoc").addEventListener("click", () => {
+        if (!navigator.geolocation) {
+          KetemuUI.toast("Browser tidak mendukung geolokasi.", "error");
+          return;
+        }
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            updateCoords(pos.coords.latitude, pos.coords.longitude, true);
+            KetemuUI.toast("Lokasi perkiraan diperbarui ke posisi Anda.");
+          },
+          () => {
+            KetemuUI.toast("Tidak dapat mengambil lokasi. Silakan klik titik di peta secara manual.", "error");
+          },
+          { enableHighAccuracy: true, timeout: 8000 }
+        );
+      });
+
+      const photoInput = document.getElementById("photoFile");
+      const previewWrap = document.getElementById("photoPreviewWrap");
+      const previewImg = document.getElementById("photoPreviewImg");
+      const photoFileName = document.getElementById("photoFileName");
+
+      photoInput.addEventListener("change", async () => {
+        const file = photoInput.files && photoInput.files[0];
+        if (!file) {
+          capturedPhotoData_ = null;
+          previewWrap.classList.remove("visible");
+          return;
+        }
+        if (file.size > MAX_PHOTO_BYTES) {
+          KetemuUI.toast("Ukuran foto maksimal 3 MB.", "error");
+          photoInput.value = "";
+          capturedPhotoData_ = null;
+          previewWrap.classList.remove("visible");
+          return;
+        }
+        try {
+          const parsed = await fileToBase64(file);
+          capturedPhotoData_ = { base64: parsed.base64, mime: parsed.mime };
+          setPhotoPreview(parsed.dataUrl, file.name, file.size);
+        } catch (_) {
+          KetemuUI.toast("Gagal membaca pratinjau foto.", "error");
+        }
+      });
+
+      document.getElementById("btnOpenCamera").addEventListener("click", openCameraModal);
+      document.getElementById("btnCloseCamera").addEventListener("click", closeCameraModal);
+      document.getElementById("btnCancelCamera").addEventListener("click", closeCameraModal);
+      document.getElementById("cameraModal").addEventListener("click", (e) => {
+        if (e.target.id === "cameraModal") closeCameraModal();
+      });
+
+      document.getElementById("btnSwitchCamera").addEventListener("click", async () => {
+        facingMode_ = facingMode_ === "environment" ? "user" : "environment";
+        await startCameraStream();
+      });
+
+      document.getElementById("btnCapturePhoto").addEventListener("click", () => {
+        const video = document.getElementById("cameraVideo");
+        const canvas = document.getElementById("cameraCanvas");
+        if (!video || !canvas || !video.videoWidth || !video.videoHeight) {
+          KetemuUI.toast("Kamera belum siap.", "error");
+          return;
+        }
+
+        const maxDim = 1280;
+        let w = video.videoWidth;
+        let h = video.videoHeight;
+        if (w > maxDim || h > maxDim) {
+          const ratio = Math.min(maxDim / w, maxDim / h);
+          w = Math.round(w * ratio);
+          h = Math.round(h * ratio);
+        }
+
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(video, 0, 0, w, h);
+
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+        const parts = dataUrl.split(",");
+        const base64 = parts.length > 1 ? parts[1] : "";
+        const approxBytes = Math.round((base64.length * 3) / 4);
+
+        if (approxBytes > MAX_PHOTO_BYTES) {
+          KetemuUI.toast("Hasil foto melebihi batas 3 MB.", "error");
+          return;
+        }
+
+        photoInput.value = "";
+        capturedPhotoData_ = { base64: base64, mime: "image/jpeg" };
+        setPhotoPreview(dataUrl, "foto-kamera.jpg", approxBytes);
+        closeCameraModal();
+        KetemuUI.toast("Foto berhasil diambil dari kamera.");
+      });
+
+      document.getElementById("btnRemovePhoto").addEventListener("click", () => {
+        photoInput.value = "";
+        capturedPhotoData_ = null;
+        previewImg.src = "";
+        photoFileName.textContent = "";
+        previewWrap.classList.remove("visible");
+      });
+
+      window.addEventListener("beforeunload", stopCameraStream);
+
+      document.getElementById("lostReportForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!KetemuAPI.getToken()) {
+          KetemuUI.toast("Silakan masuk terlebih dahulu sebelum mengirim laporan.", "error");
+          return;
+        }
+
+        const btn = document.getElementById("btnSubmitLost");
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Mengirim...`;
+
+        try {
+          let photoData = capturedPhotoData_ || { base64: "", mime: "" };
+          const fileInput = document.getElementById("photoFile");
+          if (fileInput.files && fileInput.files[0]) {
+            if (fileInput.files[0].size > MAX_PHOTO_BYTES) {
+              throw new Error("Ukuran foto maksimal 3 MB.");
+            }
+            photoData = await fileToBase64(fileInput.files[0]);
+          }
+
+          const payload = {
+            title: document.getElementById("title").value.trim(),
+            category_id: document.getElementById("categoryId").value,
+            brand: document.getElementById("brand").value.trim(),
+            color: document.getElementById("color").value.trim(),
+            public_description: document.getElementById("publicDescription").value.trim(),
+            private_item_details: document.getElementById("privateDetails").value.trim(),
+            lost_date: document.getElementById("lostDate").value,
+            lost_time: document.getElementById("lostTime").value,
+            city: document.getElementById("city").value,
+            district: document.getElementById("district").value.trim(),
+            approximate_location: document.getElementById("approximateLocation").value.trim(),
+            latitude_approx: Number(document.getElementById("latInput").value),
+            longitude_approx: Number(document.getElementById("lngInput").value),
+            photo_base64: photoData.base64,
+            photo_mime: photoData.mime
+          };
+
+          const created = await KetemuAPI.request("createLostReport", payload);
+          try {
+            await KetemuAPI.request("generateSmartMatches", { lost_id: created.lost_id });
+          } catch (_) {}
+
+          KetemuUI.toast(`Laporan ${created.lost_id} berhasil dikirim!`);
+          setTimeout(() => {
+            window.location.href = `../detail.html?id=${encodeURIComponent(created.lost_id)}`;
+          }, 800);
+        } catch (err) {
+          KetemuUI.toast(err.message, "error");
+          btn.disabled = false;
+          btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Kirim Laporan Kehilangan`;
+        }
+      });
+    });
+  </script>
+</body>
+</html>
