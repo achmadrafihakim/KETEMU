@@ -30,6 +30,14 @@ pengajuan klaim, dan proses serah terima.
 
 > **KETEMU --- Setiap Barang Punya Kesempatan untuk Kembali.**
 
+## 🌐 Akses KETEMU
+
+Akses aplikasi KETEMU melalui tautan berikut:
+
+- **Website:** [Buka Aplikasi KETEMU](https://LINK-WEBSITE-KAMU)
+- **Download Aplikasi:** [Unduh Aplikasi KETEMU](https://LINK-DOWNLOAD-APK-KAMU)
+
+> Aplikasi KETEMU dapat diakses melalui website. Tautan unduhan aplikasi digunakan untuk mengunduh versi Android (APK), apabila tersedia.
 ## Latar Belakang
 
 Ketika seseorang kehilangan barang, informasi sering kali tersebar dan
