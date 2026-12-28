@@ -35,7 +35,7 @@ pengajuan klaim, dan proses serah terima.
 Akses aplikasi KETEMU melalui tautan berikut:
 
 - **Website:** [Buka Website KETEMU](https://achmadrafihakim.github.io/KETEMU/)
-- **DATABASE:** [Buka Database KETEMU]([https://achmadrafihakim.github.io/KETEMU/](https://docs.google.com/spreadsheets/d/1LAdlrYG9MTXEP8ozcxrh_rBArF80Pvl-TbLWkPZus6Y/edit?usp=sharing))
+- **DATABASE:** [Buka Database KETEMU](https://docs.google.com/spreadsheets/d/1LAdlrYG9MTXEP8ozcxrh_rBArF80Pvl-TbLWkPZus6Y/edit?usp=sharing)
 
 > Aplikasi KETEMU dapat diakses melalui website. Tautan unduhan aplikasi digunakan untuk mengunduh versi Android (APK), apabila tersedia.
 ## Latar Belakang
