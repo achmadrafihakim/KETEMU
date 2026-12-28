@@ -35,6 +35,7 @@ pengajuan klaim, dan proses serah terima.
 Akses aplikasi KETEMU melalui tautan berikut:
 
 - **Website:** [Buka Website KETEMU](https://achmadrafihakim.github.io/KETEMU/)
+- **DATABASE:** [Buka Database KETEMU]([https://achmadrafihakim.github.io/KETEMU/](https://docs.google.com/spreadsheets/d/1LAdlrYG9MTXEP8ozcxrh_rBArF80Pvl-TbLWkPZus6Y/edit?usp=sharing))
 
 > Aplikasi KETEMU dapat diakses melalui website. Tautan unduhan aplikasi digunakan untuk mengunduh versi Android (APK), apabila tersedia.
 ## Latar Belakang
@@ -245,68 +246,6 @@ KETEMU/
 └── backend/
     └── Code.gs               # Backend Google Apps Script
 ```
-
-## Persiapan dan Konfigurasi
-
-### Prasyarat
-
--   Akun Google untuk mengelola Google Apps Script, Google Sheets, dan
-    Google Drive.
--   Browser modern.
--   Editor kode seperti Visual Studio Code.
--   Project Google Apps Script untuk backend.
--   Spreadsheet Google sebagai basis data aplikasi.
-
-### 1. Siapkan Backend Google Apps Script
-
-1.  Buat atau buka project Google Apps Script.
-2.  Masukkan kode backend dari folder `backend/Code.gs`.
-3.  Sesuaikan konfigurasi ID Spreadsheet dan pengaturan penyimpanan
-    sesuai lingkungan deployment.
-4.  Jalankan fungsi inisialisasi database yang tersedia pada backend
-    untuk menyiapkan sheet, konfigurasi, kategori, wilayah, dan data
-    awal.
-5.  Periksa hasil eksekusi dan izin akses Google Sheets serta Google
-    Drive.
-
-### 2. Deploy Backend sebagai Web App
-
-1.  Pada Google Apps Script, pilih **Deploy → New deployment**.
-2.  Pilih jenis deployment **Web app**.
-3.  Atur identitas eksekusi dan akses sesuai kebutuhan aplikasi serta
-    kebijakan keamanan project.
-4.  Deploy, lalu salin URL Web App yang dihasilkan.
-5.  Jangan membagikan URL internal, secret, token, atau kredensial
-    administrator di repository publik.
-
-### 3. Hubungkan Frontend ke Backend
-
-Buka `config/config.js`, kemudian pastikan nilai `API_BASE_URL` mengarah
-ke URL Web App Google Apps Script yang benar.
-
-Contoh format:
-
-``` javascript
-const KETEMU_CONFIG = Object.freeze({
-  APP_NAME: "KETEMU",
-  VERSION: "1.0.0",
-  API_BASE_URL: "https://script.google.com/macros/s/DEPLOYMENT_ID/exec"
-});
-```
-
-Gunakan konfigurasi lengkap dari project. Contoh di atas hanya
-menunjukkan bagian URL API; jangan mengganti seluruh konfigurasi dengan
-potongan contoh ini.
-
-### 4. Jalankan Frontend
-
--   Letakkan seluruh folder dan file sesuai struktur proyek.
--   Jalankan melalui server web lokal atau hosting statis yang mendukung
-    halaman HTML.
--   Hindari membuka halaman melalui `file://` jika konfigurasi browser
-    atau permintaan API menyebabkan masalah.
--   Pastikan halaman frontend dapat mengakses URL backend dan semua file
-    aset memiliki path yang benar.
 
 ## Konfigurasi dan Cakupan Wilayah
 
