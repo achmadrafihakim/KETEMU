@@ -34,8 +34,7 @@ pengajuan klaim, dan proses serah terima.
 
 Akses aplikasi KETEMU melalui tautan berikut:
 
-- **Website:** [Buka Aplikasi KETEMU](https://LINK-WEBSITE-KAMU)
-- **Download Aplikasi:** [Unduh Aplikasi KETEMU](https://LINK-DOWNLOAD-APK-KAMU)
+- **Website:** [Buka Website KETEMU](https://achmadrafihakim.github.io/KETEMU/)
 
 > Aplikasi KETEMU dapat diakses melalui website. Tautan unduhan aplikasi digunakan untuk mengunduh versi Android (APK), apabila tersedia.
 ## Latar Belakang
