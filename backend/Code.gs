@@ -962,7 +962,7 @@ function loginUser_(payload) {
     }
 
     const data = userSheet.getDataRange().getValues();
-    const headers = data[0];
+    const headers = data[0].map(function (h) { return String(h || "").trim(); });
     const emailIdx = headers.indexOf("email");
     const attemptsIdx = headers.indexOf("failed_attempts");
     const lockedIdx = headers.indexOf("locked_until");
@@ -972,7 +972,7 @@ function loginUser_(payload) {
     let userObj = null;
 
     for (let i = 1; i < data.length; i++) {
-      if (String(data[i][emailIdx] || "").toLowerCase() === email) {
+      if (String(data[i][emailIdx] || "").trim().toLowerCase() === email) {
         rowIndex = i + 1;
         userObj = rowToObject_(headers, data[i]);
         break;
@@ -982,7 +982,7 @@ function loginUser_(payload) {
     if (!userObj) {
       throw new Error("Email atau kata sandi salah.");
     }
-    if (String(userObj.status) === "SUSPENDED") {
+    if (String(userObj.status || "").trim().toUpperCase() === "SUSPENDED") {
       throw new Error("Akun Anda sedang dibekukan karena pelanggaran kebijakan KETEMU.");
     }
     if (userObj.locked_until && new Date(userObj.locked_until) > new Date()) {
@@ -1000,6 +1000,12 @@ function loginUser_(payload) {
       throw new Error("Email atau kata sandi salah.");
     }
 
+    const cleanUserId = String(userObj.user_id || "").trim();
+    if (!cleanUserId) {
+      throw new Error("user_id pada akun tidak valid di sheet Users.");
+    }
+    const cleanRole = String(userObj.role || "USER").trim().toUpperCase();
+
     const nowMs = Date.now();
     const nowIso = jakartaOffsetIsoFromMs_(nowMs);
     userSheet.getRange(rowIndex, attemptsIdx + 1).setValue(0);
@@ -1012,24 +1018,34 @@ function loginUser_(payload) {
     const tokenHash = hashToken_(rawToken);
     const expiresAt = jakartaOffsetIsoFromMs_(nowMs + CONFIG.SESSION_TTL_HOURS * 3600000);
 
-    const sessionSheet = ss.getSheetByName("Sessions");
-    sessionSheet.appendRow([
-      tokenHash, userObj.user_id, userObj.role, expiresAt, nowIso, userAgent
-    ]);
+    let sessionSheet = ss.getSheetByName("Sessions");
+    if (!sessionSheet) {
+      sessionSheet = ss.insertSheet("Sessions");
+      sessionSheet.getRange(1, 1, 1, SCHEMAS.Sessions.length).setValues([SCHEMAS.Sessions]);
+    }
+    const nextRow = Math.max(2, sessionSheet.getLastRow() + 1);
+    sessionSheet.getRange(nextRow, 1, 1, 6).setValues([[
+      String(tokenHash).trim(),
+      cleanUserId,
+      cleanRole,
+      String(expiresAt),
+      String(nowIso),
+      String(userAgent || "WebClient")
+    ]]);
     SpreadsheetApp.flush();
 
-    writeActivityLog_(userObj.user_id, userObj.role, "LOGIN_SUCCESS", "Users", userObj.user_id);
+    writeActivityLog_(cleanUserId, cleanRole, "LOGIN_SUCCESS", "Users", cleanUserId);
 
     return {
       token: rawToken,
       expires_at: expiresAt,
       user: {
-        user_id: userObj.user_id,
-        full_name: userObj.full_name,
-        email: userObj.email,
+        user_id: cleanUserId,
+        full_name: String(userObj.full_name || "").trim(),
+        email: String(userObj.email || "").trim(),
         phone: String(userObj.phone_encrypted || ""),
-        role: userObj.role,
-        region_id: userObj.region_id
+        role: cleanRole,
+        region_id: String(userObj.region_id || "").trim()
       }
     };
   });
